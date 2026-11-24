@@ -1,10 +1,11 @@
 from __future__ import annotations
 
+import math
 from typing import TYPE_CHECKING
 
-from BaseClasses import CollectionState
 from rule_builder.field_resolvers import FromOption
-from rule_builder.rules import Has, HasGroup
+from rule_builder.rules import Has, HasGroup, And, True_
+from .items import item_name_groups
 from .options import MissionAmount
 
 if TYPE_CHECKING:
@@ -21,216 +22,334 @@ def set_all_rules(world: TeardownWorld) -> None:
 
 
 def set_all_entrance_rules(world: TeardownWorld) -> None:
-    # First, we need to actually grab our entrances. Luckily, there is a helper method for this.
-    menu_to_oldbuildingproblem = world.get_entrance("Main Menu to Old Building Problem")
-    menu_to_leecomputers = world.get_entrance("Main Menu to Lee Computers")
-    menu_to_logindevices = world.get_entrance("Main Menu to Login Devices")
-    menu_to_makingspace = world.get_entrance("Main Menu to Making Space")
-    menu_to_classiccars = world.get_entrance("Main Menu to Classic Cars")
-    menu_to_gpsdevices = world.get_entrance("Main Menu to The GPS Devices")
-    menu_to_carwash = world.get_entrance("Main Menu to The Car Wash")
-    menu_to_heavylifting = world.get_entrance("Main Menu to Heavy Lifting")
-    menu_to_tower = world.get_entrance("Main Menu to The Tower")
-    menu_to_finearts = world.get_entrance("Main Menu to Fine Arts")
-    menu_to_toolup = world.get_entrance("Main Menu to Tool Up")
-    menu_to_artreturn = world.get_entrance("Main Menu to Art Return")
-    menu_to_covertchaos = world.get_entrance("Main Menu to Covert Chaos")
-    menu_to_insurancefraud = world.get_entrance("Main Menu to Insurance Fraud")
-    menu_to_bluetidecomputers = world.get_entrance("Main Menu to The BlueTide Computers")
-    menu_to_speeddeal = world.get_entrance("Main Menu to The Speed Deal")
-    menu_to_wetaffair = world.get_entrance("Main Menu to A Wet Affair")
-    menu_to_poweroutage = world.get_entrance("Main Menu to Power Outage")
-    menu_to_motivationalreminder = world.get_entrance("Main Menu to Motivational Reminder")
-    menu_to_assortmentofdishes = world.get_entrance("Main Menu to An Assortment Of Dishes")
-    menu_to_flooding = world.get_entrance("Main Menu to Flooding")
-    menu_to_chase = world.get_entrance("Main Menu to The Chase")
-    menu_to_roborazzi = world.get_entrance("Main Menu to Roborazzi")
-    menu_to_secretingredients = world.get_entrance("Main Menu to The Secret Ingredients")
-    menu_to_bluetideshortage = world.get_entrance("Main Menu to The BlueTide Shortage")
-    menu_to_shippinglogs = world.get_entrance("Main Menu to The Shipping Logs")
-    menu_to_alarmsystem = world.get_entrance("Main Menu to The Alarm System")
-    menu_to_movingthegoods = world.get_entrance("Main Menu to Moving The Goods")
-    menu_to_havocinparaside = world.get_entrance("Main Menu to Havoc In Paradise")
-    menu_to_elenasrevenge = world.get_entrance("Main Menu to Elena's Revenge")
-    menu_to_truckloadoftrouble = world.get_entrance("Main Menu to Truckload Of Trouble")
-    menu_to_ornamentordeal = world.get_entrance("Main Menu to Ornament Ordeal")
-    menu_to_quileztools = world.get_entrance("Main Menu to The Quilez Tools")
-    menu_to_connectingthedots = world.get_entrance("Main Menu to Connecting The Dots")
-    menu_to_pawnshop = world.get_entrance("Main Menu to The Pawn Shop")
-    menu_to_droidabduction = world.get_entrance("Main Menu to The Droid Abduction")
-    menu_to_maliceinwoonderland = world.get_entrance("Main Menu to Malice In Woonderland")
-    menu_to_handlewithcare = world.get_entrance("Main Menu to Handle With Care")
-    menu_to_droiddismount = world.get_entrance("Main Menu to Droid Dismount")
-    menu_to_finaldiversion = world.get_entrance("Main Menu to The Final Diversion")
+    
+    if "Base Campaign" in world.options.CampaignSelection:
+
+        ruleoldbuildingproblem = None
+        ruleleecomputers = None
+        rulelogindevices = None
+        rulemakingspace = None
+        ruleclassiccars = None
+        rulegpsdevices = None
+        rulecarwash = None
+        ruleheavylifting = None
+        ruletower = None
+        rulefinearts = None
+        ruletoolup = None
+        ruleartreturn = None
+        rulecovertchaos = None
+        ruleinsurancefraud = None
+        rulebluetidecomputers = None
+        rulespeeddeal = None
+        rulewetaffair = None
+        rulepoweroutage = None
+        rulemotivationalreminder = None
+        ruleassortmentofdishes = None
+        ruleflooding = None
+        rulechase = None
+        ruleroborazzi = None
+        rulesecretingredients = None
+        rulebluetideshortage = None
+        ruleshippinglogs = None
+        rulealarmsystem = None
+        rulemovingthegoods = None
+        rulehavocinparaside = None
+        ruleelenasrevenge = None
+        ruletruckloadoftrouble = None
+        ruleornamentordeal = None
+        rulequileztools = None
+        ruleconnectingthedots = None
+        rulepawnshop = None
+        ruledroidabduction = None
+        rulemaliceinwoonderland = None
+        rulehandlewithcare = None
+        ruledroiddismount = None
+        rulefinaldiversion = None
+
+        menu_to_oldbuildingproblem = world.get_entrance("Main Menu to Old Building Problem")
+        menu_to_leecomputers = world.get_entrance("Main Menu to Lee Computers")
+        menu_to_logindevices = world.get_entrance("Main Menu to Login Devices")
+        menu_to_makingspace = world.get_entrance("Main Menu to Making Space")
+        menu_to_classiccars = world.get_entrance("Main Menu to Classic Cars")
+        menu_to_gpsdevices = world.get_entrance("Main Menu to The GPS Devices")
+        menu_to_carwash = world.get_entrance("Main Menu to The Car Wash")
+        menu_to_heavylifting = world.get_entrance("Main Menu to Heavy Lifting")
+        menu_to_tower = world.get_entrance("Main Menu to The Tower")
+        menu_to_finearts = world.get_entrance("Main Menu to Fine Arts")
+        menu_to_toolup = world.get_entrance("Main Menu to Tool Up")
+        menu_to_artreturn = world.get_entrance("Main Menu to Art Return")
+        menu_to_covertchaos = world.get_entrance("Main Menu to Covert Chaos")
+        menu_to_insurancefraud = world.get_entrance("Main Menu to Insurance Fraud")
+        menu_to_bluetidecomputers = world.get_entrance("Main Menu to The BlueTide Computers")
+        menu_to_speeddeal = world.get_entrance("Main Menu to The Speed Deal")
+        menu_to_wetaffair = world.get_entrance("Main Menu to A Wet Affair")
+        menu_to_poweroutage = world.get_entrance("Main Menu to Power Outage")
+        menu_to_motivationalreminder = world.get_entrance("Main Menu to Motivational Reminder")
+        menu_to_assortmentofdishes = world.get_entrance("Main Menu to An Assortment Of Dishes")
+        menu_to_flooding = world.get_entrance("Main Menu to Flooding")
+        menu_to_chase = world.get_entrance("Main Menu to The Chase")
+        menu_to_roborazzi = world.get_entrance("Main Menu to Roborazzi")
+        menu_to_secretingredients = world.get_entrance("Main Menu to The Secret Ingredients")
+        menu_to_bluetideshortage = world.get_entrance("Main Menu to The BlueTide Shortage")
+        menu_to_shippinglogs = world.get_entrance("Main Menu to The Shipping Logs")
+        menu_to_alarmsystem = world.get_entrance("Main Menu to The Alarm System")
+        menu_to_movingthegoods = world.get_entrance("Main Menu to Moving The Goods")
+        menu_to_havocinparaside = world.get_entrance("Main Menu to Havoc In Paradise")
+        menu_to_elenasrevenge = world.get_entrance("Main Menu to Elena's Revenge")
+        menu_to_truckloadoftrouble = world.get_entrance("Main Menu to Truckload Of Trouble")
+        menu_to_ornamentordeal = world.get_entrance("Main Menu to Ornament Ordeal")
+        menu_to_quileztools = world.get_entrance("Main Menu to The Quilez Tools")
+        menu_to_connectingthedots = world.get_entrance("Main Menu to Connecting The Dots")
+        menu_to_pawnshop = world.get_entrance("Main Menu to The Pawn Shop")
+        menu_to_droidabduction = world.get_entrance("Main Menu to The Droid Abduction")
+        menu_to_maliceinwoonderland = world.get_entrance("Main Menu to Malice In Woonderland")
+        menu_to_handlewithcare = world.get_entrance("Main Menu to Handle With Care")
+        menu_to_droiddismount = world.get_entrance("Main Menu to Droid Dismount")
+        menu_to_finaldiversion = world.get_entrance("Main Menu to The Final Diversion")
 
 
-    # Now, let's make some rules!
-    if world.options.ToolUpgrades:
-        world.set_rule(menu_to_oldbuildingproblem,  Has("Old Building Problem Unlock"))
-        world.set_rule(menu_to_leecomputers,        Has("Lee Computers Unlock"))
-        world.set_rule(menu_to_logindevices,        Has("Login Devices Unlock"))
-        world.set_rule(menu_to_makingspace,         Has("Making Space Unlock"))
-        world.set_rule(menu_to_classiccars,         Has("Classic Cars Unlock"))
-        world.set_rule(menu_to_gpsdevices,          Has("The GPS Devices Unlock"))
-        world.set_rule(menu_to_carwash,             Has("The Car Wash Unlock"))
-        world.set_rule(menu_to_heavylifting,        Has("Heavy Lifting Unlock") &           HasGroup("Wall Opening Tools", count=1) & HasGroup("Plank/Cable Unlock", count=1))
-        world.set_rule(menu_to_tower,               Has("The Tower Unlock"))
-        world.set_rule(menu_to_finearts,            Has("Fine Arts Unlock"))
-        world.set_rule(menu_to_toolup,              Has("Tool Up Unlock") &                (HasGroup("Wall Opening Tools", count=1) | HasGroup("Destruction Tools", count=1)) & HasGroup("Plank/Cable Unlock", count=1))
-        world.set_rule(menu_to_artreturn,           Has("Art Return Unlock") &              Has("Extinguisher Unlock"))
-        world.set_rule(menu_to_covertchaos,         Has("Covert Chaos Unlock"))
-        world.set_rule(menu_to_insurancefraud,      Has("Insurance Fraud Unlock") &         HasGroup("Plank/Cable Unlock", count=1))
-        world.set_rule(menu_to_bluetidecomputers,   Has("The BlueTide Computers Unlock") &  HasGroup("Wall Opening Tools", count=1) & HasGroup("Destruction Tools", count=1))
-        world.set_rule(menu_to_speeddeal,           Has("The Speed Deal Unlock") &         (HasGroup("Wall Opening Tools", count=1) | HasGroup("Destruction Tools", count=1)))
-        world.set_rule(menu_to_wetaffair,           Has("A Wet Affair Unlock") &            HasGroup("Door Breaking Tools", count=1) &         HasGroup("Wall Opening Tools", count=1))
-        world.set_rule(menu_to_poweroutage,         Has("Power Outage Unlock") &            HasGroup("Wall Opening Tools", count=1) & HasGroup("Gun Tools", count=2))
-        world.set_rule(menu_to_motivationalreminder, Has("(Base Game) Motivational Reminder Unlock") &  HasGroup("Wall Opening Tools", count=1) & HasGroup("Destruction Tools", count=1) &  HasGroup("Gun Tools", count=1))
-        world.set_rule(menu_to_assortmentofdishes,  Has("An Assortment Of Dishes Unlock") & HasGroup("Door Breaking Tools", count=1) &         HasGroup("Wall Opening Tools", count=2) & HasGroup("Destruction Tools", count=1))
-        world.set_rule(menu_to_flooding,            Has("Flooding Unlock") &                HasGroup("Wall Opening Tools", count=1) & Has("Plank Unlock") &               Has("Plank Max Length Upgrade", count=1) & Has("Plank Amount Upgrade", count=1))
-        world.set_rule(menu_to_chase,               Has("The Chase Unlock"))
-        world.set_rule(menu_to_roborazzi,           Has("Roborazzi Unlock"))
-        world.set_rule(menu_to_secretingredients,   Has("The Secret Ingredients Unlock") &  HasGroup("Door Breaking Tools", count=1) &         HasGroup("Wall Opening Tools", count=1) & HasGroup("Destruction Tools", count=2))   #
-        world.set_rule(menu_to_bluetideshortage,    Has("The BlueTide Shortage Unlock") &   HasGroup("Wall Opening Tools", count=1) & HasGroup("Plank/Cable Unlock", count=1))
-        world.set_rule(menu_to_shippinglogs,        Has("The Shipping Logs Unlock") &       HasGroup("Wall Opening Tools", count=2))
-
-        world.set_rule(menu_to_alarmsystem,         Has("The Alarm System Unlock") &        (Has("Sledge Hammer Unlock") | HasGroup("Destruction Tools", count=1) & HasGroup("Wall Opening Tools", count=1) & HasGroup("Door Breaking Tools", count=1)))
-        world.set_rule(menu_to_movingthegoods,      Has("Moving The Goods Unlock") &        (Has("Sledge Hammer Unlock") | HasGroup("Destruction Tools", count=1) & HasGroup("Wall Opening Tools", count=1) & HasGroup("Door Breaking Tools", count=1)))
-        world.set_rule(menu_to_havocinparaside,     Has("Havoc In Paradise Unlock") &       (Has("Sledge Hammer Unlock") | HasGroup("Destruction Tools", count=1) & HasGroup("Wall Opening Tools", count=1) & HasGroup("Door Breaking Tools", count=1)))
-        world.set_rule(menu_to_elenasrevenge,       Has("Elena's Revenge Unlock") &         (Has("Sledge Hammer Unlock") | HasGroup("Destruction Tools", count=1) & HasGroup("Wall Opening Tools", count=1) & HasGroup("Door Breaking Tools", count=1)))
-
-        world.set_rule(menu_to_truckloadoftrouble,  Has("Truckload Of Trouble Unlock") &   ((Has("Plank Unlock") & Has("Plank Amount Upgrade", count=2) & Has("Plank Max Length Upgrade", count=1)) | (Has("Cable Unlock") & Has("Cable Amount Upgrade", count=2) & Has("Cable Stretch Upgrade", count=1))))
-        world.set_rule(menu_to_ornamentordeal,      Has("Ornament Ordeal Unlock") &         HasGroup("Wall Opening Tools", count=3) & HasGroup("Gun Tools", count=1))
-        world.set_rule(menu_to_quileztools,         Has("The Quilez Tools Unlock") &        HasGroup("Wall Opening Tools", count=2) & HasGroup("Destruction Tools", count=1)&   Has("Plank Unlock")&   Has("Plank Amount Upgrade", count=2)&   Has("BlueTide Unlock")&   Has("BlueTide Bottles Upgrade"))
-        world.set_rule(menu_to_connectingthedots,   Has("Connecting The Dots Unlock") &     HasGroup("Wall Opening Tools", count=2) & HasGroup("Destruction Tools", count=3))
-        world.set_rule(menu_to_pawnshop,            Has("The Pawn Shop Unlock") &           HasGroup("Wall Opening Tools", count=2) & Has("Plank Unlock"))
-        world.set_rule(menu_to_droidabduction,      Has("The Droid Abduction Unlock") &     HasGroup("Wall Opening Tools", count=2) & HasGroup("Destruction Tools", count=2))
-        world.set_rule(menu_to_maliceinwoonderland, Has("Malice In Woonderland Unlock") &   HasGroup("Destruction Tools", count=3) & HasGroup("Gun Tools", count=1) & Has("Nitroglycerin Unlock")& Has("Nitroglycerin Rounds Upgrade", count=2))
-        world.set_rule(menu_to_handlewithcare,      Has("Handle With Care Unlock") &        HasGroup("Wall Opening Tools", count=2) & HasGroup("Destruction Tools", count=1) & Has ("Rocket Launcher Unlock") & Has ("Rocket Launcher Rounds Upgrade", count=2))
-        world.set_rule(menu_to_droiddismount,       Has("Droid Dismount Unlock") &          Has("Shotgun Unlock") & Has ("Rocket Launcher Unlock") & Has ("Rocket Launcher Rounds Upgrade", count=2))
-        world.set_rule(menu_to_finaldiversion,      HasGroup("Levels", count=FromOption(MissionAmount)) & HasGroup("Destruction Tools", count=3))
-
-    else:
-        world.set_rule(menu_to_oldbuildingproblem,  Has("Old Building Problem Unlock"))
-        world.set_rule(menu_to_leecomputers,        Has("Lee Computers Unlock"))
-        world.set_rule(menu_to_logindevices,        Has("Login Devices Unlock"))
-        world.set_rule(menu_to_makingspace,         Has("Making Space Unlock"))
-        world.set_rule(menu_to_classiccars,         Has("Classic Cars Unlock"))
-        world.set_rule(menu_to_gpsdevices,          Has("The GPS Devices Unlock"))
-        world.set_rule(menu_to_carwash,             Has("The Car Wash Unlock"))
-        world.set_rule(menu_to_heavylifting,        Has("Heavy Lifting Unlock") &           HasGroup("Wall Opening Tools", count=1) & HasGroup("Plank/Cable Unlock", count=1))
-        world.set_rule(menu_to_tower,               Has("The Tower Unlock"))
-        world.set_rule(menu_to_finearts,            Has("Fine Arts Unlock"))
-        world.set_rule(menu_to_toolup,              Has("Tool Up Unlock") &                (HasGroup("Wall Opening Tools", count=1) | HasGroup("Destruction Tools", count=1)) & HasGroup("Plank/Cable Unlock", count=1))
-        world.set_rule(menu_to_artreturn,           Has("Art Return Unlock") &              Has("Extinguisher Unlock"))
-        world.set_rule(menu_to_covertchaos,         Has("Covert Chaos Unlock"))
-        world.set_rule(menu_to_insurancefraud,      Has("Insurance Fraud Unlock") &         HasGroup("Plank/Cable Unlock", count=1))
-        world.set_rule(menu_to_bluetidecomputers,   Has("The BlueTide Computers Unlock") &  HasGroup("Wall Opening Tools", count=1) & HasGroup("Destruction Tools", count=1))
-        world.set_rule(menu_to_speeddeal,           Has("The Speed Deal Unlock") &         (HasGroup("Wall Opening Tools", count=1) | HasGroup("Destruction Tools", count=1)))
-        world.set_rule(menu_to_wetaffair,           Has("A Wet Affair Unlock") &            HasGroup("Door Breaking Tools", count=1) &         HasGroup("Wall Opening Tools", count=1))
-        world.set_rule(menu_to_poweroutage,         Has("Power Outage Unlock") &            HasGroup("Wall Opening Tools", count=1) & HasGroup("Gun Tools", count=2))
-        world.set_rule(menu_to_motivationalreminder, Has("(Base Game) Motivational Reminder Unlock") &  HasGroup("Wall Opening Tools", count=1) & HasGroup("Destruction Tools", count=1) &  HasGroup("Gun Tools", count=1))
-        world.set_rule(menu_to_assortmentofdishes,  Has("An Assortment Of Dishes Unlock") & HasGroup("Door Breaking Tools", count=1) &         HasGroup("Wall Opening Tools", count=2) & HasGroup("Destruction Tools", count=1))
-        world.set_rule(menu_to_flooding,            Has("Flooding Unlock") &                HasGroup("Wall Opening Tools", count=1) & Has("Plank Unlock"))
-        world.set_rule(menu_to_chase,               Has("The Chase Unlock"))
-        world.set_rule(menu_to_roborazzi,           Has("Roborazzi Unlock"))
-        world.set_rule(menu_to_secretingredients,   Has("The Secret Ingredients Unlock") &  HasGroup("Door Breaking Tools", count=1) &         HasGroup("Wall Opening Tools", count=1) & HasGroup("Destruction Tools", count=2))   #
-        world.set_rule(menu_to_bluetideshortage,    Has("The BlueTide Shortage Unlock") &   HasGroup("Wall Opening Tools", count=1) & HasGroup("Plank/Cable Unlock", count=1))                                       #
-        world.set_rule(menu_to_shippinglogs,        Has("The Shipping Logs Unlock") &       HasGroup("Wall Opening Tools", count=2))                                                                          #
-
-        world.set_rule(menu_to_alarmsystem,         Has("The Alarm System Unlock") &        (Has("Sledge Hammer Unlock") | HasGroup("Destruction Tools", count=1) & HasGroup("Wall Opening Tools", count=1) & HasGroup("Door Breaking Tools", count=1)))
-        world.set_rule(menu_to_movingthegoods,      Has("Moving The Goods Unlock") &        (Has("Sledge Hammer Unlock") | HasGroup("Destruction Tools", count=1) & HasGroup("Wall Opening Tools", count=1) & HasGroup("Door Breaking Tools", count=1)))
-        world.set_rule(menu_to_havocinparaside,     Has("Havoc In Paradise Unlock") &       (Has("Sledge Hammer Unlock") | HasGroup("Destruction Tools", count=1) & HasGroup("Wall Opening Tools", count=1) & HasGroup("Door Breaking Tools", count=1)))
-        world.set_rule(menu_to_elenasrevenge,       Has("Elena's Revenge Unlock") &         (Has("Sledge Hammer Unlock") | HasGroup("Destruction Tools", count=1) & HasGroup("Wall Opening Tools", count=1) & HasGroup("Door Breaking Tools", count=1)))
-
-        world.set_rule(menu_to_truckloadoftrouble,  Has("Truckload Of Trouble Unlock") &   (Has("Plank Unlock") | Has("Cable Unlock")))
-        world.set_rule(menu_to_ornamentordeal,      Has("Ornament Ordeal Unlock") &         HasGroup("Wall Opening Tools", count=3) & HasGroup("Gun Tools", count=1))
-        world.set_rule(menu_to_quileztools,         Has("The Quilez Tools Unlock") &        HasGroup("Wall Opening Tools", count=2) & HasGroup("Destruction Tools", count=2)&   Has("Plank Unlock")&   Has("BlueTide Unlock"))
-        world.set_rule(menu_to_connectingthedots,   Has("Connecting The Dots Unlock") &     HasGroup("Wall Opening Tools", count=2) & HasGroup("Destruction Tools", count=3))
-        world.set_rule(menu_to_pawnshop,            Has("The Pawn Shop Unlock") &           HasGroup("Wall Opening Tools", count=2) & Has("Plank Unlock"))
-        world.set_rule(menu_to_droidabduction,      Has("The Droid Abduction Unlock") &     HasGroup("Wall Opening Tools", count=2) & HasGroup("Destruction Tools", count=2))
-        world.set_rule(menu_to_maliceinwoonderland, Has("Malice In Woonderland Unlock") &   HasGroup("Destruction Tools", count=3) & HasGroup("Gun Tools", count=1) & Has("Nitroglycerin Unlock"))
-        world.set_rule(menu_to_handlewithcare,      Has("Handle With Care Unlock") &        HasGroup("Wall Opening Tools", count=2) & HasGroup("Destruction Tools", count=1) & Has ("Rocket Launcher Unlock"))
-        world.set_rule(menu_to_droiddismount,       Has("Droid Dismount Unlock") &          Has("Shotgun Unlock") & Has ("Rocket Launcher Unlock"))
-        world.set_rule(menu_to_finaldiversion,      HasGroup("Levels", count=FromOption(MissionAmount)) & HasGroup("Destruction Tools", count=3))
+        if world.options.ToolUpgrades:
+            ruleoldbuildingproblem = Has("Old Building Problem Unlock")
+            ruleleecomputers = Has("Lee Computers Unlock")
+            rulelogindevices = Has("Login Devices Unlock")
+            rulemakingspace = Has("Making Space Unlock")
+            ruleclassiccars = Has("Classic Cars Unlock")
+            rulegpsdevices = Has("The GPS Devices Unlock")
+            rulecarwash = Has("The Car Wash Unlock")
+            ruleheavylifting = Has("Heavy Lifting Unlock") & HasGroup("(Base Game) Wall Opening Tools", count=1) & HasGroup("(Base Game) Plank/Cable Unlock", count=1)
+            ruletower = Has("The Tower Unlock")
+            rulefinearts = Has("Fine Arts Unlock")
+            ruletoolup = Has("Tool Up Unlock") & (HasGroup("(Base Game) Wall Opening Tools", count=1) | HasGroup("(Base Game) Destruction Tools", count=1)) & HasGroup("(Base Game) Plank/Cable Unlock", count=1)
+            ruleartreturn = Has("Art Return Unlock") & Has("(Base Game) Extinguisher Unlock")
+            rulecovertchaos = Has("Covert Chaos Unlock")
+            ruleinsurancefraud = Has("Insurance Fraud Unlock") & HasGroup("(Base Game) Plank/Cable Unlock", count=1)
+            rulebluetidecomputers = Has("The BlueTide Computers Unlock") & HasGroup("(Base Game) Wall Opening Tools", count=1) & HasGroup("(Base Game) Destruction Tools", count=1)
+            rulespeeddeal = Has("The Speed Deal Unlock") & (HasGroup("(Base Game) Wall Opening Tools", count=1) | HasGroup("(Base Game) Destruction Tools", count=1))
+            rulewetaffair = Has("A Wet Affair Unlock") & HasGroup("(Base Game) Door Breaking Tools", count=1) & HasGroup("(Base Game) Wall Opening Tools", count=1)
+            rulepoweroutage = Has("Power Outage Unlock") & HasGroup("(Base Game) Wall Opening Tools", count=1) & HasGroup("(Base Game) Gun Tools", count=2)
+            rulemotivationalreminder = Has("(Base Game) Motivational Reminder Unlock") &  HasGroup("(Base Game) Wall Opening Tools", count=1) & HasGroup("(Base Game) Destruction Tools", count=1) &  HasGroup("(Base Game) Gun Tools", count=1)
+            ruleassortmentofdishes = Has("An Assortment Of Dishes Unlock") & HasGroup("(Base Game) Door Breaking Tools", count=1) & HasGroup("(Base Game) Wall Opening Tools", count=2) & HasGroup("(Base Game) Destruction Tools", count=1)
+            ruleflooding = Has("Flooding Unlock") & HasGroup("(Base Game) Wall Opening Tools", count=1) & Has("(Base Game) Plank Unlock") & Has("Plank Max Length Upgrade", count=1) & Has("Plank Amount Upgrade", count=1)
+            rulechase = Has("The Chase Unlock")
+            ruleroborazzi = Has("Roborazzi Unlock")
+            rulesecretingredients = Has("The Secret Ingredients Unlock") & HasGroup("(Base Game) Door Breaking Tools", count=1) & HasGroup("(Base Game) Wall Opening Tools", count=1) & HasGroup("(Base Game) Destruction Tools", count=2)
+            rulebluetideshortage = Has("The BlueTide Shortage Unlock") & HasGroup("(Base Game) Wall Opening Tools", count=1) & HasGroup("(Base Game) Plank/Cable Unlock", count=1)
+            ruleshippinglogs = Has("The Shipping Logs Unlock") & HasGroup("(Base Game) Wall Opening Tools", count=2)
+    
+            rulealarmsystem = Has("The Alarm System Unlock") & (Has("(Base Game) Sledge Hammer Unlock") | HasGroup("(Base Game) Destruction Tools", count=1) & HasGroup("(Base Game) Wall Opening Tools", count=1) & HasGroup("(Base Game) Door Breaking Tools", count=1))
+            rulemovingthegoods = Has("Moving The Goods Unlock") & (Has("(Base Game) Sledge Hammer Unlock") | HasGroup("(Base Game) Destruction Tools", count=1) & HasGroup("(Base Game) Wall Opening Tools", count=1) & HasGroup("(Base Game) Door Breaking Tools", count=1))
+            rulehavocinparaside = Has("Havoc In Paradise Unlock") & (Has("(Base Game) Sledge Hammer Unlock") | HasGroup("(Base Game) Destruction Tools", count=1) & HasGroup("(Base Game) Wall Opening Tools", count=1) & HasGroup("(Base Game) Door Breaking Tools", count=1))
+            ruleelenasrevenge = Has("Elena's Revenge Unlock") & (Has("(Base Game) Sledge Hammer Unlock") | HasGroup("(Base Game) Destruction Tools", count=1) & HasGroup("(Base Game) Wall Opening Tools", count=1) & HasGroup("(Base Game) Door Breaking Tools", count=1))
+    
+            ruletruckloadoftrouble = Has("Truckload Of Trouble Unlock") & ((Has("(Base Game) Plank Unlock") & Has("Plank Amount Upgrade", count=2) & Has("Plank Max Length Upgrade", count=1)) | (Has("(Base Game) Cable Unlock") & Has("Cable Amount Upgrade", count=2) & Has("Cable Stretch Upgrade", count=1)))
+            ruleornamentordeal = Has("Ornament Ordeal Unlock") & HasGroup("(Base Game) Wall Opening Tools", count=3) & HasGroup("(Base Game) Gun Tools", count=1)
+            rulequileztools = Has("The Quilez Tools Unlock") & HasGroup("(Base Game) Wall Opening Tools", count=2) & HasGroup("(Base Game) Destruction Tools", count=1)&   Has("(Base Game) Plank Unlock")&   Has("Plank Amount Upgrade", count=2)&   Has("(Base Game) BlueTide Unlock")&   Has("BlueTide Bottles Upgrade")
+            ruleconnectingthedots = Has("Connecting The Dots Unlock") & HasGroup("(Base Game) Wall Opening Tools", count=2) & HasGroup("(Base Game) Destruction Tools", count=3)
+            rulepawnshop = Has("The Pawn Shop Unlock") & HasGroup("(Base Game) Wall Opening Tools", count=2) & Has("(Base Game) Plank Unlock")
+            ruledroidabduction = Has("The Droid Abduction Unlock") & HasGroup("(Base Game) Wall Opening Tools", count=2) & HasGroup("(Base Game) Destruction Tools", count=2)
+            rulemaliceinwoonderland = Has("Malice In Woonderland Unlock") & HasGroup("(Base Game) Destruction Tools", count=3) & HasGroup("(Base Game) Gun Tools", count=1) & Has("(Base Game) Nitroglycerin Unlock")& Has("Nitroglycerin Rounds Upgrade", count=2)
+            rulehandlewithcare = Has("Handle With Care Unlock") & HasGroup("(Base Game) Wall Opening Tools", count=2) & HasGroup("(Base Game) Destruction Tools", count=1) & Has ("(Base Game) Rocket Launcher Unlock") & Has ("Rocket Launcher Rounds Upgrade", count=2)
+            ruledroiddismount = Has("Droid Dismount Unlock") & Has("(Base Game) Shotgun Unlock") & Has ("(Base Game) Rocket Launcher Unlock") & Has ("Rocket Launcher Rounds Upgrade", count=2)
+            rulefinaldiversion = Has("Final Diversion Unlock") & HasGroup("(Base Game) Destruction Tools", count=3)
 
 
-    if world.options.ValuableSanity:
-        menu_to_leevaluable = world.get_entrance("Main Menu to Lee Valuables")
-        leevaluable_to_leevaluablehard = world.get_entrance("Lee Valuables to Lee Valuables Harder")
-        leevaluable_to_leevaluablecomputers = world.get_entrance("Lee Valuables to Lee Valuables Computers")
-        menu_to_leevaluablewoonderland = world.get_entrance("Main Menu to Lee Valuables Woonderland")
+        else:
+            ruleoldbuildingproblem = Has("Old Building Problem Unlock")
+            ruleleecomputers = Has("Lee Computers Unlock")
+            rulelogindevices = Has("Login Devices Unlock")
+            rulemakingspace = Has("Making Space Unlock")
+            ruleclassiccars = Has("Classic Cars Unlock")
+            rulegpsdevices = Has("The GPS Devices Unlock")
+            rulecarwash = Has("The Car Wash Unlock")
+            ruleheavylifting = Has("Heavy Lifting Unlock") & HasGroup("(Base Game) Wall Opening Tools", count=1) & HasGroup("(Base Game) Plank/Cable Unlock", count=1)
+            ruletower = Has("The Tower Unlock")
+            rulefinearts = Has("Fine Arts Unlock")
+            ruletoolup = Has("Tool Up Unlock") & ( HasGroup("(Base Game) Wall Opening Tools", count=1) | HasGroup("(Base Game) Destruction Tools", count=1)) & HasGroup("(Base Game) Plank/Cable Unlock", count=1)
+            ruleartreturn = Has("Art Return Unlock") & Has("(Base Game) Extinguisher Unlock")
+            rulecovertchaos = Has("Covert Chaos Unlock")
+            ruleinsurancefraud = Has("Insurance Fraud Unlock") & HasGroup("(Base Game) Plank/Cable Unlock", count=1)
+            rulebluetidecomputers = Has("The BlueTide Computers Unlock") & HasGroup("(Base Game) Wall Opening Tools", count=1) & HasGroup("(Base Game) Destruction Tools", count=1)
+            rulespeeddeal = Has("The Speed Deal Unlock") & ( HasGroup("(Base Game) Wall Opening Tools", count=1) | HasGroup("(Base Game) Destruction Tools", count=1))
+            rulewetaffair = Has("A Wet Affair Unlock") & HasGroup("(Base Game) Door Breaking Tools", count=1) & HasGroup("(Base Game) Wall Opening Tools", count=1)
+            rulepoweroutage = Has("Power Outage Unlock") & HasGroup("(Base Game) Wall Opening Tools", count=1) & HasGroup("(Base Game) Gun Tools", count=2)
+            rulemotivationalreminder = Has("(Base Game) Motivational Reminder Unlock") & HasGroup("(Base Game) Wall Opening Tools", count=1) & HasGroup("(Base Game) Destruction Tools", count=1) & HasGroup("(Base Game) Gun Tools",                         count=1)
+            ruleassortmentofdishes = Has("An Assortment Of Dishes Unlock") & HasGroup("(Base Game) Door Breaking Tools", count=1) & HasGroup("(Base Game) Wall Opening Tools", count=2) & HasGroup("(Base Game) Destruction Tools", count=1)
+            ruleflooding = Has("Flooding Unlock") & HasGroup("(Base Game) Wall Opening Tools", count=1) & Has("(Base Game) Plank Unlock")
+            rulechase = Has("The Chase Unlock")
+            ruleroborazzi = Has("Roborazzi Unlock")
+            rulesecretingredients = Has("The Secret Ingredients Unlock") & HasGroup("(Base Game) Door Breaking Tools", count=1) & HasGroup("(Base Game) Wall Opening Tools", count=1) & HasGroup("(Base Game) Destruction Tools", count=2)
+            rulebluetideshortage = Has("The BlueTide Shortage Unlock") & HasGroup("(Base Game) Wall Opening Tools", count=1) & HasGroup("(Base Game) Plank/Cable Unlock", count=1)
+            ruleshippinglogs = Has("The Shipping Logs Unlock") & HasGroup("(Base Game) Wall Opening Tools", count=2)
 
-        menu_to_marinavaluable = world.get_entrance("Main Menu to Marina Valuables")
-        marinavaluable_to_marinavaluablehard = world.get_entrance("Marina Valuables to Marina Valuables Harder")
-        marinavaluable_to_marinavaluablemakingspace = world.get_entrance("Marina Valuables to Marina Valuables Making Space")
-        marinavaluable_to_marinavaluableafter = world.get_entrance("Marina Valuables to Marina Valuables After Art")
+            rulealarmsystem = Has("The Alarm System Unlock") & ( Has("(Base Game) Sledge Hammer Unlock") | HasGroup("(Base Game) Destruction Tools", count=1) & HasGroup("(Base Game) Wall Opening Tools", count=1) & HasGroup("(Base Game) Door Breaking Tools", count=1))
+            rulemovingthegoods = Has("Moving The Goods Unlock") & ( Has("(Base Game) Sledge Hammer Unlock") | HasGroup("(Base Game) Destruction Tools", count=1) & HasGroup("(Base Game) Wall Opening Tools", count=1) & HasGroup("(Base Game) Door Breaking Tools", count=1))
+            rulehavocinparaside = Has("Havoc In Paradise Unlock") & ( Has("(Base Game) Sledge Hammer Unlock") | HasGroup("(Base Game) Destruction Tools", count=1) & HasGroup("(Base Game) Wall Opening Tools", count=1) & HasGroup("(Base Game) Door Breaking Tools", count=1))
+            ruleelenasrevenge = Has("Elena's Revenge Unlock") & ( Has("(Base Game) Sledge Hammer Unlock") | HasGroup("(Base Game) Destruction Tools", count=1) & HasGroup("(Base Game) Wall Opening Tools", count=1) & HasGroup("(Base Game) Door Breaking Tools", count=1))
 
-        menu_to_gordonvaluable = world.get_entrance("Main Menu to Gordon Valuables")
-        gordonvaluable_to_gordonvaluablehard = world.get_entrance("Gordon Valuables to Gordon Valuables Harder")
-        gordonvaluable_to_gordonvaluablefraud = world.get_entrance("Gordon Valuables to Gordon Valuables Fraud")
+            ruletruckloadoftrouble = Has("Truckload Of Trouble Unlock") & ( Has("(Base Game) Plank Unlock") | Has("Cable Unlock"))
+            ruleornamentordeal = Has("Ornament Ordeal Unlock") & HasGroup("(Base Game) Wall Opening Tools", count=3) & HasGroup("(Base Game) Gun Tools", count=1)
+            rulequileztools = Has("The Quilez Tools Unlock") & HasGroup("(Base Game) Wall Opening Tools", count=2) & HasGroup("(Base Game) Destruction Tools", count=2) & Has("(Base Game) Plank Unlock") & Has("(Base Game) BlueTide Unlock")
+            ruleconnectingthedots = Has("Connecting The Dots Unlock") & HasGroup("(Base Game) Wall Opening Tools", count=2) & HasGroup("(Base Game) Destruction Tools", count=3)
+            rulepawnshop = Has("The Pawn Shop Unlock") & HasGroup("(Base Game) Wall Opening Tools", count=2) & Has("(Base Game) Plank Unlock")
+            ruledroidabduction = Has("The Droid Abduction Unlock") & HasGroup("(Base Game) Wall Opening Tools",count=2) & HasGroup("(Base Game) Destruction Tools", count=2)
+            rulemaliceinwoonderland = Has("Malice In Woonderland Unlock") & HasGroup("(Base Game) Destruction Tools", count=3) & HasGroup("(Base Game) Gun Tools", count=1) & Has("(Base Game) Nitroglycerin Unlock")
+            rulehandlewithcare = Has("Handle With Care Unlock") & HasGroup("(Base Game) Wall Opening Tools",  count=2) & HasGroup("(Base Game) Destruction Tools", count=1) & Has("(Base Game) Rocket Launcher Unlock")
+            ruledroiddismount = Has("Droid Dismount Unlock") & Has("(Base Game) Shotgun Unlock") & Has("(Base Game) Rocket Launcher Unlock")
+            rulefinaldiversion = Has("Final Diversion Unlock") & HasGroup("(Base Game) Destruction Tools", count=3)
 
-        menu_to_hollowrockvaluable = world.get_entrance("Main Menu to Hollowrock Valuables")
-        hollowrockvaluable_to_hollowrockvaluablehard = world.get_entrance("Hollowrock Valuables to Hollowrock Valuables Harder")
-        hollowrockvaluable_to_hollowrockvaluabledishes = world.get_entrance("Hollowrock Valuables to Hollowrock Valuables Dishes")
+        world.set_rule(menu_to_oldbuildingproblem, ruleoldbuildingproblem)
+        world.set_rule(menu_to_leecomputers, ruleleecomputers)
+        world.set_rule(menu_to_logindevices, rulelogindevices)
+        world.set_rule(menu_to_makingspace, rulemakingspace)
+        world.set_rule(menu_to_classiccars, ruleclassiccars)
+        world.set_rule(menu_to_gpsdevices, rulegpsdevices)
+        world.set_rule(menu_to_carwash, rulecarwash)
+        world.set_rule(menu_to_heavylifting, ruleheavylifting)
+        world.set_rule(menu_to_tower, ruletower)
+        world.set_rule(menu_to_finearts, rulefinearts)
+        world.set_rule(menu_to_toolup, ruletoolup)
+        world.set_rule(menu_to_artreturn, ruleartreturn)
+        world.set_rule(menu_to_covertchaos, rulecovertchaos)
+        world.set_rule(menu_to_insurancefraud, ruleinsurancefraud)
+        world.set_rule(menu_to_bluetidecomputers, rulebluetidecomputers)
+        world.set_rule(menu_to_speeddeal, rulespeeddeal)
+        world.set_rule(menu_to_wetaffair, rulewetaffair)
+        world.set_rule(menu_to_poweroutage, rulepoweroutage)
+        world.set_rule(menu_to_motivationalreminder, rulemotivationalreminder)
+        world.set_rule(menu_to_assortmentofdishes, ruleassortmentofdishes)
+        world.set_rule(menu_to_flooding, ruleflooding)
+        world.set_rule(menu_to_chase, rulechase)
+        world.set_rule(menu_to_roborazzi, ruleroborazzi)
+        world.set_rule(menu_to_secretingredients, rulesecretingredients)
+        world.set_rule(menu_to_bluetideshortage, rulebluetideshortage)
+        world.set_rule(menu_to_shippinglogs, ruleshippinglogs)
+        world.set_rule(menu_to_alarmsystem, rulealarmsystem)
+        world.set_rule(menu_to_movingthegoods, rulemovingthegoods)
+        world.set_rule(menu_to_havocinparaside, rulehavocinparaside)
+        world.set_rule(menu_to_elenasrevenge, ruleelenasrevenge)
+        world.set_rule(menu_to_truckloadoftrouble, ruletruckloadoftrouble)
+        world.set_rule(menu_to_ornamentordeal, ruleornamentordeal)
+        world.set_rule(menu_to_quileztools, rulequileztools)
+        world.set_rule(menu_to_connectingthedots, ruleconnectingthedots)
+        world.set_rule(menu_to_pawnshop, rulepawnshop)
+        world.set_rule(menu_to_droidabduction, ruledroidabduction)
+        world.set_rule(menu_to_maliceinwoonderland, rulemaliceinwoonderland)
+        world.set_rule(menu_to_handlewithcare, rulehandlewithcare)
+        world.set_rule(menu_to_droiddismount, ruledroiddismount)
+        world.set_rule(menu_to_finaldiversion, rulefinaldiversion)
+    
+        if world.options.ValuableSanity:
+            menu_to_leevaluable = world.get_entrance("Main Menu to Lee Valuables")
+            leevaluable_to_leevaluablehard = world.get_entrance("Lee Valuables to Lee Valuables Harder")
+            leevaluable_to_leevaluablecomputers = world.get_entrance("Lee Valuables to Lee Valuables Computers")
+            menu_to_leevaluablewoonderland = world.get_entrance("Main Menu to Lee Valuables Woonderland")
+    
+            menu_to_marinavaluable = world.get_entrance("Main Menu to Marina Valuables")
+            marinavaluable_to_marinavaluablehard = world.get_entrance("Marina Valuables to Marina Valuables Harder")
+            marinavaluable_to_marinavaluablemakingspace = world.get_entrance("Marina Valuables to Marina Valuables Making Space")
+            marinavaluable_to_marinavaluableafter = world.get_entrance("Marina Valuables to Marina Valuables After Art")
+    
+            menu_to_gordonvaluable = world.get_entrance("Main Menu to Gordon Valuables")
+            gordonvaluable_to_gordonvaluablehard = world.get_entrance("Gordon Valuables to Gordon Valuables Harder")
+            gordonvaluable_to_gordonvaluablefraud = world.get_entrance("Gordon Valuables to Gordon Valuables Fraud")
+    
+            menu_to_hollowrockvaluable = world.get_entrance("Main Menu to Hollowrock Valuables")
+            hollowrockvaluable_to_hollowrockvaluablehard = world.get_entrance("Hollowrock Valuables to Hollowrock Valuables Harder")
+            hollowrockvaluable_to_hollowrockvaluabledishes = world.get_entrance("Hollowrock Valuables to Hollowrock Valuables Dishes")
+    
+            menu_to_evertidesvaluable = world.get_entrance("Main Menu to Evertides Valuables")
+            evertidesvaluable_to_evertidesvaluablehard = world.get_entrance("Evertides Valuables to Evertides Valuables Harder")
+            evertidesvaluable_to_evertidesvaluablechaos = world.get_entrance("Evertides Valuables to Evertides Valuables Covert Chaos")
+    
+            menu_to_frustrumvaluable = world.get_entrance("Main Menu to Frustrum Valuables")
+            frustrumvaluable_to_frustrumvaluablehard = world.get_entrance("Frustrum Valuables to Frustrum Valuables Harder")
+            frustrumvaluable_to_frustrumvaluablechase = world.get_entrance("Frustrum Valuables to Frustrum Valuables Chase")
+    
+            menu_to_quilezvaluable = world.get_entrance("Main Menu to Quilez Valuables")
+            quilezvaluable_to_quilezvaluablehard = world.get_entrance("Quilez Valuables to Quilez Valuables Harder")
+            quilezvaluable_to_quilezvaluablecare = world.get_entrance("Quilez Valuables to Quilez Valuables Handle with Care")
+    
+            menu_to_islavaluable = world.get_entrance("Main Menu to Isla Valuables")
+            islavaluable_to_islavaluablehard = world.get_entrance("Isla Valuables to Isla Valuables Harder")
+    
+            world.set_rule(menu_to_leevaluable, HasGroup("Lee Chemicals Unlock", count=1))
+            world.set_rule(leevaluable_to_leevaluablehard, HasGroup("(Base Game) Wall Opening Tools", count=1) & HasGroup("(Base Game) Destruction Tools", count=1))
+            world.set_rule(leevaluable_to_leevaluablecomputers, Has("Lee Computers Unlock"))
+            world.set_rule(menu_to_leevaluablewoonderland, Has("Malice In Woonderland Unlock") & HasGroup("(Base Game) Wall Opening Tools", count=1))
+    
+            world.set_rule(menu_to_marinavaluable, HasGroup("West Point Marina Unlock", count=1))
+            world.set_rule(marinavaluable_to_marinavaluablehard, HasGroup("West Point Marina Unlock", count=1) & HasGroup("(Base Game) Wall Opening Tools", count=1) & HasGroup("(Base Game) Destruction Tools", count=1))
+            world.set_rule(marinavaluable_to_marinavaluablemakingspace, Has("Making Space Unlock"))
+            world.set_rule(marinavaluable_to_marinavaluableafter, Has("Art Return Unlock") & HasGroup("(Base Game) Wall Opening Tools", count=1))
+    
+            world.set_rule(menu_to_gordonvaluable, HasGroup("Villa Gordon Unlock", count=1))
+            world.set_rule(gordonvaluable_to_gordonvaluablehard, HasGroup("Villa Gordon Unlock", count=1) & HasGroup("(Base Game) Wall Opening Tools", count=1) & HasGroup("(Base Game) Destruction Tools", count=1))
+            world.set_rule(gordonvaluable_to_gordonvaluablefraud, Has("Insurance Fraud Unlock"))
+    
+            world.set_rule(menu_to_hollowrockvaluable, HasGroup("Hollowrock Island Unlock", count=1))
+            world.set_rule(hollowrockvaluable_to_hollowrockvaluablehard, HasGroup("Hollowrock Island Unlock", count=1) & HasGroup("(Base Game) Wall Opening Tools", count=1) & HasGroup("(Base Game) Destruction Tools", count=1))
+            world.set_rule(hollowrockvaluable_to_hollowrockvaluabledishes, Has("An Assortment Of Dishes Unlock"))
+    
+            world.set_rule(menu_to_evertidesvaluable, HasGroup("Evertides Mall Unlock", count=1))
+            world.set_rule(evertidesvaluable_to_evertidesvaluablehard, HasGroup("(Base Game) Wall Opening Tools", count=1) & HasGroup("(Base Game) Destruction Tools", count=1))
+            world.set_rule(evertidesvaluable_to_evertidesvaluablechaos, Has("Covert Chaos Unlock") & HasGroup("(Base Game) Wall Opening Tools", count=1))
+    
+            world.set_rule(menu_to_frustrumvaluable, HasGroup("Frustrum Unlock", count=1))
+            world.set_rule(frustrumvaluable_to_frustrumvaluablehard, HasGroup("Frustrum Unlock", count=1) & HasGroup("(Base Game) Wall Opening Tools", count=1) & HasGroup("(Base Game) Destruction Tools", count=1))
+            world.set_rule(frustrumvaluable_to_frustrumvaluablechase, Has("The Chase Unlock") & HasGroup("(Base Game) Wall Opening Tools", count=1))
+    
+            world.set_rule(menu_to_quilezvaluable, HasGroup("Quilez Security Unlock", count=1))
+            world.set_rule(quilezvaluable_to_quilezvaluablehard, HasGroup("Quilez Security Unlock", count=1) & HasGroup("(Base Game) Wall Opening Tools", count=1) & HasGroup("(Base Game) Destruction Tools", count=1))
+            world.set_rule(quilezvaluable_to_quilezvaluablecare, Has("Handle With Care Unlock"))
+    
+            world.set_rule(menu_to_islavaluable, HasGroup("Isla Estocastica Unlock", count=1))
+            world.set_rule(islavaluable_to_islavaluablehard, HasGroup("Isla Estocastica Unlock", count=1) & HasGroup("(Base Game) Wall Opening Tools", count=1) & HasGroup("(Base Game) Destruction Tools", count=1))
+    
+        if world.options.ValuableSanity and world.options.ToolUpgrades:
+    
+            hollowrockvaluable_to_hollowrockvaluableevenharder = world.get_entrance("Hollowrock Valuables to Hollowrock Valuables Even Harder")
+            world.set_rule(hollowrockvaluable_to_hollowrockvaluableevenharder, HasGroup("Hollowrock Island Unlock", count=1) & Has("(Base Game) Plank Unlock") & Has("Plank Amount Upgrade", count=3))
+    
+    
+        if world.options.ValuableSanity and not world.options.ToolUpgrades:
+    
+            hollowrockvaluable_to_hollowrockvaluableevenharder = world.get_entrance("Hollowrock Valuables to Hollowrock Valuables Even Harder")
+            world.set_rule(hollowrockvaluable_to_hollowrockvaluableevenharder, HasGroup("Hollowrock Island Unlock", count=1))
 
-        menu_to_evertidesvaluable = world.get_entrance("Main Menu to Evertides Valuables")
-        evertidesvaluable_to_evertidesvaluablehard = world.get_entrance("Evertides Valuables to Evertides Valuables Harder")
-        evertidesvaluable_to_evertidesvaluablechaos = world.get_entrance("Evertides Valuables to Evertides Valuables Covert Chaos")
-
-        menu_to_frustrumvaluable = world.get_entrance("Main Menu to Frustrum Valuables")
-        frustrumvaluable_to_frustrumvaluablehard = world.get_entrance("Frustrum Valuables to Frustrum Valuables Harder")
-        frustrumvaluable_to_frustrumvaluablechase = world.get_entrance("Frustrum Valuables to Frustrum Valuables Chase")
-
-        menu_to_quilezvaluable = world.get_entrance("Main Menu to Quilez Valuables")
-        quilezvaluable_to_quilezvaluablehard = world.get_entrance("Quilez Valuables to Quilez Valuables Harder")
-        quilezvaluable_to_quilezvaluablecare = world.get_entrance("Quilez Valuables to Quilez Valuables Handle with Care")
-
-        menu_to_islavaluable = world.get_entrance("Main Menu to Isla Valuables")
-        islavaluable_to_islavaluablehard = world.get_entrance("Isla Valuables to Isla Valuables Harder")
-
-        world.set_rule(menu_to_leevaluable, HasGroup("Lee Chemicals Unlock", count=1))
-        world.set_rule(leevaluable_to_leevaluablehard, HasGroup("Wall Opening Tools", count=1) & HasGroup("Destruction Tools", count=1))
-        world.set_rule(leevaluable_to_leevaluablecomputers, Has("Lee Computers Unlock"))
-        world.set_rule(menu_to_leevaluablewoonderland, Has("Malice In Woonderland Unlock") & HasGroup("Wall Opening Tools", count=1))
-
-        world.set_rule(menu_to_marinavaluable, HasGroup("West Point Marina Unlock", count=1))
-        world.set_rule(marinavaluable_to_marinavaluablehard, HasGroup("West Point Marina Unlock", count=1) & HasGroup("Wall Opening Tools", count=1) & HasGroup("Destruction Tools", count=1))
-        world.set_rule(marinavaluable_to_marinavaluablemakingspace, Has("Making Space Unlock"))
-        world.set_rule(marinavaluable_to_marinavaluableafter, Has("Art Return Unlock") & HasGroup("Wall Opening Tools", count=1))
-
-        world.set_rule(menu_to_gordonvaluable, HasGroup("Villa Gordon Unlock", count=1))
-        world.set_rule(gordonvaluable_to_gordonvaluablehard, HasGroup("Villa Gordon Unlock", count=1) & HasGroup("Wall Opening Tools", count=1) & HasGroup("Destruction Tools", count=1))
-        world.set_rule(gordonvaluable_to_gordonvaluablefraud, Has("Insurance Fraud Unlock"))
-
-        world.set_rule(menu_to_hollowrockvaluable, HasGroup("Hollowrock Island Unlock", count=1))
-        world.set_rule(hollowrockvaluable_to_hollowrockvaluablehard, HasGroup("Hollowrock Island Unlock", count=1) & HasGroup("Wall Opening Tools", count=1) & HasGroup("Destruction Tools", count=1))
-        world.set_rule(hollowrockvaluable_to_hollowrockvaluabledishes, Has("An Assortment Of Dishes Unlock"))
-
-        world.set_rule(menu_to_evertidesvaluable, HasGroup("Evertides Mall Unlock", count=1))
-        world.set_rule(evertidesvaluable_to_evertidesvaluablehard, HasGroup("Wall Opening Tools", count=1) & HasGroup("Destruction Tools", count=1))
-        world.set_rule(evertidesvaluable_to_evertidesvaluablechaos, Has("Covert Chaos Unlock") & HasGroup("Wall Opening Tools", count=1))
-
-        world.set_rule(menu_to_frustrumvaluable, HasGroup("Frustrum Unlock", count=1))
-        world.set_rule(frustrumvaluable_to_frustrumvaluablehard, HasGroup("Frustrum Unlock", count=1) & HasGroup("Wall Opening Tools", count=1) & HasGroup("Destruction Tools", count=1))
-        world.set_rule(frustrumvaluable_to_frustrumvaluablechase, Has("The Chase Unlock") & HasGroup("Wall Opening Tools", count=1))
-
-        world.set_rule(menu_to_quilezvaluable, HasGroup("Quilez Security Unlock", count=1))
-        world.set_rule(quilezvaluable_to_quilezvaluablehard, HasGroup("Quilez Security Unlock", count=1) & HasGroup("Wall Opening Tools", count=1) & HasGroup("Destruction Tools", count=1))
-        world.set_rule(quilezvaluable_to_quilezvaluablecare, Has("Handle With Care Unlock"))
-
-        world.set_rule(menu_to_islavaluable, HasGroup("Isla Estocastica Unlock", count=1))
-        world.set_rule(islavaluable_to_islavaluablehard, HasGroup("Isla Estocastica Unlock", count=1) & HasGroup("Wall Opening Tools", count=1) & HasGroup("Destruction Tools", count=1))
-
-    if world.options.ValuableSanity and world.options.ToolUpgrades:
-
-        hollowrockvaluable_to_hollowrockvaluableevenharder = world.get_entrance("Hollowrock Valuables to Hollowrock Valuables Even Harder")
-        world.set_rule(hollowrockvaluable_to_hollowrockvaluableevenharder, HasGroup("Hollowrock Island Unlock", count=1) & Has("Plank Unlock") & Has("Plank Amount Upgrade", count=3))
+    if "Time Campers" in world.options.CampaignSelection:
+        menu_to_stockingup = world.get_entrance("Main Menu to Stocking Up")
+        menu_to_goingvolatile = world.get_entrance("Main Menu to Going Volatile")
+        menu_to_hidingtraces = world.get_entrance("Main Menu to Hiding Traces")
+        menu_to_preemptiveprohibition = world.get_entrance("Main Menu to Preemptive Prohibition")
+        menu_to_tumblingaround = world.get_entrance("Main Menu to Tumbling Around")
+        menu_to_greasinggears = world.get_entrance("Main Menu to Greasing the Gears")
+        menu_to_timemotivationalreminder = world.get_entrance("Main Menu to Motivational Reminder")
+        menu_to_stolenhooves = world.get_entrance("Main Menu to Four Stolen Hooves")
+        menu_to_chochoosingpath = world.get_entrance("Main Menu to Cho-Choosing Path")
 
 
-    if world.options.ValuableSanity and not world.options.ToolUpgrades:
+        world.set_rule(menu_to_stockingup,  Has("Stocking Up Unlock") & HasGroup("(Time Campers) Heavy Destruction Tools", count=1) & Has("(Time Campers) Plank Unlock"))
+        world.set_rule(menu_to_goingvolatile,  Has("Going Volatile Unlock") & HasGroup("(Time Campers) Destruction Tools", count=2))
+        world.set_rule(menu_to_hidingtraces,  Has("Hiding Traces Unlock") & HasGroup("(Time Campers) Gun Tools", count=2))
+        world.set_rule(menu_to_preemptiveprohibition,  Has("Preemptive Prohibition Unlock") & HasGroup("(Time Campers) Heavy Destruction Tools", count=2))
+        world.set_rule(menu_to_tumblingaround,  Has("Tumbling Around Unlock") & Has("(Time Campers) Plank Unlock"))
+        world.set_rule(menu_to_greasinggears,  Has("Greasing the Gears Unlock") & HasGroup("(Time Campers) Destruction Tools", count=2) & Has("(Time Campers) Plank Unlock"))
+        world.set_rule(menu_to_timemotivationalreminder,  Has("(Time Campers) Motivational Reminder Unlock") & HasGroup("(Time Campers) Gun Tools", count=2) & Has("(Time Campers) Gunpowder Barrel Unlock"))
 
-        hollowrockvaluable_to_hollowrockvaluableevenharder = world.get_entrance("Hollowrock Valuables to Hollowrock Valuables Even Harder")
-        world.set_rule(hollowrockvaluable_to_hollowrockvaluableevenharder, HasGroup("Hollowrock Island Unlock", count=1))
+        world.set_rule(menu_to_stolenhooves,  Has("Four Stolen Hooves Unlock") & HasGroup("(Time Campers) Destruction Tools", count=1) & Has("(Time Campers) Rope Unlock"))
+
+        world.set_rule(menu_to_chochoosingpath,  Has("Cho-Choosing Path Unlock") & HasGroup("(Time Campers) Destruction Tools", count=3) & HasGroup("(Time Campers) Heavy Destruction Tools", count=4))
+
+        if world.options.TimeValuableSanity:
+            timehub_to_timehubhard = world.get_entrance("Time Hub Valuables to Time Hub Valuables Hard")
+            menu_to_combustown = world.get_entrance("Main Menu to Combustown Valuables")
+            menu_to_mineralravine = world.get_entrance("Main Menu to Mineral Ravine Valuables")
+
+            world.set_rule(timehub_to_timehubhard, Has("Greasing the Gears Unlock") | Has("(Time Campers) Motivational Reminder Unlock") | Has("Four Stolen Hooves Unlock") | Has("Cho-Choosing Path Unlock"))      # Come Back to This
+            world.set_rule(menu_to_combustown, HasGroup("Combustown Unlock", count=1))
+            world.set_rule(menu_to_mineralravine, HasGroup("Mineral Ravine Unlock", count=1))
+
+
 
 
 def set_all_location_rules(world: TeardownWorld) -> None:
@@ -475,40 +594,78 @@ def set_all_location_rules(world: TeardownWorld) -> None:
 
 
 def set_completion_condition(world: TeardownWorld) -> None:
+    completion_rules = []
 
-    if not world.options.EasyGoal:
-        if world.options.ToolUpgrades:
+    if "Missions Goal" in world.options.GoalSelection:
+        if world.options.FastGoal:
+            completion_rules.append(HasGroup("All Levels", count=world.options.MissionAmount.value))
 
-            world.set_completion_rule(
-                HasGroup("Levels", count=FromOption(MissionAmount))
-                & Has("Sledge Hammer Unlock")
-                & HasGroup("Destruction Tools", count=5)
-                & HasGroup("Gun Tools", count=2)
-                & Has("Shotgun Rounds Upgrade", count=5)
-                & Has("Shotgun Damage Upgrade", count=1)
-                & Has("Pipe Bomb Rounds Upgrade", count=3)
-                & Has("Pipe Bomb Blast Upgrade", count=1)
-                & Has("Gun Rounds Upgrade", count=2)
-                & Has("Gun Damage Upgrade", count=1)
-                & Has("Bomb Rounds Upgrade", count=4)
-                & Has("Bomb Blast Upgrade", count=1)
-                & Has("Rocket Launcher Rounds Upgrade", count=3)
-                & Has("Nitroglycerin Rounds Upgrade", count=1)
-                & Has("Nitroglycerin Blast Upgrade", count=1)
-                & Has("Hunting Rifle Rounds Upgrade", count=1)
-            )
         else:
-            world.set_completion_rule(
-                HasGroup("Levels", count=FromOption(MissionAmount))
-                & Has("Sledge Hammer Unlock")
-                & HasGroup("Destruction Tools", count=5)
-                & HasGroup("Gun Tools", count=2)
-            )
+            missionunlocks = []
 
+            if "Base Campaign" in world.options.CampaignSelection:
+
+                item_name_groups["All Base Game Levels"].remove("Old Building Problem Unlock")
+
+                for level in item_name_groups["All Base Game Levels"]:
+                    itempool.append(world.create_item(level))
+
+            # Make each rule set earlier it's own object and call them now?
+
+
+
+
+
+        completion_rules.append(Has("Golden Banana", required_bananas))
+
+    if "Campaigns Goal" in world.options.GoalSelection:
+
+
+        completion_rules.append(Has("Golden Banana", required_bananas))
+
+    if "Items Goal" in world.options.GoalSelection:
+
+        percent = world.options.ItemPercentage.value
+        required_bananas = math.ceil(20 * (percent / 100))
+
+        completion_rules.append(Has("Golden Banana", required_bananas))
+
+
+
+
+
+
+
+    if world.options.ToolUpgrades:
+        world.set_completion_rule(
+            HasGroup("Levels", count=FromOption(MissionAmount))
+            & Has("(Base Game) Sledge Hammer Unlock")
+            & HasGroup("(Base Game) Destruction Tools", count=5)
+            & HasGroup("(Base Game) Gun Tools", count=2)
+            & Has("Shotgun Rounds Upgrade", count=5)
+            & Has("Shotgun Damage Upgrade", count=1)
+            & Has("Pipe Bomb Rounds Upgrade", count=3)
+            & Has("Pipe Bomb Blast Upgrade", count=1)
+            & Has("Gun Rounds Upgrade", count=2)
+            & Has("Gun Damage Upgrade", count=1)
+            & Has("Bomb Rounds Upgrade", count=4)
+            & Has("Bomb Blast Upgrade", count=1)
+            & Has("Rocket Launcher Rounds Upgrade", count=3)
+            & Has("Nitroglycerin Rounds Upgrade", count=1)
+            & Has("Nitroglycerin Blast Upgrade", count=1)
+            & Has("Hunting Rifle Rounds Upgrade", count=1)
+            )
     else:
         world.set_completion_rule(
             HasGroup("Levels", count=FromOption(MissionAmount))
+            & Has("(Base Game) Sledge Hammer Unlock")
+            & HasGroup("(Base Game) Destruction Tools", count=5)
+            & HasGroup("(Base Game) Gun Tools", count=2)
         )
+
+    finalrule = And(*completion_rules) if completion_rules else True_()
+    world.set_completion_rule(finalrule)
+
 
 
 
