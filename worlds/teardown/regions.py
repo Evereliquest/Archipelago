@@ -41,7 +41,7 @@ def create_all_regions(world: TeardownWorld) -> None:
         regions.append(Region("The Speed Deal", world.player, world.multiworld))
         regions.append(Region("A Wet Affair", world.player, world.multiworld))
         regions.append(Region("Power Outage", world.player, world.multiworld))
-        regions.append(Region("Motivational Reminder", world.player, world.multiworld))
+        regions.append(Region("(Base Game) Motivational Reminder", world.player, world.multiworld))
         regions.append(Region("An Assortment Of Dishes", world.player, world.multiworld))
         regions.append(Region("Flooding", world.player, world.multiworld))
         regions.append(Region("The Chase", world.player, world.multiworld))
@@ -124,13 +124,13 @@ def create_all_regions(world: TeardownWorld) -> None:
         regions.append(Region("Preemptive Prohibition", world.player, world.multiworld))
         regions.append(Region("Tumbling Around", world.player, world.multiworld))
         regions.append(Region("Greasing the Gears", world.player, world.multiworld))
-        regions.append(Region("Time Motivational Reminder", world.player, world.multiworld))
+        regions.append(Region("(Time Campers) Motivational Reminder", world.player, world.multiworld))
         regions.append(Region("Four Stolen Hooves", world.player, world.multiworld))
         regions.append(Region("Cho-Choosing Path", world.player, world.multiworld))
 
         if world.options.TimeValuableSanity:
-            regions.append(Region("Hub Valuables", world.player, world.multiworld))
-            regions.append(Region("Hub Valuables Hard", world.player, world.multiworld))
+            regions.append(Region("Time Hub Valuables", world.player, world.multiworld))
+            regions.append(Region("Time Hub Valuables Hard", world.player, world.multiworld))
 
             regions.append(Region("Combustown Valuables", world.player, world.multiworld))
 
@@ -165,7 +165,7 @@ def connect_regions(world: TeardownWorld) -> None:
         menu.connect(world.get_region("The Speed Deal"), "Main Menu to The Speed Deal")
         menu.connect(world.get_region("A Wet Affair"), "Main Menu to A Wet Affair")
         menu.connect(world.get_region("Power Outage"), "Main Menu to Power Outage")
-        menu.connect(world.get_region("Motivational Reminder"), "Main Menu to Motivational Reminder")
+        menu.connect(world.get_region("(Base Game) Motivational Reminder"), "Main Menu to (Base Game) Motivational Reminder")
         menu.connect(world.get_region("An Assortment Of Dishes"), "Main Menu to An Assortment Of Dishes")
         menu.connect(world.get_region("Flooding"), "Main Menu to Flooding")
         menu.connect(world.get_region("The Chase"), "Main Menu to The Chase")
@@ -258,18 +258,18 @@ def connect_regions(world: TeardownWorld) -> None:
         menu.connect(world.get_region("Stocking Up"), "Main Menu to Stocking Up")
         menu.connect(world.get_region("Going Volatile"), "Main Menu to Going Volatile")
         menu.connect(world.get_region("Hiding Traces"), "Main Menu to Hiding Traces")
-        menu.connect(world.get_region("Preemptive Prohibition"), "Main Menu to Stocking Up")
+        menu.connect(world.get_region("Preemptive Prohibition"), "Main Menu to Preemptive Prohibition")
         menu.connect(world.get_region("Tumbling Around"), "Main Menu to Tumbling Around")
         menu.connect(world.get_region("Greasing the Gears"), "Main Menu to Greasing the Gears")
-        menu.connect(world.get_region("Time Motivational Reminder"), "Main Menu to Time Motivational Reminder")
+        menu.connect(world.get_region("(Time Campers) Motivational Reminder"), "Main Menu to (Time Campers) Motivational Reminder")
         menu.connect(world.get_region("Four Stolen Hooves"), "Main Menu to Four Stolen Hooves")
         menu.connect(world.get_region("Cho-Choosing Path"), "Main Menu to Cho-Choosing Path")
 
         if world.options.TimeValuableSanity:
-            timehubvaluable = world.get_region("Hub Valuables")
+            timehubvaluable = world.get_region("Time Hub Valuables")
+            menu.connect(timehubvaluable, "Main Menu to Time Hub Valuables")
 
-            menu.connect(timehubvaluable, "Main Menu to Hub Valuables")
-            timehubvaluable.connect(world.get_region("Hub Valuables Hard"), "Hub Valuables to Hub Valuables Hard")
+            timehubvaluable.connect(world.get_region("Time Hub Valuables Hard"), "Time Hub Valuables to Time Hub Valuables Hard")
 
             menu.connect(world.get_region("Combustown Valuables"), "Main Menu to Combustown Valuables")
 
