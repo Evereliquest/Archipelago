@@ -54,8 +54,7 @@ class TeardownWorld(World):
             "MissionAmount",
             "CampaignAmount",
             "ItemPercentage",
-            "FastGoal"
-             #"EasyGoal",
+            "FastGoal",
 
             "ToolUpgrades",
             "BundleTrack",
