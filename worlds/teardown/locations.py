@@ -500,7 +500,7 @@ def create_regular_locations(world: TeardownWorld) -> None:
         speeddeal = world.get_region("The Speed Deal")
         wetaffair = world.get_region("A Wet Affair")
         poweroutage = world.get_region("Power Outage")
-        motivationalreminder = world.get_region("Motivational Reminder")
+        basemotivationalreminder = world.get_region("(Base Game) Motivational Reminder")
         assortmentofdishes = world.get_region("An Assortment Of Dishes")
         flooding = world.get_region("Flooding")
         chase = world.get_region("The Chase")
@@ -643,14 +643,14 @@ def create_regular_locations(world: TeardownWorld) -> None:
         ])
         poweroutage.add_locations(poweroutage_locations, TeardownLocation)
 
-        motivationalreminder_locations = get_location_names_with_ids([
+        basemotivationalreminder_locations = get_location_names_with_ids([
             "(Base Game) Motivational Reminder Required 1",
             "(Base Game) Motivational Reminder Required 2",
             "(Base Game) Motivational Reminder Required 3",
             "(Base Game) Motivational Reminder Required 4",
             "(Base Game) Motivational Reminder Required 5",
         ])
-        motivationalreminder.add_locations(motivationalreminder_locations, TeardownLocation)
+        basemotivationalreminder.add_locations(basemotivationalreminder_locations, TeardownLocation)
 
         assortmentofdishes_locations = get_location_names_with_ids([
             "An Assortment Of Dishes Required 1",
@@ -896,12 +896,12 @@ def create_regular_locations(world: TeardownWorld) -> None:
             ])
             poweroutage.add_locations(poweroutage_locations, TeardownLocation)
 
-            motivationalreminder_locations = get_location_names_with_ids([
-                "Motivational Reminder Optional 1",
-                "Motivational Reminder Optional 2",
-                "Motivational Reminder Optional 3"
+            basemotivationalreminder_locations = get_location_names_with_ids([
+                "(Base Game) Motivational Reminder Optional 1",
+                "(Base Game) Motivational Reminder Optional 2",
+                "(Base Game) Motivational Reminder Optional 3"
             ])
-            motivationalreminder.add_locations(motivationalreminder_locations, TeardownLocation)
+            basemotivationalreminder.add_locations(basemotivationalreminder_locations, TeardownLocation)
 
             assortmentofdishes_locations = get_location_names_with_ids([
                 "An Assortment Of Dishes Optional 1",
@@ -1592,12 +1592,12 @@ def create_regular_locations(world: TeardownWorld) -> None:
 
     if "Time Campers" in world.options.CampaignSelection:
         stockingup = world.get_region("Stocking Up")
-        leecomputers = world.get_region("Going Volatile")
-        logindevices = world.get_region("Hiding Traces")
-        makingspace = world.get_region("Preemptive Prohibition")
-        classiccars = world.get_region("Tumbling Around")
-        gpsdevices = world.get_region("Greasing the Gears")
-        timemotivationalreminder = world.get_region("Motivational Reminder")
+        goingvolatile = world.get_region("Going Volatile")
+        hidingtraces = world.get_region("Hiding Traces")
+        preemptiveprohibition = world.get_region("Preemptive Prohibition")
+        tumblingaround = world.get_region("Tumbling Around")
+        greasinggears = world.get_region("Greasing the Gears")
+        timemotivationalreminder = world.get_region("(Time Campers) Motivational Reminder")
         stolenhooves = world.get_region("Four Stolen Hooves")
         chochoosingpath = world.get_region("Cho-Choosing Path")
 
@@ -1610,39 +1610,39 @@ def create_regular_locations(world: TeardownWorld) -> None:
         ])
         stockingup.add_locations(stockingup_locations, TeardownLocation)
 
-        leecomputers_locations = get_location_names_with_ids([
+        goingvolatile_locations = get_location_names_with_ids([
             "Going Volatile Required 1",
             "Going Volatile Required 2",
             "Going Volatile Required 3",
             "Going Volatile Optional 1",
             "Going Volatile Optional 2",
         ])
-        leecomputers.add_locations(leecomputers_locations, TeardownLocation)
+        goingvolatile.add_locations(goingvolatile_locations, TeardownLocation)
 
-        logindevices_locations = get_location_names_with_ids([
+        hidingtraces_locations = get_location_names_with_ids([
             "Hiding Traces Required 1",
             "Hiding Traces Required 2",
             "Hiding Traces Required 3",
             "Hiding Traces Required 4",
             "Hiding Traces Required 5",
         ])
-        logindevices.add_locations(logindevices_locations, TeardownLocation)
+        hidingtraces.add_locations(hidingtraces_locations, TeardownLocation)
 
-        makingspace_locations = get_location_names_with_ids([
+        preemptiveprohibition_locations = get_location_names_with_ids([
             "Preemptive Prohibition Required 1",
         ])
-        makingspace.add_locations(makingspace_locations, TeardownLocation)
+        preemptiveprohibition.add_locations(preemptiveprohibition_locations, TeardownLocation)
 
-        classiccars_locations = get_location_names_with_ids([
+        tumblingaround_locations = get_location_names_with_ids([
             "Tumbling Around Required 1",
             "Tumbling Around Required 2",
             "Tumbling Around Required 3",
             "Tumbling Around Required 4",
             "Tumbling Around Required 5",
         ])
-        classiccars.add_locations(classiccars_locations, TeardownLocation)
+        tumblingaround.add_locations(tumblingaround_locations, TeardownLocation)
 
-        gpsdevices_locations = get_location_names_with_ids([
+        greasinggears_locations = get_location_names_with_ids([
             "Greasing the Gears Required 1",
             "Greasing the Gears Required 2",
             "Greasing the Gears Required 3",
@@ -1652,7 +1652,7 @@ def create_regular_locations(world: TeardownWorld) -> None:
             "Greasing the Gears Optional 1",
             "Greasing the Gears Optional 2",
         ])
-        gpsdevices.add_locations(gpsdevices_locations, TeardownLocation)
+        greasinggears.add_locations(greasinggears_locations, TeardownLocation)
 
         timemotivationalreminder_locations = get_location_names_with_ids([
             "(Time Campers) Motivational Reminder Required 1",
@@ -1684,8 +1684,8 @@ def create_regular_locations(world: TeardownWorld) -> None:
 
 
         if world.options.TimeValuableSanity:
-            timehubvaluables = world.get_region("Hub Valuables")
-            timehubvaluableshard = world.get_region("Hub Valuables Hard")
+            timehubvaluables = world.get_region("Time Hub Valuables")
+            timehubvaluableshard = world.get_region("Time Hub Valuables Hard")
             combustownvaluables = world.get_region("Combustown Valuables")
             mineralravinevaluables = world.get_region("Mineral Ravine Valuables")
 
