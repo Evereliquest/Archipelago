@@ -389,95 +389,83 @@ item_group_list = {
 
 ],
 
-# Work On !!!!
-    "Easy Levels": [
-        "Old Building Problem Unlock",
-        "Lee Computers Unlock",
-        "Login Devices Unlock",
-        "Making Space Unlock",
-        "Classic Cars Unlock",
-        "The GPS Devices Unlock",
-        "The Car Wash Unlock",
-        "The Tower Unlock",
-        "Fine Arts Unlock",
-        "Covert Chaos Unlock",
-        "The Chase Unlock",
-        "Roborazzi Unlock",
-    ],
+#   ---
 
     "All Tools": [
         "(Base Game) Sledge Hammer Unlock",
         "(Base Game) Spraycan Unlock",
         "(Base Game) Extinguisher Unlock",
-        "Blowtorch Unlock",
+        "(Base Game) Blowtorch Unlock",
         "(Base Game) Shotgun Unlock",
         "(Base Game) Plank Unlock",
-        "Pipe Bomb Unlock",
-        "Gun Unlock",
-        "Bomb Unlock",
-        "Rocket Launcher Unlock",
-        "Rocket Booster Unlock",
-        "Leaf Blower Unlock",
-        "Cable Unlock",
-        "Vehicle Thruster Unlock",
-        "Nitroglycerin Unlock",
-        "Hunting Rifle Unlock",
-        "BlueTide Unlock",
-        "(Time Campers)Sledge Hammer Unlock",
-        "(Time Campers)Spraycan Unlock",
-        "(Time Campers)Extinguisher Unlock",
-        "Gunpowder Barrel Unlock",
-        "Blow Lamp Unlock",
-        "(Time Campers)Shotgun Unlock",
-        "(Time Campers)Plank Unlock",
-        "Rope Unlock",
-        "Dynamite Unlock",
-        "Dynamite Bundle Unlock",
-        "Revolver Unlock",
-        "TNT Unlock",
-        "Rifle Unlock",
-        "Horse Punch Unlock",
+        "(Base Game) Pipe Bomb Unlock",
+        "(Base Game) Gun Unlock",
+        "(Base Game) Bomb Unlock",
+        "(Base Game) Rocket Launcher Unlock",
+        "(Base Game) Rocket Booster Unlock",
+        "(Base Game) Leaf Blower Unlock",
+        "(Base Game) Cable Unlock",
+        "(Base Game) Vehicle Thruster Unlock",
+        "(Base Game) Nitroglycerin Unlock",
+        "(Base Game) Hunting Rifle Unlock",
+        "(Base Game) BlueTide Unlock",
 
+        "(Time Campers) Sledge Hammer Unlock",
+        "(Time Campers) Spraycan Unlock",
+        "(Time Campers) Extinguisher Unlock",
+        "(Time Campers) Gunpowder Barrel Unlock",
+        "(Time Campers) Blow Lamp Unlock",
+        "(Time Campers) Shotgun Unlock",
+        "(Time Campers) Plank Unlock",
+        "(Time Campers) Rope Unlock",
+        "(Time Campers) Dynamite Unlock",
+        "(Time Campers) Dynamite Bundle Unlock",
+        "(Time Campers) Revolver Unlock",
+        "(Time Campers) TNT Unlock",
+        "(Time Campers) Rifle Unlock",
+        "(Time Campers) Horse Punch Unlock",
     ],
 
     "Base Game Tools": [
         "(Base Game) Sledge Hammer Unlock",
         "(Base Game) Spraycan Unlock",
         "(Base Game) Extinguisher Unlock",
-        "Blowtorch Unlock",
+        "(Base Game) Blowtorch Unlock",
         "(Base Game) Shotgun Unlock",
         "(Base Game) Plank Unlock",
-        "Pipe Bomb Unlock",
-        "Gun Unlock",
-        "Bomb Unlock",
-        "Rocket Launcher Unlock",
-        "Rocket Booster Unlock",
-        "Leaf Blower Unlock",
-        "Cable Unlock",
-        "Vehicle Thruster Unlock",
-        "Nitroglycerin Unlock",
-        "Hunting Rifle Unlock",
-        "BlueTide Unlock",
+        "(Base Game) Pipe Bomb Unlock",
+        "(Base Game) Gun Unlock",
+        "(Base Game) Bomb Unlock",
+        "(Base Game) Rocket Launcher Unlock",
+        "(Base Game) Rocket Booster Unlock",
+        "(Base Game) Leaf Blower Unlock",
+        "(Base Game) Cable Unlock",
+        "(Base Game) Vehicle Thruster Unlock",
+        "(Base Game) Nitroglycerin Unlock",
+        "(Base Game) Hunting Rifle Unlock",
+        "(Base Game) BlueTide Unlock",
 
     ],
 
     "Time Camper Tools": [
-        "(Time Campers)Sledge Hammer Unlock",
-        "(Time Campers)Spraycan Unlock",
-        "(Time Campers)Extinguisher Unlock",
-        "Gunpowder Barrel Unlock",
-        "Blow Lamp Unlock",
-        "(Time Campers)Shotgun Unlock",
-        "(Time Campers)Plank Unlock",
-        "Rope Unlock",
-        "Dynamite Unlock",
-        "Dynamite Bundle Unlock",
-        "Revolver Unlock",
-        "TNT Unlock",
-        "Rifle Unlock",
-        "Horse Punch Unlock",
+        "(Time Campers) Sledge Hammer Unlock",
+        "(Time Campers) Spraycan Unlock",
+        "(Time Campers) Extinguisher Unlock",
+        "(Time Campers) Gunpowder Barrel Unlock",
+        "(Time Campers) Blow Lamp Unlock",
+        "(Time Campers) Shotgun Unlock",
+        "(Time Campers) Plank Unlock",
+        "(Time Campers) Rope Unlock",
+        "(Time Campers) Dynamite Unlock",
+        "(Time Campers) Dynamite Bundle Unlock",
+        "(Time Campers) Revolver Unlock",
+        "(Time Campers) TNT Unlock",
+        "(Time Campers) Rifle Unlock",
+        "(Time Campers) Horse Punch Unlock",
 
     ],
+
+#   ---
 
     "Cash Bundle": [
         "Cash Bundle 20",
@@ -490,6 +478,8 @@ item_group_list = {
         "Cash Bundle 3000",
 
     ],
+
+#   ---
 
     "Lee Chemicals Unlock": [
         "Lee Computers Unlock",
@@ -565,45 +555,283 @@ item_group_list = {
         "Cho-Choosing Path Unlock",
     ],
 
-    "Door Breaking Tools": [
-        "Sledge Hammer Unlock"
-        "Blowtorch Unlock",
-        "Shotgun Unlock",
-        "Gun Unlock",
-        "Pipe Bomb Unlock",
-        "Hunting Rifle Unlock",
+#   ---
+
+    "(Base Game) Door Breaking Tools": [
+        "(Base Game) Sledge Hammer Unlock",
+        "(Base Game) Blowtorch Unlock",
+        "(Base Game) Shotgun Unlock",
+        "(Base Game) Gun Unlock",
+        "(Base Game) Pipe Bomb Unlock",
+        "(Base Game) Hunting Rifle Unlock",
     ],
 
-    "Wall Opening Tools": [
-        "Sledge Hammer Unlock"
-        "Shotgun Unlock",
-        "Pipe Bomb Unlock",
-        "Bomb Unlock",
-        "Rocket Launcher Unlock",
+    "(Base Game) Wall Opening Tools": [
+        "(Base Game) Sledge Hammer Unlock",
+        "(Base Game) Shotgun Unlock",
+        "(Base Game) Pipe Bomb Unlock",
+        "(Base Game) Bomb Unlock",
+        "(Base Game) Rocket Launcher Unlock",
     ],
 
-    "Destruction Tools": [
-        "Shotgun Unlock",
-        "Pipe Bomb Unlock",
-        "Bomb Unlock",
-        "Rocket Launcher Unlock",
-        "Nitroglycerin Unlock",
+    "(Base Game) Destruction Tools": [
+        "(Base Game) Shotgun Unlock",
+        "(Base Game) Pipe Bomb Unlock",
+        "(Base Game) Bomb Unlock",
+        "(Base Game) Rocket Launcher Unlock",
+        "(Base Game) Nitroglycerin Unlock",
     ],
 
-    "Gun Tools": [
-        "Gun Unlock",
-        "Rocket Launcher Unlock",
-        "Hunting Rifle Unlock",
-
+    "(Base Game) Gun Tools": [
+        "(Base Game) Gun Unlock",
+        "(Base Game) Rocket Launcher Unlock",
+        "(Base Game) Hunting Rifle Unlock",
     ],
 
-    "Plank/Cable Unlock": [
-        "Plank Unlock",
-        "Cable Unlock",
+    "(Base Game) Plank/Cable Unlock": [
+        "(Base Game) Plank Unlock",
+        "(Base Game) Cable Unlock",
+    ],
+
+#   ---
+
+    "(Time Campers) Destruction Tools": [
+        "(Time Campers) Sledge Hammer Unlock",
+        "(Time Campers) Shotgun Unlock",
+        "(Time Campers) Dynamite Bundle Unlock",
+        "(Time Campers) Revolver Unlock",
+    ],
+
+    "(Time Campers) Heavy Destruction Tools": [
+        "(Time Campers) Shotgun Unlock",
+        "(Time Campers) Dynamite Unlock",
+        "(Time Campers) Dynamite Bundle Unlock",
+        "(Time Campers) TNT Unlock",
+    ],
+
+    "(Time Campers) Gun Tools": [
+        "(Time Campers) Shotgun Unlock",
+        "(Time Campers) Revolver Unlock",
+        "(Time Campers) Rifle Unlock",
     ],
 
 }
 
 
+Level_Requirements= {
+    "Old Building Problem Unlock": [],
+
+    "Lee Computers Unlock": [],
+
+    "Login Devices Unlock": [],
+
+    "Making Space Unlock": [],
+
+    "Classic Cars Unlock": [],
+
+    "The GPS Devices Unlock": [],
+
+    "The Car Wash Unlock": [],
+
+    "Heavy Lifting Unlock": [
+        (item_group_list["(Base Game) Wall Opening Tools"], 1),
+        (item_group_list["(Base Game) Plank/Cable Unlock"], 1),
+    ],
+
+    "The Tower Unlock": [],
+
+    "Fine Arts Unlock": [],
+
+    "Tool Up Unlock": [
+        (item_group_list["(Base Game) Wall Opening Tools"], 1),
+        (item_group_list["(Base Game) Destruction Tools"], 1),
+        (item_group_list["(Base Game) Plank/Cable Unlock"], 1),
+    ],
+
+    "Art Return Unlock": [
+        ("(Base Game) Extinguisher Unlock", 1)
+    ],
+
+    "Covert Chaos Unlock": [],
+
+    "Insurance Fraud Unlock": [
+        (item_group_list["(Base Game) Plank/Cable Unlock"], 1),
+    ],
+
+    "The BlueTide Computers Unlock": [
+        (item_group_list["(Base Game) Wall Opening Tools"], 1),
+        (item_group_list["(Base Game) Destruction Tools"], 1),
+    ],
+
+    "The Speed Deal Unlock": [
+        (item_group_list["(Base Game) Wall Opening Tools"], 1),
+        (item_group_list["(Base Game) Destruction Tools"], 1),
+    ],
+
+    "A Wet Affair Unlock": [
+        (item_group_list["(Base Game) Door Breaking Tools"], 1),
+        (item_group_list["(Base Game) Wall Opening Tools"], 1),
+    ],
+
+    "Power Outage Unlock": [
+        (item_group_list["(Base Game) Wall Opening Tools"], 1),
+        (item_group_list["(Base Game) Gun Tools"], 2),
+    ],
+
+    "(Base Game) Motivational Reminder Unlock": [
+        (item_group_list["(Base Game) Wall Opening Tools"], 1),
+        (item_group_list["(Base Game) Destruction Tools"], 1),
+        (item_group_list["(Base Game) Gun Tools"], 2),
+    ],
+
+    "An Assortment Of Dishes Unlock": [
+        (item_group_list["(Base Game) Door Breaking Tools"], 1),
+        (item_group_list["(Base Game) Wall Opening Tools"], 2),
+        (item_group_list["(Base Game) Destruction Tools"], 1),
+    ],
+
+    "Flooding Unlock": [
+        (item_group_list["(Base Game) Door Breaking Tools"], 1),
+        ("(Base Game) Plank Unlock", 1)
+    ],
+
+    "The Chase Unlock": [],
+
+    "Roborazzi Unlock": [],
+
+    "The Secret Ingredients Unlock": [
+        (item_group_list["(Base Game) Door Breaking Tools"], 1),
+        (item_group_list["(Base Game) Wall Opening Tools"], 1),
+        (item_group_list["(Base Game) Destruction Tools"], 2),
+    ],
+
+    "The BlueTide Shortage Unlock": [
+        (item_group_list["(Base Game) Wall Opening Tools"], 1),
+        (item_group_list["(Base Game) Plank/Cable Unlock"], 1),
+    ],
+
+    "The Shipping Logs Unlock": [
+        (item_group_list["(Base Game) Wall Opening Tools"], 2),
+    ],
+
+    "The Alarm System Unlock": [
+        (item_group_list["(Base Game) Destruction Tools"], 1),
+        (item_group_list["(Base Game) Wall Opening Tools"], 1),
+        (item_group_list["(Base Game) Door Breaking Tools"], 1),
+    ],
+
+    "Moving The Goods Unlock": [
+        (item_group_list["(Base Game) Destruction Tools"], 1),
+        (item_group_list["(Base Game) Wall Opening Tools"], 1),
+        (item_group_list["(Base Game) Door Breaking Tools"], 1),
+    ],
+
+    "Havoc In Paradise Unlock": [
+        (item_group_list["(Base Game) Destruction Tools"], 1),
+        (item_group_list["(Base Game) Wall Opening Tools"], 1),
+        (item_group_list["(Base Game) Door Breaking Tools"], 1),
+    ],
+
+    "Elena's Revenge Unlock": [
+        (item_group_list["(Base Game) Destruction Tools"], 1),
+        (item_group_list["(Base Game) Wall Opening Tools"], 1),
+        (item_group_list["(Base Game) Door Breaking Tools"], 1),
+    ],
+
+    "Truckload Of Trouble Unlock": [
+        (item_group_list["(Base Game) Plank/Cable Unlock"], 1),
+    ],
+
+    "Ornament Ordeal Unlock": [
+        (item_group_list["(Base Game) Wall Opening Tools"], 3),
+        (item_group_list["(Base Game) Gun Tools"], 1),
+    ],
+
+    "The Quilez Tools Unlock": [
+        (item_group_list["(Base Game) Wall Opening Tools"], 2),
+        (item_group_list["(Base Game) Destruction Tools"], 2),
+        ("(Base Game) Plank Unlock", 1),
+        ("(Base Game) BlueTide Unlock", 1),
+    ],
+
+    "Connecting The Dots Unlock": [
+        (item_group_list["(Base Game) Wall Opening Tools"], 2),
+        (item_group_list["(Base Game) Destruction Tools"], 3),
+    ],
+
+    "The Pawn Shop Unlock": [
+        (item_group_list["(Base Game) Wall Opening Tools"], 2),
+        ("(Base Game) Plank Unlock", 1),
+    ],
+
+    "The Droid Abduction Unlock": [
+        (item_group_list["(Base Game) Wall Opening Tools"], 2),
+        (item_group_list["(Base Game) Destruction Tools"], 2),
+    ],
+
+    "Malice In Woonderland Unlock": [
+        (item_group_list["(Base Game) Destruction Tools"], 3),
+        (item_group_list["(Base Game) Gun Tools"], 2),
+        ("(Base Game) Nitroglycerin Unlock", 1),
+    ],
+
+    "Handle With Care Unlock": [
+        (item_group_list["(Base Game) Wall Opening Tools"], 2),
+        (item_group_list["(Base Game) Destruction Tools"], 1),
+        ("(Base Game) Rocket Launcher Unlock", 1),
+    ],
+
+    "Droid Dismount Unlock": [
+        ("(Base Game) Shotgun Unlock", 1),
+        ("(Base Game) Rocket Launcher Unlock", 1),
+    ],
+
+    "The Final Diversion Unlock": [
+        (item_group_list["(Base Game) Destruction Tools"], 4),
+    ],
+
+#   ---
+
+    "Stocking Up Unlock": [
+        (item_group_list["(Time Campers) Heavy Destruction Tools"], 1),
+        ("(Time Campers) Plank Unlock", 1),
+    ],
+
+    "Going Volatile Unlock": [
+        (item_group_list["(Time Campers) Destruction Tools"], 2),
+    ],
+
+    "Hiding Traces Unlock": [
+        (item_group_list["(Time Campers) Gun Tools"], 2),
+    ],
+
+    "Preemptive Prohibition Unlock": [
+        (item_group_list["(Time Campers) Heavy Destruction Tools"], 2),
+    ],
+
+    "Tumbling Around Unlock": [
+        ("(Time Campers) Plank Unlock", 1),
+    ],
+
+    "Greasing the Gears Unlock": [
+        ("(Time Campers) Plank Unlock", 1),
+        (item_group_list["(Time Campers) Destruction Tools"], 2),
+    ],
+
+    "(Time Campers) Motivational Reminder Unlock": [
+        ("(Time Campers) Gunpowder Barrel Unlock", 1),
+        (item_group_list["(Time Campers) Gun Tools"], 2),
+    ],
+
+    "Four Stolen Hooves Unlock": [
+        ("(Time Campers) Rope Unlock", 1),
+        (item_group_list["(Time Campers) Destruction Tools"], 1),
+    ],
+
+    "Cho-Choosing Path Unlock": [
+        (item_group_list["(Time Campers) Destruction Tools"], 3),
+        (item_group_list["(Time Campers) Heavy Destruction Tools"], 4),
+    ],
+}
 
 
