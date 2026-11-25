@@ -31,7 +31,7 @@ class CampaignSelection(OptionSet):
     schema = Schema(And(set, len),
                     error="Teardown option 'Campaign Selection' is empty. Add at least one campaign")
 
-class GoalSelection(Choice):
+class GoalSelection(OptionSet):
     """
     Which goals are enabled?
     Choose as many or as few as you want (Must have 1 at least)
@@ -44,7 +44,7 @@ class GoalSelection(Choice):
         - Makes part of your goal completing a determined amount of campaigns from all enabled campaigns
 
     - Items Goal
-        - Makes part of your goal collecting a determined amount of 'Destruction Fragment' items from the multiworld
+        - Makes part of your goal collecting a determined amount of 'Golden Banana' items from the multiworld
         (Item only affects goal, no effect on gameplay)
     """
 
@@ -71,7 +71,7 @@ class MissionAmount(Range):
     display_name = "Mission Goal Amount"
 
     range_start = 1
-    range_end = 47
+    range_end = 49
     default = 20
 
 class CampaignAmount(Range):
@@ -87,7 +87,7 @@ class CampaignAmount(Range):
 class ItemPercentage(Range):
     """
     What Percentage Items to Complete Items Goal, If Enabled
-        20 'Destruction Fragment' Items will be created
+        20 'Golden Banana' Items will be created
     """
     display_name = "Items Goal Percentage"
 
@@ -96,7 +96,7 @@ class ItemPercentage(Range):
     default = 80
 
 
-class FastGoal(Toggle):
+class FastGoal(DefaultOnToggle):
    """
    Completes Missions goal and Campaigns goal when you receive the required amount of mission unlocks for either/both
 
@@ -106,15 +106,9 @@ class FastGoal(Toggle):
    """
    display_name = "Fast Goal"
 
-#class EasyGoal(Toggle):
-#   """
-#   Immidiently goals the slot upon unlocking the final level instead of requiring completion of it (I prefer the cinimatic ending of the level personally).
-#   """
-#   display_name = "Easy Goal"
-
 #---
 
-class RandomizeStartingTools(Toggle):
+class RandomizeStartingTools(DefaultOnToggle):
     """
     If enabled, the starting tools will be randomized for each enabled campaign.
     """
@@ -124,6 +118,7 @@ class AmountTools(Range):
     """
     Amount of Starting Tools between 0 and 17. Default is 3, only used if tools are randomized
     Each campaign is randomized independently
+    More tools means easier missions and is easier on generation (depending on options)
     If set above a campaign's maximum it will be reduced for that campaign (Above max reduces to max)
     """
     display_name = "Number of Starting Tools"
@@ -142,8 +137,8 @@ class RandomizeStartingLevel(DefaultOnToggle):
 
 class AmountLevels(Range):
     """
-    Amount of starting levels if levels are randomized
-    Will randomly give easy levels from any enabled campaign
+    Amount of starting levels if the starting level is randomized
+    Will randomly give levels from any enabled campaign with your tools accounted for
     """
     display_name = "Number of Starting Levels"
 
@@ -201,7 +196,6 @@ class TeardownOptions(PerGameCommonOptions):
     CampaignAmount: CampaignAmount
     ItemPercentage: ItemPercentage
     FastGoal: FastGoal
-#    EasyGoal: EasyGoal
 
     StartingTool: RandomizeStartingTools
     AmountTools: AmountTools
@@ -224,7 +218,6 @@ option_groups = [
         CampaignAmount,
         ItemPercentage,
         FastGoal,
-#        EasyGoal
     ],),
 
     OptionGroup("Overall Gameplay Options", [
@@ -232,6 +225,7 @@ option_groups = [
         AmountTools,
         RandomizeStartingLevel,
         AmountLevels,
+        OptionalObjectives,
     ], ),
 
     OptionGroup("Basegame Campaign Options", [
