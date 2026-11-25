@@ -2,18 +2,25 @@ from .bases import TeardownTestBase
 
 
 class BasicTestLogic(TeardownTestBase):
-    # Our test base is a subclass of WorldTestBase.
-    # WorldTestBase takes a dict of options and sets up a multiworld for you with a single world of your game.
-    # The world will have the options you specified.
+    # The world will have the options you specified and default that you don't
     options = {
-        "MissionAmount": 39,
+        "CampaignSelection": "Base Campaign",
+        "GoalSelection": "Missions Goal",
+        "MissionAmount": 30,
+        "CampaignAmount": 1,
+        "ItemPercentage": 80,
+        "FastGoal": True,
+
         "StartingTool": False,
         "AmountTools": 3,
         "StartingLevel": True,
         "AmountLevels": 1,
         "OptionalObjectives": True,
+
         "ToolUpgrades": True,
         "BundleTrack": False,
         "ValuableSanity": False,
+
+        "TimeValuableSanity": False,
 
     }
