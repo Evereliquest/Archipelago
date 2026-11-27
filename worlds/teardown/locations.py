@@ -445,9 +445,9 @@ LOCATION_NAME_TO_ID = {
 
 #   Time Campers Souvenirs (Valuables)
 
-    "Hand-Crafted Drum Valuable": 1331, # Hub, possible to get, think about what I want
-    "Red Metal Pickaxe Valuable": 1332,  # Hub, behind certai nmission or something
-    "Old Lamp Valuable": 1333,  # Hub, behind certai nmission or something
+    "Hand-Crafted Drum Valuable": 1331,
+    "Red Metal Pickaxe Valuable": 1332,
+    "Old Lamp Valuable": 1333,
 
 #   Combustown any level no tools
     "Giant Skull Valuable": 1341,
@@ -479,7 +479,6 @@ def create_all_locations(world: TeardownWorld) -> None:
     create_regular_locations(world)
 
 def create_regular_locations(world: TeardownWorld) -> None:
-    # Before we do anything, we can grab our regions we created by using world.get_region()
 
     if "Base Campaign" in world.options.CampaignSelection:
         oldbuildingproblem = world.get_region("Old Building Problem")
