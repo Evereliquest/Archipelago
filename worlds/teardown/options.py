@@ -120,6 +120,7 @@ class AmountTools(Range):
     Each campaign is randomized independently
     More tools means easier missions and is easier on generation (depending on options)
     If set above a campaign's maximum it will be reduced for that campaign (Above max reduces to max)
+    If set to 0 Time Campers automatically grants 1
     """
     display_name = "Number of Starting Tools"
 
