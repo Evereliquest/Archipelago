@@ -335,7 +335,6 @@ def create_item_with_correct_classification(world: TeardownWorld, name: str) -> 
 
 
 def create_all_items(world: TeardownWorld) -> None:
-    rolled_tools = set()
     itempool: list[Item] = [
 
     ]
@@ -429,47 +428,168 @@ def create_all_items(world: TeardownWorld) -> None:
         itempool.append(world.create_item("Cash Bundle 3000"))
 
 
-        if world.options.StartingTool:
-            amount = world.options.AmountTools.value
-            startingtools = list(item_name_groups["Base Game Tools"])
 
-            for number in range(amount):
-                chosentool = world.random.choice(startingtools)
+        amountlevelsbase = min(world.options.AmountLevels.value, 40)
+        amounttoolsbase = min(world.options.AmountTools.value, 17)
+        all_base_tools = list(item_group_list["Base Game Tools"])
 
-                startingtools.remove(chosentool)
+        if world.options.StartingLevel:
+            if not world.options.StartingTool:
+                world.push_precollected(world.create_item("(Base Game) Sledge Hammer Unlock"))
+                world.push_precollected(world.create_item("(Base Game) Spraycan Unlock"))
+                world.push_precollected(world.create_item("(Base Game) Extinguisher Unlock"))
 
-                world.push_precollected(world.create_item(chosentool))
-                rolled_tools.add(chosentool)
+                default_start_tools = {
+                    "(Base Game) Sledge Hammer Unlock",
+                    "(Base Game) Spraycan Unlock",
+                    "(Base Game) Extinguisher Unlock",
+                }
+                for tool in all_base_tools:
+                    if tool not in default_start_tools:
+                        itempool.append(world.create_item(tool))
 
-            for leftover in startingtools:
-                itempool.append(world.create_item(leftover))
+                allowed_starting_tools = {
+                    "(Base Game) Sledge Hammer Unlock",
+                    "(Base Game) Extinguisher Unlock",
+                }
 
+                allowed_levels = []
+                other_levels = []
+
+                for level in item_group_list["All Base Game Levels"]:
+                    if level in Level_Requirements:
+                        requirements = Level_Requirements[level]
+
+                        is_valid = True
+                        for group, min_needed in requirements:
+                            if isinstance(group, str):
+                                if group not in allowed_starting_tools:
+                                    is_valid = False
+                                    break
+                            else:
+                                matching_tools = [t for t in group if t in allowed_starting_tools]
+                                if len(matching_tools) < min_needed:
+                                    is_valid = False
+                                    break
+
+                        if is_valid:
+                            allowed_levels.append(level)
+                        else:
+                            other_levels.append(level)
+
+                for _ in range(amountlevelsbase):
+                    if allowed_levels:
+                        chosen_level = world.random.choice(allowed_levels)
+                        allowed_levels.remove(chosen_level)
+                    else:
+                        chosen_level = world.random.choice(other_levels)
+                        other_levels.remove(chosen_level)
+
+                    world.push_precollected(world.create_item(chosen_level))
+
+                for leftover in allowed_levels + other_levels:
+                    itempool.append(world.create_item(leftover))
+
+            else:
+                banned_starting_levels = {
+                    "Flooding Unlock",
+                    "The Quilez Tools Unlock",
+                    "Malice In Woonderland Unlock",
+                    "Handle With Care Unlock",
+                    "Droid Dismount Unlock",
+                    "The Final Diversion Unlock",
+                }
+
+                eligible_levels = []
+                for level in item_group_list["All Base Game Levels"]:
+                    if level in Level_Requirements and level not in banned_starting_levels:
+                        requirements = Level_Requirements[level]
+                        total_tools_needed = sum(min_needed for group, min_needed in requirements)
+
+                        if total_tools_needed <= amounttoolsbase:
+                            eligible_levels.append((level, requirements))
+
+                starting_levels = []
+                starting_tools = []
+
+                for i in range(amountlevelsbase):
+                    if eligible_levels:
+                        chosen_level, requirements = world.random.choice(eligible_levels)
+                        eligible_levels = [item for item in eligible_levels if item[0] != chosen_level]
+                        starting_levels.append(chosen_level)
+
+                        if i == 0:
+                            for group, min_needed in requirements:
+                                if isinstance(group, str):
+                                    if group not in starting_tools:
+                                        starting_tools.append(group)
+                                else:
+                                    tools_to_add = world.random.sample(group, min(min_needed, len(group)))
+                                    for tool in tools_to_add:
+                                        if tool not in starting_tools:
+                                            starting_tools.append(tool)
+
+                needed_extra_tools = amounttoolsbase - len(starting_tools)
+                if needed_extra_tools > 0:
+                    pool_for_extra = [t for t in all_base_tools if t not in starting_tools]
+                    num_to_pick = min(needed_extra_tools, len(pool_for_extra))
+                    starting_tools.extend(world.random.sample(pool_for_extra, num_to_pick))
+
+                for level in starting_levels:
+                    world.push_precollected(world.create_item(level))
+
+                for tool in starting_tools:
+                    world.push_precollected(world.create_item(tool))
+
+                chosen_level_names = set(starting_levels)
+                for level in item_group_list["All Base Game Levels"]:
+                    if level not in chosen_level_names:
+                        itempool.append(world.create_item(level))
+
+                chosen_tool_names = set(starting_tools)
+                for tool in all_base_tools:
+                    if tool not in chosen_tool_names:
+                        itempool.append(world.create_item(tool))
 
         else:
-            world.push_precollected(world.create_item("(Base Game) Sledge Hammer Unlock"))
-            world.push_precollected(world.create_item("(Base Game) Spraycan Unlock"))
-            world.push_precollected(world.create_item("(Base Game) Extinguisher Unlock"))
+            if not world.options.StartingTool:
+                world.push_precollected(world.create_item("(Base Game) Sledge Hammer Unlock"))
+                world.push_precollected(world.create_item("(Base Game) Spraycan Unlock"))
+                world.push_precollected(world.create_item("(Base Game) Extinguisher Unlock"))
 
-            rolled_tools.update([
-                "(Base Game) Sledge Hammer Unlock",
-                "(Base Game) Spraycan Unlock",
-                "(Base Game) Extinguisher Unlock"
-            ])
+                default_start_tools = {
+                    "(Base Game) Sledge Hammer Unlock",
+                    "(Base Game) Spraycan Unlock",
+                    "(Base Game) Extinguisher Unlock",
+                }
+                for tool in all_base_tools:
+                    if tool not in default_start_tools:
+                        itempool.append(world.create_item(tool))
 
-            itempool.append(world.create_item("(Base Game) Blowtorch Unlock"))
-            itempool.append(world.create_item("(Base Game) Shotgun Unlock"))
-            itempool.append(world.create_item("(Base Game) Plank Unlock"))
-            itempool.append(world.create_item("(Base Game) Pipe Bomb Unlock"))
-            itempool.append(world.create_item("(Base Game) Gun Unlock"))
-            itempool.append(world.create_item("(Base Game) Bomb Unlock"))
-            itempool.append(world.create_item("(Base Game) Rocket Launcher Unlock"))
-            itempool.append(world.create_item("(Base Game) Rocket Booster Unlock"))
-            itempool.append(world.create_item("(Base Game) Leaf Blower Unlock"))
-            itempool.append(world.create_item("(Base Game) Cable Unlock"))
-            itempool.append(world.create_item("(Base Game) Vehicle Thruster Unlock"))
-            itempool.append(world.create_item("(Base Game) Nitroglycerin Unlock"))
-            itempool.append(world.create_item("(Base Game) Hunting Rifle Unlock"))
-            itempool.append(world.create_item("(Base Game) BlueTide Unlock"))
+                world.push_precollected(world.create_item("Old Building Problem Unlock"))
+
+                for level in item_group_list["All Base Game Levels"]:
+                    if level != "Old Building Problem Unlock":
+                        itempool.append(world.create_item(level))
+            else:
+                starting_tools = []
+                num_to_pick = min(amounttoolsbase, len(all_base_tools))
+                if num_to_pick > 0:
+                    starting_tools = world.random.sample(all_base_tools, num_to_pick)
+
+                for tool in starting_tools:
+                    world.push_precollected(world.create_item(tool))
+
+                chosen_tools = set(starting_tools)
+                for tool in all_base_tools:
+                    if tool not in chosen_tools:
+                        itempool.append(world.create_item(tool))
+
+                world.push_precollected(world.create_item("Old Building Problem Unlock"))
+
+                for level in item_group_list["All Base Game Levels"]:
+                    if level != "Old Building Problem Unlock":
+                        itempool.append(world.create_item(level))
 
 
         if world.options.ToolUpgrades:
@@ -618,117 +738,206 @@ def create_all_items(world: TeardownWorld) -> None:
 
 
     if "Time Campers" in world.options.CampaignSelection:
+        amountlevelstime = min(world.options.AmountLevels.value, 9)
+        amounttoolstime = max(1, min(world.options.AmountTools.value, 14))
+        all_tc_tools = list(item_group_list["Time Campers Tools"]) if "Time Campers Tools" in item_group_list else []
 
-        if world.options.StartingTool:
+        if world.options.StartingLevel:
+            if not world.options.StartingTool:
+                world.push_precollected(world.create_item("(Time Campers) Sledge Hammer Unlock"))
+                world.push_precollected(world.create_item("(Time Campers) Spraycan Unlock"))
+                world.push_precollected(world.create_item("(Time Campers) Extinguisher Unlock"))
+                world.push_precollected(world.create_item("(Time Campers) Blow Lamp Unlock"))
+                world.push_precollected(world.create_item("(Time Campers) Shotgun Unlock"))
+                world.push_precollected(world.create_item("(Time Campers) Plank Unlock"))
 
-            amount = min(world.options.AmountTools.value, len(item_name_groups["Time Camper Tools"]))
-            startingtools = list(item_name_groups["Time Camper Tools"])
+                default_tc_tools = {
+                    "(Time Campers) Sledge Hammer Unlock",
+                    "(Time Campers) Spraycan Unlock",
+                    "(Time Campers) Extinguisher Unlock",
+                    "(Time Campers) Blow Lamp Unlock",
+                    "(Time Campers) Shotgun Unlock",
+                    "(Time Campers) Plank Unlock",
+                }
+                for tool in all_tc_tools:
+                    if tool not in default_tc_tools:
+                        itempool.append(world.create_item(tool))
 
-            for number in range(amount):
-                chosentool = world.random.choice(startingtools)
+                allowed_starting_tools = {
+                    "(Time Campers) Sledge Hammer Unlock",
+                    "(Time Campers) Extinguisher Unlock",
+                }
 
-                startingtools.remove(chosentool)
+                sledge_only_levels = []
+                other_levels = []
 
-                world.push_precollected(world.create_item(chosentool))
-                rolled_tools.add(chosentool)
+                for level in item_group_list["All Time Camper Levels"]:
+                    if level in Level_Requirements:
+                        requirements = Level_Requirements[level]
 
-            for leftover in startingtools:
-                itempool.append(world.create_item(leftover))
+                        is_sledge_only = True
+                        for group, min_needed in requirements:
+                            if isinstance(group, str):
+                                if group not in allowed_starting_tools:
+                                    is_sledge_only = False
+                                    break
+                            else:
+                                matching_tools = [t for t in group if t in allowed_starting_tools]
+                                if len(matching_tools) < min_needed:
+                                    is_sledge_only = False
+                                    break
 
+                        if is_sledge_only:
+                            sledge_only_levels.append(level)
+                        else:
+                            other_levels.append(level)
+
+                for _ in range(amountlevelstime):
+                    if sledge_only_levels:
+                        chosen_level = world.random.choice(sledge_only_levels)
+                        sledge_only_levels.remove(chosen_level)
+                    else:
+                        chosen_level = world.random.choice(other_levels)
+                        other_levels.remove(chosen_level)
+
+                    world.push_precollected(world.create_item(chosen_level))
+
+                for leftover in sledge_only_levels + other_levels:
+                    itempool.append(world.create_item(leftover))
+            else:
+
+                eligible_levels = []
+                for level in item_group_list["All Time Camper Levels"]:
+                    if level in Level_Requirements:
+                        requirements = Level_Requirements[level]
+                        total_tools_needed = sum(min_needed for group, min_needed in requirements)
+
+                        if total_tools_needed <= amounttoolstime:
+                            eligible_levels.append((level, requirements))
+
+                starting_levels = []
+                starting_tools = []
+
+                for i in range(amountlevelstime):
+                    if eligible_levels:
+                        chosen_level, requirements = world.random.choice(eligible_levels)
+                        eligible_levels = [item for item in eligible_levels if item[0] != chosen_level]
+                        starting_levels.append(chosen_level)
+
+                        # Extract individual tools needed only for the first level
+                        if i == 0:
+                            for group, min_needed in requirements:
+                                if isinstance(group, str):
+                                    if group not in starting_tools:
+                                        starting_tools.append(group)
+                                else:
+                                    tools_to_add = world.random.sample(group, min(min_needed, len(group)))
+                                    for tool in tools_to_add:
+                                        if tool not in starting_tools:
+                                            starting_tools.append(tool)
+
+                # Gather fallback Time Camper tools if all_tc_tools is empty
+                if not all_tc_tools:
+                    tool_group_keys = [
+                        "(Time Campers) Destruction Tools",
+                        "(Time Campers) Heavy Destruction Tools",
+                        "(Time Campers) Gun Tools",
+                    ]
+                    for key in tool_group_keys:
+                        if key in item_group_list:
+                            for tool in item_group_list[key]:
+                                if tool not in all_tc_tools:
+                                    all_tc_tools.append(tool)
+                    single_tc_tools = [
+                        "(Time Campers) Plank Unlock",
+                        "(Time Campers) Rope Unlock",
+                        "(Time Campers) Gunpowder Barrel Unlock",
+                    ]
+                    for tool in single_tc_tools:
+                        if tool not in all_tc_tools:
+                            all_tc_tools.append(tool)
+
+                # Fill remaining starting tool slots up to amounttoolstime (outside the level loop!)
+                needed_extra_tools = amounttoolstime - len(starting_tools)
+                if needed_extra_tools > 0:
+                    pool_for_extra = [t for t in all_tc_tools if t not in starting_tools]
+                    num_to_pick = min(needed_extra_tools, len(pool_for_extra))
+                    starting_tools.extend(world.random.sample(pool_for_extra, num_to_pick))
+
+                # Push all precollected starting levels and tools
+                for level in starting_levels:
+                    world.push_precollected(world.create_item(level))
+
+                for tool in starting_tools:
+                    world.push_precollected(world.create_item(tool))
+
+                # Append all remaining unchosen levels and tools to the itempool
+                chosen_level_names = set(starting_levels)
+                for level in item_group_list["All Time Camper Levels"]:
+                    if level not in chosen_level_names:
+                        itempool.append(world.create_item(level))
+
+                chosen_tool_names = set(starting_tools)
+                for tool in all_tc_tools:
+                    if tool not in chosen_tool_names:
+                        itempool.append(world.create_item(tool))
 
         else:
-            world.push_precollected(world.create_item("(Time Campers) Sledge Hammer Unlock"))
-            world.push_precollected(world.create_item("(Time Campers) Spraycan Unlock"))
-            world.push_precollected(world.create_item("(Time Campers) Extinguisher Unlock"))
+            if world.options.StartingTool:
+                amount_tools = max(2, min(world.options.AmountTools.value, 14))
 
-            rolled_tools.update([
-                "(Time Campers) Sledge Hammer Unlock",
-                "(Time Campers) Spraycan Unlock",
-                "(Time Campers) Extinguisher Unlock"
-            ])
+                starting_tools = ["(Time Campers) Plank Unlock"]
+                heavy_tools = list(item_group_list["(Time Campers) Heavy Destruction Tools"])
+                if heavy_tools:
+                    starting_tools.append(world.random.choice(heavy_tools))
 
-            itempool.append(world.create_item("(Time Campers) Gunpowder Barrel Unlock"))
-            itempool.append(world.create_item("(Time Campers) Blow Lamp Unlock"))
-            itempool.append(world.create_item("(Time Campers) Shotgun Unlock"))
-            itempool.append(world.create_item("(Time Campers) Plank Unlock"))
-            itempool.append(world.create_item("(Time Campers) Rope Unlock"))
-            itempool.append(world.create_item("(Time Campers) Dynamite Unlock"))
-            itempool.append(world.create_item("(Time Campers) Dynamite Bundle Unlock"))
-            itempool.append(world.create_item("(Time Campers) Revolver Unlock"))
-            itempool.append(world.create_item("(Time Campers) TNT Unlock"))
-            itempool.append(world.create_item("(Time Campers) Rifle Unlock"))
-            itempool.append(world.create_item("(Time Campers) Horse Punch Unlock"))
+                remaining_pool = [
+                    tool for tool in item_group_list["All Time Camper Tools"]
+                    if tool not in starting_tools
+                ]
 
-#   ----
+                needed_extra = amount_tools - len(starting_tools)
+                if needed_extra > 0 and remaining_pool:
+                    starting_tools.extend(world.random.sample(remaining_pool, min(needed_extra, len(remaining_pool))))
 
-    if not world.options.StartingLevel:
-        if "Base Campaign" in world.options.CampaignSelection:
-            base_levels = list(item_name_groups["All Base Game Levels"])
+                for tool in item_group_list["All Time Camper Tools"]:
+                    if tool in starting_tools:
+                        world.push_precollected(world.create_item(tool))
+                    else:
+                        itempool.append(world.create_item(tool))
 
-            world.push_precollected(world.create_item("Old Building Problem Unlock"))
-            base_levels.remove("Old Building Problem Unlock")
+                world.push_precollected(world.create_item("Stocking Up Unlock"))
 
-            for level in base_levels:
-                itempool.append(world.create_item(level))
+                for level in item_group_list["All Time Camper Levels"]:
+                    if level != "Stocking Up Unlock":
+                        itempool.append(world.create_item(level))
 
-
-        if "Time Campers" in world.options.CampaignSelection:
-            base_levels = list(item_name_groups["All Time Camper Levels"])
-
-            world.push_precollected(world.create_item("Stocking Up Unlock"))
-            item_group_list["All Time Camper Levels"].remove("Stocking Up Unlock")
-
-            for level in base_levels:
-                itempool.append(world.create_item(level))
-
-
-    else:
-        all_levels = []
-        if "Base Campaign" in world.options.CampaignSelection:
-            base_levels = list(item_name_groups["All Base Game Levels"])
-            all_levels.extend(base_levels)
-
-        if "Time Campers" in world.options.CampaignSelection:
-            base_levels = list(item_name_groups["All Time Camper Levels"])
-            all_levels.extend(base_levels)
-
-        amountlevels = world.options.AmountLevels.value
-        available_levels = []
-        locked_levels = []
-
-        active_level_requirements = {
-            level: reqs for level, reqs in Level_Requirements.items()
-            if level in all_levels
-        }
-
-#   required_groups can equal nothing, which means no tools needed
-        for level, required_groups in active_level_requirements.items():
-            if level not in available_levels and level not in locked_levels:
-
-                if all(sum(1 for tool in group if tool in rolled_tools) >= min_needed for group, min_needed in required_groups):
-                    available_levels.append(level)
-                else:
-                    locked_levels.append(level)
-
-#   Prevent more levels then there are enabled if not all campaigns are on
-        amountlevels = max(0, min(amountlevels, len(available_levels) + len(locked_levels)))
-
-#   Only takes avaible (in logic with tools selected) and if too many gives locked, creates all others
-        for number in range(amountlevels):
-            if available_levels:
-                chosenlevel = world.random.choice(available_levels)
-                available_levels.remove(chosenlevel)
             else:
-                chosenlevel = world.random.choice(locked_levels)
-                locked_levels.remove(chosenlevel)
+                world.push_precollected(world.create_item("(Time Campers) Sledge Hammer Unlock"))
+                world.push_precollected(world.create_item("(Time Campers) Spraycan Unlock"))
+                world.push_precollected(world.create_item("(Time Campers) Extinguisher Unlock"))
+                world.push_precollected(world.create_item("(Time Campers) Blow Lamp Unlock"))
+                world.push_precollected(world.create_item("(Time Campers) Shotgun Unlock"))
+                world.push_precollected(world.create_item("(Time Campers) Plank Unlock"))
 
-            world.push_precollected(world.create_item(chosenlevel))
+                default_tc_tools_unrandomized = {
+                    "(Time Campers) Sledge Hammer Unlock",
+                    "(Time Campers) Spraycan Unlock",
+                    "(Time Campers) Extinguisher Unlock",
+                    "(Time Campers) Blow Lamp Unlock",
+                    "(Time Campers) Shotgun Unlock",
+                    "(Time Campers) Plank Unlock",
+                }
+                for tool in all_tc_tools:
+                    if tool not in default_tc_tools_unrandomized:
+                        itempool.append(world.create_item(tool))
 
-        for leftover in available_levels:
-            itempool.append(world.create_item(leftover))
+                world.push_precollected(world.create_item("Stocking Up Unlock"))
 
-        for leftover in locked_levels:
-            itempool.append(world.create_item(leftover))
+                for level in item_group_list["All Time Camper Levels"]:
+                    if level != "Stocking Up Unlock":
+                        itempool.append(world.create_item(level))
+
 
 
 
