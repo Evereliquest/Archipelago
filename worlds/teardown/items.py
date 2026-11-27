@@ -338,66 +338,6 @@ def create_all_items(world: TeardownWorld) -> None:
     rolled_tools = set()
     itempool: list[Item] = [
 
-        #This makes $21,000
-        world.create_item("Cash Bundle 50"),
-        world.create_item("Cash Bundle 50"),
-        world.create_item("Cash Bundle 50"),
-        world.create_item("Cash Bundle 50"),
-        world.create_item("Cash Bundle 50"),
-        world.create_item("Cash Bundle 50"),
-        world.create_item("Cash Bundle 50"),
-        world.create_item("Cash Bundle 50"),
-        world.create_item("Cash Bundle 50"),
-        world.create_item("Cash Bundle 50"),
-        world.create_item("Cash Bundle 50"),
-        world.create_item("Cash Bundle 50"),
-        world.create_item("Cash Bundle 50"),
-        world.create_item("Cash Bundle 50"),
-        world.create_item("Cash Bundle 50"),
-
-        world.create_item("Cash Bundle 100"),
-        world.create_item("Cash Bundle 100"),
-        world.create_item("Cash Bundle 100"),
-        world.create_item("Cash Bundle 100"),
-        world.create_item("Cash Bundle 100"),
-        world.create_item("Cash Bundle 100"),
-        world.create_item("Cash Bundle 100"),
-        world.create_item("Cash Bundle 100"),
-        world.create_item("Cash Bundle 100"),
-        world.create_item("Cash Bundle 100"),
-
-        world.create_item("Cash Bundle 250"),
-        world.create_item("Cash Bundle 250"),
-        world.create_item("Cash Bundle 250"),
-        world.create_item("Cash Bundle 250"),
-        world.create_item("Cash Bundle 250"),
-        world.create_item("Cash Bundle 250"),
-        world.create_item("Cash Bundle 250"),
-        world.create_item("Cash Bundle 250"),
-        world.create_item("Cash Bundle 250"),
-        world.create_item("Cash Bundle 250"),
-
-        world.create_item("Cash Bundle 500"),
-        world.create_item("Cash Bundle 500"),
-        world.create_item("Cash Bundle 500"),
-        world.create_item("Cash Bundle 500"),
-        world.create_item("Cash Bundle 500"),
-        world.create_item("Cash Bundle 500"),
-        world.create_item("Cash Bundle 500"),
-        world.create_item("Cash Bundle 500"),
-
-        world.create_item("Cash Bundle 750"),
-        world.create_item("Cash Bundle 750"),
-        world.create_item("Cash Bundle 750"),
-        world.create_item("Cash Bundle 750"),
-        world.create_item("Cash Bundle 750"),
-
-        world.create_item("Cash Bundle 1000"),
-        world.create_item("Cash Bundle 1000"),
-        world.create_item("Cash Bundle 1000"),
-
-        world.create_item("Cash Bundle 3000"),
-        world.create_item("Cash Bundle 3000"),
     ]
 
 #   Start of if's after all always created items
@@ -426,6 +366,68 @@ def create_all_items(world: TeardownWorld) -> None:
 
 
     if "Base Campaign" in world.options.CampaignSelection:
+
+        # This makes $21,000
+        itempool.append(world.create_item("Cash Bundle 50"))
+        itempool.append(world.create_item("Cash Bundle 50"))
+        itempool.append(world.create_item("Cash Bundle 50"))
+        itempool.append(world.create_item("Cash Bundle 50"))
+        itempool.append(world.create_item("Cash Bundle 50"))
+        itempool.append(world.create_item("Cash Bundle 50"))
+        itempool.append(world.create_item("Cash Bundle 50"))
+        itempool.append(world.create_item("Cash Bundle 50"))
+        itempool.append(world.create_item("Cash Bundle 50"))
+        itempool.append(world.create_item("Cash Bundle 50"))
+        itempool.append(world.create_item("Cash Bundle 50"))
+        itempool.append(world.create_item("Cash Bundle 50"))
+        itempool.append(world.create_item("Cash Bundle 50"))
+        itempool.append(world.create_item("Cash Bundle 50"))
+        itempool.append(world.create_item("Cash Bundle 50"))
+
+        itempool.append(world.create_item("Cash Bundle 100"))
+        itempool.append(world.create_item("Cash Bundle 100"))
+        itempool.append(world.create_item("Cash Bundle 100"))
+        itempool.append(world.create_item("Cash Bundle 100"))
+        itempool.append(world.create_item("Cash Bundle 100"))
+        itempool.append(world.create_item("Cash Bundle 100"))
+        itempool.append(world.create_item("Cash Bundle 100"))
+        itempool.append(world.create_item("Cash Bundle 100"))
+        itempool.append(world.create_item("Cash Bundle 100"))
+        itempool.append(world.create_item("Cash Bundle 100"))
+
+        itempool.append(world.create_item("Cash Bundle 250"))
+        itempool.append(world.create_item("Cash Bundle 250"))
+        itempool.append(world.create_item("Cash Bundle 250"))
+        itempool.append(world.create_item("Cash Bundle 250"))
+        itempool.append(world.create_item("Cash Bundle 250"))
+        itempool.append(world.create_item("Cash Bundle 250"))
+        itempool.append(world.create_item("Cash Bundle 250"))
+        itempool.append(world.create_item("Cash Bundle 250"))
+        itempool.append(world.create_item("Cash Bundle 250"))
+        itempool.append(world.create_item("Cash Bundle 250"))
+
+        itempool.append(world.create_item("Cash Bundle 500"))
+        itempool.append(world.create_item("Cash Bundle 500"))
+        itempool.append(world.create_item("Cash Bundle 500"))
+        itempool.append(world.create_item("Cash Bundle 500"))
+        itempool.append(world.create_item("Cash Bundle 500"))
+        itempool.append(world.create_item("Cash Bundle 500"))
+        itempool.append(world.create_item("Cash Bundle 500"))
+        itempool.append(world.create_item("Cash Bundle 500"))
+
+        itempool.append(world.create_item("Cash Bundle 750"))
+        itempool.append(world.create_item("Cash Bundle 750"))
+        itempool.append(world.create_item("Cash Bundle 750"))
+        itempool.append(world.create_item("Cash Bundle 750"))
+        itempool.append(world.create_item("Cash Bundle 750"))
+
+        itempool.append(world.create_item("Cash Bundle 1000"))
+        itempool.append(world.create_item("Cash Bundle 1000"))
+        itempool.append(world.create_item("Cash Bundle 1000"))
+
+        itempool.append(world.create_item("Cash Bundle 3000"))
+        itempool.append(world.create_item("Cash Bundle 3000"))
+
 
         if world.options.StartingTool:
             amount = world.options.AmountTools.value
@@ -694,8 +696,13 @@ def create_all_items(world: TeardownWorld) -> None:
         available_levels = []
         locked_levels = []
 
+        active_level_requirements = {
+            level: reqs for level, reqs in Level_Requirements.items()
+            if level in all_levels
+        }
+
 #   required_groups can equal nothing, which means no tools needed
-        for level, required_groups in Level_Requirements.items():
+        for level, required_groups in active_level_requirements.items():
             if level not in available_levels and level not in locked_levels:
 
                 if all(sum(1 for tool in group if tool in rolled_tools) >= min_needed for group, min_needed in required_groups):
