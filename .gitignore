@@ -57,6 +57,7 @@ mystery_result_*.yaml
 *-errors.txt
 success.txt
 output/
+fuzz_output/
 Output Logs/
 /factorio/
 /WebHostLib/static/generated
@@ -204,5 +205,4 @@ Thumbs.db
 [Dd]esktop.ini
 /teardownsettings.json
 /fuzz.py
-/fuzz_output/report.json
 /fuzzmeta.yaml
