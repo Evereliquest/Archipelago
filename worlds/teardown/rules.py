@@ -106,7 +106,7 @@ def set_all_entrance_rules(world: TeardownWorld) -> None:
             rulemaliceinwoonderland =   Has("Malice In Woonderland Unlock") &               HasGroup("(Base Game) Destruction Tools", count=3) &    HasGroup("(Base Game) Gun Tools", count=1) &            Has("(Base Game) Nitroglycerin Unlock")&        Has("Nitroglycerin Rounds Upgrade", count=2)
             rulehandlewithcare =        Has("Handle With Care Unlock") &                    HasGroup("(Base Game) Wall Opening Tools", count=2) &   HasGroup("(Base Game) Destruction Tools", count=1) &    Has ("(Base Game) Rocket Launcher Unlock") &    Has ("Rocket Launcher Rounds Upgrade", count=2)
             ruledroiddismount =         Has("Droid Dismount Unlock") &                      Has("(Base Game) Shotgun Unlock") &                     Has ("(Base Game) Rocket Launcher Unlock") &            Has ("Rocket Launcher Rounds Upgrade", count=2)
-            rulefinaldiversion =        Has("The Final Diversion Unlock") &                 HasGroup("(Base Game) Destruction Tools", count=3)
+            rulefinaldiversion =        Has("The Final Diversion Unlock") &                 HasGroup("(Base Game) Destruction Tools", count=4)
 
 
         else:
