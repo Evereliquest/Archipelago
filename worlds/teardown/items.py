@@ -823,6 +823,7 @@ def create_all_items(world: TeardownWorld) -> None:
                         chosen_level, requirements = world.random.choice(eligible_levels)
                         eligible_levels = [item for item in eligible_levels if item[0] != chosen_level]
                         starting_levels.append(chosen_level)
+                        print(f"Final Score {chosen_level}{starting_levels}")
 
                         # Extract individual tools needed only for the first level
                         if i == 0:
