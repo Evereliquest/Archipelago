@@ -206,3 +206,4 @@ Thumbs.db
 /teardownsettings.json
 /fuzz.py
 /fuzzmeta.yaml
+/fuzzmetabackup.yaml
