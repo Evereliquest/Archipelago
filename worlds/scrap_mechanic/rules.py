@@ -138,57 +138,85 @@ def set_all_entrance_rules(world: ScrapMechanicWorld) -> None:
     world.set_rule(schematicbot, ruleschematicbot)
 
 
-
-    accesspacking = Has("true")
-    world.set_rule(mechanic_station, accesspacking)
-
-    accesspacking = Has("true")
-    world.set_rule(mechanic_station, accesspacking)
-
-    accesspacking = Has("true")
-    world.set_rule(mechanic_station, accesspacking)
-
-
-
-
-
 # --------
 
 
     if world.options.GrowlabAmount >= 1:
         growlab_1 = world.get_entrance("Mechanic Station to Grow Lab 1")
+        rulegrowlab_1 =  Has("Grow Lab Key 1") & HasGroup("Spud Guns", count=1) & Has("Potato Seed Unlock") & Has("Sledge Hammer Unlock")
+        world.set_rule(growlab_1, rulegrowlab_1)
 
-        world.set_rule(growlab_1,  Has("Grow Lab Key 1") & HasGroup("Spud Guns", count=1) & Has("Potato Seed Unlock") & Has("Sledge Hammer Unlock"))
+        if not world.options.RandomizePlantUnlocks:
+            packcarrot = rulegrowlab_1
+    else:
+        if not world.options.RandomizePlantUnlocks:
+            packcarrot = Has("Carrot Seed Unlock")
 
     if world.options.GrowlabAmount >= 2:
         growlab_2 = world.get_entrance("Grow Lab 1 to Grow Lab 2")
+        rulegrowlab_2 = Has("Grow Lab Key 2")
+        world.set_rule(growlab_2, rulegrowlab_2)
 
-        world.set_rule(growlab_2, Has("Grow Lab Key 2"))
+        if not world.options.RandomizePlantUnlocks:
+            packredbeet = rulegrowlab_2
+    else:
+        if not world.options.RandomizePlantUnlocks:
+            packredbeet = Has("Redbeet Seed Unlock")
 
-    elif world.options.GrowlabAmount >= 3:
+    if world.options.GrowlabAmount >= 3:
         growlab_3 = world.get_entrance("Grow Lab 2 to Grow Lab 3")
+        rulegrowlab_3 = Has("Grow Lab Key 3")
+        world.set_rule(growlab_3, rulegrowlab_3)
 
-        world.set_rule(growlab_3, Has("Grow Lab Key 3"))
+        if not world.options.RandomizePlantUnlocks:
+            packbanana = rulegrowlab_3
+    else:
+        if not world.options.RandomizePlantUnlocks:
+            packbanana = Has("Banana Seed Unlock")
 
-    elif world.options.GrowlabAmount >= 4:
+    if world.options.GrowlabAmount >= 4:
         growlab_4 = world.get_entrance("Grow Lab 3 to Grow Lab 4")
+        rulegrowlab_4 = Has("Grow Lab Key 4")
+        world.set_rule(growlab_4, rulegrowlab_4)
 
-        world.set_rule(growlab_4, Has("Grow Lab Key 4"))
+        if not world.options.RandomizePlantUnlocks:
+            packblueberry = rulegrowlab_4
+    else:
+        if not world.options.RandomizePlantUnlocks:
+            packblueberry = Has("Blueberry Seed Unlock")
 
-    elif world.options.GrowlabAmount >= 5:
+    if world.options.GrowlabAmount >= 5:
         growlab_5 = world.get_entrance("Grow Lab 4 to Grow Lab 5")
+        rulegrowlab_5 = Has("Grow Lab Key 5")
+        world.set_rule(growlab_5, rulegrowlab_5)
 
-        world.set_rule(growlab_5, Has("Grow Lab Key 5"))
+        if not world.options.RandomizePlantUnlocks:
+            packorange = rulegrowlab_5
+    else:
+        if not world.options.RandomizePlantUnlocks:
+            packorange = Has("Orange Seed Unlock")
 
-    elif world.options.GrowlabAmount >= 6:
+    if world.options.GrowlabAmount >= 6:
         growlab_6 = world.get_entrance("Grow Lab 5 to Grow Lab 6")
+        rulegrowlab_6 = Has("Grow Lab Key 6")
+        world.set_rule(growlab_6, rulegrowlab_6)
 
-        world.set_rule(growlab_6, Has("Grow Lab Key 6"))
+        if not world.options.RandomizePlantUnlocks:
+            packbroccoli = rulegrowlab_6
+    else:
+        if not world.options.RandomizePlantUnlocks:
+            packbroccoli = Has("Broccoli Seed Unlock")
 
-    elif world.options.GrowlabAmount == 7:
+    if world.options.GrowlabAmount == 7:
         growlab_7 = world.get_entrance("Grow Lab 6 to Grow Lab 7")
+        rulegrowlab_7 = Has("Grow Lab Key 7")
+        world.set_rule(growlab_7, rulegrowlab_7)
 
-        world.set_rule(growlab_7, Has("Grow Lab Key 7"))
+        if not world.options.RandomizePlantUnlocks:
+            packpineapple = rulegrowlab_7
+    else:
+        if not world.options.RandomizePlantUnlocks:
+            packpineapple = Has("Pineapple Seed Unlock")
 
 
     if world.options.RandomizePlantUnlocks:
@@ -206,20 +234,10 @@ def set_all_entrance_rules(world: ScrapMechanicWorld) -> None:
         packbroccoli = Has("Broccoli Seed Unlock")
         packpineapple = Has("Pineapple Seed Unlock")
     else:
-        # Update later !!!!
-        pickcotton = Has("Cotton Seed Unlock")
-        pickpigment = Has("Pigment Flower Seed Unlock")
-        pickpotato = Has("Potato Seed Unlock")
-        packtomato = Has("Tomato Seed Unlock")
-        packcarrot = Has("Carrot Seed Unlock")
-        packredbeet = Has("Redbeet Seed Unlock")
-
-        packbanana = Has("Banana Seed Unlock")
-        pickchili = Has("Chili Seed Unlock")
-        packblueberry = Has("Blueberry Seed Unlock")
-        packorange = Has("Orange Seed Unlock")
-        packbroccoli = Has("Broccoli Seed Unlock")
-        packpineapple = Has("Pineapple Seed Unlock")
+        pickcotton = True_()
+        pickpigment = True_()
+        pickpotato = True_()
+        packtomato = True_()
 
     world.set_rule(cotton, pickcotton)
     world.set_rule(pigment, pickpigment)

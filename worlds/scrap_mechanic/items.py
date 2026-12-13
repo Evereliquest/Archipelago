@@ -1498,46 +1498,61 @@ def create_all_items(world: ScrapMechanicWorld) -> None:
         world.create_item("Fireworks Schematic"),
     ]
 
-    world.push_precollected(world.create_item("Scrap Gas Engine Schematic")),
-    world.push_precollected(world.create_item("Scrap Driver's Seat Schematic")),
-    world.push_precollected(world.create_item("Scrap Seat Schematic")),
-    world.push_precollected(world.create_item("Scrap Wheel Schematic")),
-    world.push_precollected(world.create_item("Bearing Schematic")),
-    world.push_precollected(world.create_item("Connect Tool Schematic")),
-    world.push_precollected(world.create_item("Switch Schematic")),
-    world.push_precollected(world.create_item("Gasoline Schematic")),
-    world.push_precollected(world.create_item("Portable Craftbot Schematic")),
+    world.push_precollected(world.create_item("Scrap Gas Engine Schematic"))
+    world.push_precollected(world.create_item("Scrap Driver's Seat Schematic"))
+    world.push_precollected(world.create_item("Scrap Seat Schematic"))
+    world.push_precollected(world.create_item("Scrap Wheel Schematic"))
+    world.push_precollected(world.create_item("Bearing Schematic"))
+    world.push_precollected(world.create_item("Connect Tool Schematic"))
+    world.push_precollected(world.create_item("Switch Schematic"))
+    world.push_precollected(world.create_item("Gasoline Schematic"))
+    world.push_precollected(world.create_item("Portable Craftbot Schematic"))
 
 
     if world.options.GrowlabAmount >= 2:
         itempool.append(world.create_item("Grow Lab Key 2"))
         itempool.append(world.create_item("Glass Tile Block Schematic"))
         itempool.append(world.create_item("Barrier Block Schematic"))
+    else:
+        if not world.options.RandomizePlantUnlocks:
+            itempool.append(world.create_item("Redbeet Seed Unlock"))
 
-    elif world.options.GrowlabAmount >= 3:
+    if world.options.GrowlabAmount >= 3:
         itempool.append(world.create_item("Grow Lab Key 3"))
         itempool.append(world.create_item("Plastic Block Schematic"))
         itempool.append(world.create_item("Bubble Plastic Block Schematic"))
+    else:
+        if not world.options.RandomizePlantUnlocks:
+            itempool.append(world.create_item("Banana Seed Unlock"))
 
-    elif world.options.GrowlabAmount >= 4:
+    if world.options.GrowlabAmount >= 4:
         itempool.append(world.create_item("Grow Lab Key 4"))
         itempool.append(world.create_item("Tile Block Schematic"))
         itempool.append(world.create_item("Brick Block Schematic"))
         itempool.append(world.create_item("Restroom Block Schematic"))
+    else:
+        if not world.options.RandomizePlantUnlocks:
+            itempool.append(world.create_item("Blueberry Seed Unlock"))
 
-    elif world.options.GrowlabAmount >= 5:
+    if world.options.GrowlabAmount >= 5:
         itempool.append(world.create_item("Grow Lab Key 5"))
         itempool.append(world.create_item("Concrete Slab Block Schematic"))
         itempool.append(world.create_item("Striped Net Block Schematic"))
         itempool.append(world.create_item("Square Mesh Block Schematic"))
+    else:
+        if not world.options.RandomizePlantUnlocks:
+            itempool.append(world.create_item("Orange Seed Unlock"))
 
-    elif world.options.GrowlabAmount >= 6:
+    if world.options.GrowlabAmount >= 6:
         itempool.append(world.create_item("Grow Lab Key 6"))
         itempool.append(world.create_item("Diamond Plate Block Schematic"))
         itempool.append(world.create_item("Extruded Metal Block Schematic"))
         itempool.append(world.create_item("Aluminum Block Schematic"))
+    else:
+        if not world.options.RandomizePlantUnlocks:
+            itempool.append(world.create_item("Broccoli Seed Unlock"))
 
-    elif world.options.GrowlabAmount == 7:
+    if world.options.GrowlabAmount == 7:
         itempool.append(world.create_item("Grow Lab Key 7"))
         itempool.append(world.create_item("Cracked Concrete Block Schematic"))
         itempool.append(world.create_item("Worn Metal Block Schematic"))
@@ -1545,6 +1560,9 @@ def create_all_items(world: ScrapMechanicWorld) -> None:
         itempool.append(world.create_item("Plaster Block Schematic"))
         itempool.append(world.create_item("Painted Wall Block Schematic"))
         itempool.append(world.create_item("Insulation Block Schematic"))
+    else:
+        if not world.options.RandomizePlantUnlocks:
+            itempool.append(world.create_item("Pineapple Seed Unlock"))
 
 
     if world.options.RandomizePlantUnlocks:
