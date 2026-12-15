@@ -170,14 +170,15 @@ class KeySanity(Toggle):
 class InitialSchematics(Toggle):
    """
    Randomizes Initial Schematics in Craftbot (excluding Mini Craftbot recipes)
+   Makes Locations for crafting each of them
    """
    display_name = "Randomize Initial Schematics"
 
 
 class SchematicBoxes(Toggle):
    """
-   Randomizes the Schematics from Schematic Boxes
-   (The boxes that give decorations, not quests rewards or similar)
+   Randomizes the Schematics found in Schematic Boxes
+   Makes Locations for crafting each of them
    """
    display_name = "Schematic Box Sanity"
 
