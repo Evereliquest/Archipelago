@@ -36,9 +36,6 @@ def create_all_regions(world: ScrapMechanicWorld) -> None:
 
     lift = Region("Lift", world.player, world.multiworld)
     sledgehammer = Region("Sledge Hammer", world.player, world.multiworld)
-    scrapspudgun = Region("Scrap Spud Gun", world.player, world.multiworld)
-    spudgun = Region("Spud Gun", world.player, world.multiworld)
-    bettergun = Region("Better Gun", world.player, world.multiworld)
 
     metal1 = Region("Metal 1", world.player, world.multiworld)
     metal2 = Region("Metal 2", world.player, world.multiworld)
@@ -47,20 +44,15 @@ def create_all_regions(world: ScrapMechanicWorld) -> None:
     wood2 = Region("Wood 2", world.player, world.multiworld)
     wood3 = Region("Wood 3", world.player, world.multiworld)
 
-    glass = Region("Glass", world.player, world.multiworld)
-    ember = Region("Ember", world.player, world.multiworld)
-    honeycomb = Region("Honeycomb", world.player, world.multiworld)
-    crudeoil = Region("Crude Oil", world.player, world.multiworld)
-    chemicals = Region("Chemicals", world.player, world.multiworld)
-
     cotton = Region("Harvest Cotton", world.player, world.multiworld)
     pigment = Region("Harvest Pigment Flowers", world.player, world.multiworld)
     potato = Region("Harvest Potatoes", world.player, world.multiworld)
+    chili = Region("Harvest Chilies", world.player, world.multiworld)
+
     tomato = Region("Package Tomatoes", world.player, world.multiworld)
     carrot = Region("Package Carrots", world.player, world.multiworld)
     redbeet = Region("Package Redbeets", world.player, world.multiworld)
     banana = Region("Package Bananas", world.player, world.multiworld)
-    chili = Region("Harvest Chilies", world.player, world.multiworld)
     blueberry = Region("Package Blueberries", world.player, world.multiworld)
     orange = Region("Package Oranges", world.player, world.multiworld)
     broccoli = Region("Package Broccoli", world.player, world.multiworld)
@@ -104,9 +96,6 @@ def create_all_regions(world: ScrapMechanicWorld) -> None:
 
         lift,
         sledgehammer,
-        scrapspudgun,
-        spudgun,
-        bettergun,
 
         metal1,
         metal2,
@@ -114,12 +103,6 @@ def create_all_regions(world: ScrapMechanicWorld) -> None:
         wood1,
         wood2,
         wood3,
-
-        glass,
-        ember,
-        honeycomb,
-        crudeoil,
-        chemicals,
 
         cotton,
         pigment,
@@ -158,15 +141,6 @@ def create_all_regions(world: ScrapMechanicWorld) -> None:
         regions.append(growlab)
 
 
-
-    if world.options.SupplyQuestSanity:
-        easysupply = Region("Easy Supply Quest", world.player, world.multiworld)
-        hardsupply = Region("Hard Supply Quest", world.player, world.multiworld)
-
-        regions.append(easysupply)
-        regions.append(hardsupply)
-
-
     if world.options.SideQuestSanity:
         sidequests = Region("Side Quests", world.player, world.multiworld)
 
@@ -197,12 +171,6 @@ def create_all_regions(world: ScrapMechanicWorld) -> None:
         regions.append(tapebots)
         regions.append(farmbot)
         regions.append(undergroundbots)
-
-
-    if world.options.TraderSanity:
-        tradefarmers = Region("Trade Farmers", world.player, world.multiworld)
-
-        regions.append(tradefarmers)
 
 
     if world.options.InitialSchematics:
@@ -248,9 +216,6 @@ def connect_regions(world: ScrapMechanicWorld) -> None:
 
     lift = world.get_region("Lift")
     sledgehammer = world.get_region("Sledge Hammer")
-    scrapspudgun = world.get_region("Scrap Spud Gun")
-    spudgun = world.get_region("Spud Gun")
-    bettergun = world.get_region("Better Gun")
 
     metal1 = world.get_region("Metal 1")
     metal2 = world.get_region("Metal 2")
@@ -258,12 +223,6 @@ def connect_regions(world: ScrapMechanicWorld) -> None:
     wood1 = world.get_region("Wood 1")
     wood2 = world.get_region("Wood 2")
     wood3 = world.get_region("Wood 3")
-
-    glass = world.get_region("Glass")
-    ember = world.get_region("Ember")
-    honeycomb = world.get_region("Honeycomb")
-    crudeoil = world.get_region("Crude Oil")
-    chemicals = world.get_region("Chemicals")
 
     cotton = world.get_region("Harvest Cotton")
     pigment = world.get_region("Harvest Pigment Flowers")
@@ -368,14 +327,6 @@ def connect_regions(world: ScrapMechanicWorld) -> None:
         growlab_1.connect(growlab_2, f"Grow Lab {i} to Grow Lab {i+1}")
 
 
-    if world.options.SupplyQuestSanity:
-        easysupply = world.get_region("Easy Supply Quest")
-        hardsupply = world.get_region("Hard Supply Quest")
-
-        basicfarm.connect(easysupply, "Basic Farm to Easy Supply Quest")
-        goodfarm.connect(hardsupply, "Good Farm to Hard Supply Quest")
-
-
     if world.options.SideQuestSanity:
         sidequests = world.get_region("Side Quests")
 
@@ -405,30 +356,13 @@ def connect_regions(world: ScrapMechanicWorld) -> None:
         ship.connect(totebots, "Crashed Ship to Totebots")
         ship.connect(tapebots, "Crashed Ship to Tapebots")
         ship.connect(farmbot, "Crashed Ship to Farmbot")
-        goodvechicle.connect(undergroundbots, "Good Vehicle to Under Ground Bots")
-
-
-    if world.options.TraderSanity:
-        tradefarmers = world.get_region("Trade Farmers")
-
-        trader.connect(tradefarmers, "Trader to Trade Farmers")
-
-
-    if world.options.SpudGunSanity:
-        ship.connect(scrapspudgun, "Crashed Ship to Scrap Spud Gun")
-        ship.connect(spudgun, "Crashed Ship to Spud Gun")
-        ship.connect(bettergun, "Crashed Ship to Better Gun")
-
-    else:
-        sledgehammer.connect(scrapspudgun, "Sledge Hammer to Scrap Spud Gun")
-        scrapspudgun.connect(spudgun, "Scrap Spud Gun to Spud Gun")
-        spudgun.connect(bettergun, "Spud Gun to Better Gun")
+        mining.connect(undergroundbots, "Mining to Under Ground Bots")
 
 
     if world.options.InitialSchematics:
         initialschem = world.get_region("Initial Schematics")
 
-        schematicbot.connect(initialschem, "Schematicbot to Initial Schematics")
+        craftbot.connect(initialschem, "Craftbot to Initial Schematics")
 
     if world.options.SchematicBoxes:
         schematicboxes = world.get_region("Schematic Boxes")
@@ -441,10 +375,6 @@ def connect_regions(world: ScrapMechanicWorld) -> None:
     else:
         metal2.connect(metal3, "Metal 2 to Metal 3")
         wood2.connect(wood3, "Wood 2 to Wood 3")
-
-
-
-
 
 
 
