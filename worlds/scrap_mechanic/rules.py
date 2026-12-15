@@ -45,12 +45,6 @@ def set_all_entrance_rules(world: ScrapMechanicWorld) -> None:
     wood2 = world.get_entrance("Crashed Ship to Wood 2")
     wood3 = world.get_entrance("Crashed Ship to Wood 3")
 
-    glass = world.get_entrance("Crashed Ship to Glass")
-    ember = world.get_entrance("Crashed Ship to Ember")
-    honeycomb = world.get_entrance("Crashed Ship to Honeycomb")
-    crudeoil = world.get_entrance("Crashed Ship to Crude Oil")
-    chemicals = world.get_entrance("Crashed Ship to Chemicals")
-
     cotton = world.get_entrance("Basic Farm to Harvest Cotton")
     pigment = world.get_entrance("Basic Farm to Harvest Pigment Flowers")
     potato = world.get_entrance("Basic Farm to Harvest Potatoes")
@@ -65,27 +59,6 @@ def set_all_entrance_rules(world: ScrapMechanicWorld) -> None:
     broccoli = world.get_entrance("Good Farm to Package Broccoli")
     pineapple = world.get_entrance("Good Farm to Package Pineapples")
 
-    mainquest1 = world.get_entrance("Crashed Ship to Main Quest 1")
-    mainquest2 = world.get_entrance("Crashed Ship to Main Quest 2")
-    mainquest3 = world.get_entrance("Crashed Ship to Main Quest 3")
-    mainquest4 = world.get_entrance("Crashed Ship to Main Quest 4")
-    mainquest5 = world.get_entrance("Crashed Ship to Main Quest 5")
-    mainquest6 = world.get_entrance("Crashed Ship to Main Quest 6")
-    mainquest7 = world.get_entrance("Crashed Ship to Main Quest 7")
-    mainquest8 = world.get_entrance("Crashed Ship to Main Quest 8")
-    mainquest9 = world.get_entrance("Crashed Ship to Main Quest 9")
-
-
-    if world.options.SpudGunSanity:
-        scrapspudgun = world.get_entrance("Crashed Ship to Scrap Spud Gun")
-        spudgun = world.get_entrance("Crashed Ship to Spud Gun")
-        bettergun = world.get_entrance("Crashed Ship to Better Gun")
-
-    else:
-        scrapspudgun = world.get_entrance("Sledge Hammer to Scrap Spud Gun")
-        spudgun = world.get_entrance("Scrap Spud Gun to Spud Gun")
-        bettergun = world.get_entrance("Spud Gun to Better Gun")
-
 
 # --------
 # Every Constant Rule/Required elsewhere, like packing or spud guns
@@ -98,6 +71,12 @@ def set_all_entrance_rules(world: ScrapMechanicWorld) -> None:
     rulemetal = Has("Metal Block Level 1 Schematic") & rulecraftbot
     rulemetal2 = Has("Metal Block Level 2 Schematic") & rulemetal
 
+    rulewood = Has("Wood Block Level 1 Schematic") & rulecraftbot
+    rulewood2 = Has("Wood Block Level 2 Schematic") & rulewood & rulemetal2
+
+    rulepack = Has("Vacuum Pump Schematic") & rulemetal & HasGroup("Chests With Ports", count=1) & Has("Glue Schematic") & (Has("Switch Schematic") | Has("Button Schematic"))
+    ruledrill = Has("Drill Schematic") & rulemetal2
+
 
     rulebasicfarm = (HasGroup("Spud Guns", count=1) & pickpotato | Has("Sledge Hammer Unlock"))
     rulegoodfarm = (HasGroup("Spud Guns", count=3) & pickpotato & HasGroup("Farm Parts", count=20) & HasGroup("Scare Items", count=1) & Has("Sledge Hammer Unlock")) & rulecraftbot
@@ -108,9 +87,10 @@ def set_all_entrance_rules(world: ScrapMechanicWorld) -> None:
 
     rulerefinebot = Has("Refinebot Unlock") & rulemetal & Has("Resource Collector Unlock")
     rulecookbot = Has("Cookbot Unlock") & rulemetal2
-    ruledressbot = Has("Dressbot Unlock") & rulemetal2
+    ruledressbot = Has("Dressbot Unlock") & rulemetal2 & (Has("Cotton Seed Unlock") | rulebasicvehicle)
     ruleschematicbot = Has("Schematic Bot Unlock") & rulestartingvehicle
 
+    ruledrillvechicle = ruledrill & rulerefinebot & rulebasicvehicle
 
     if world.options.MineSanity >= 1:
         ruleearlymining = Has("Plasma Drill Schematic") & (Has("Button Schematic") | Has("Switch Schematic"))
@@ -143,14 +123,14 @@ def set_all_entrance_rules(world: ScrapMechanicWorld) -> None:
 
     if world.options.GrowlabAmount >= 1:
         growlab_1 = world.get_entrance("Mechanic Station to Grow Lab 1")
-        rulegrowlab_1 =  Has("Grow Lab Key 1") & HasGroup("Spud Guns", count=1) & Has("Potato Seed Unlock") & Has("Sledge Hammer Unlock")
+        rulegrowlab_1 =  Has("Grow Lab Key 1") & HasGroup("Spud Guns", count=1) & pickpotato
         world.set_rule(growlab_1, rulegrowlab_1)
 
         if not world.options.RandomizePlantUnlocks:
-            packcarrot = rulegrowlab_1
+            packcarrot = rulegrowlab_1 & rulepack
     else:
         if not world.options.RandomizePlantUnlocks:
-            packcarrot = Has("Carrot Seed Unlock")
+            packcarrot = Has("Carrot Seed Unlock") & rulepack
 
     if world.options.GrowlabAmount >= 2:
         growlab_2 = world.get_entrance("Grow Lab 1 to Grow Lab 2")
@@ -158,10 +138,10 @@ def set_all_entrance_rules(world: ScrapMechanicWorld) -> None:
         world.set_rule(growlab_2, rulegrowlab_2)
 
         if not world.options.RandomizePlantUnlocks:
-            packredbeet = rulegrowlab_2
+            packredbeet = rulegrowlab_2 & rulepack
     else:
         if not world.options.RandomizePlantUnlocks:
-            packredbeet = Has("Redbeet Seed Unlock")
+            packredbeet = Has("Redbeet Seed Unlock") & rulepack
 
     if world.options.GrowlabAmount >= 3:
         growlab_3 = world.get_entrance("Grow Lab 2 to Grow Lab 3")
@@ -169,10 +149,10 @@ def set_all_entrance_rules(world: ScrapMechanicWorld) -> None:
         world.set_rule(growlab_3, rulegrowlab_3)
 
         if not world.options.RandomizePlantUnlocks:
-            packbanana = rulegrowlab_3
+            packbanana = rulegrowlab_3 & rulepack
     else:
         if not world.options.RandomizePlantUnlocks:
-            packbanana = Has("Banana Seed Unlock")
+            packbanana = Has("Banana Seed Unlock") & rulepack
 
     if world.options.GrowlabAmount >= 4:
         growlab_4 = world.get_entrance("Grow Lab 3 to Grow Lab 4")
@@ -180,10 +160,10 @@ def set_all_entrance_rules(world: ScrapMechanicWorld) -> None:
         world.set_rule(growlab_4, rulegrowlab_4)
 
         if not world.options.RandomizePlantUnlocks:
-            packblueberry = rulegrowlab_4
+            packblueberry = rulegrowlab_4 & rulepack
     else:
         if not world.options.RandomizePlantUnlocks:
-            packblueberry = Has("Blueberry Seed Unlock")
+            packblueberry = Has("Blueberry Seed Unlock") & rulepack
 
     if world.options.GrowlabAmount >= 5:
         growlab_5 = world.get_entrance("Grow Lab 4 to Grow Lab 5")
@@ -191,10 +171,10 @@ def set_all_entrance_rules(world: ScrapMechanicWorld) -> None:
         world.set_rule(growlab_5, rulegrowlab_5)
 
         if not world.options.RandomizePlantUnlocks:
-            packorange = rulegrowlab_5
+            packorange = rulegrowlab_5 & rulepack
     else:
         if not world.options.RandomizePlantUnlocks:
-            packorange = Has("Orange Seed Unlock")
+            packorange = Has("Orange Seed Unlock") & rulepack
 
     if world.options.GrowlabAmount >= 6:
         growlab_6 = world.get_entrance("Grow Lab 5 to Grow Lab 6")
@@ -202,10 +182,10 @@ def set_all_entrance_rules(world: ScrapMechanicWorld) -> None:
         world.set_rule(growlab_6, rulegrowlab_6)
 
         if not world.options.RandomizePlantUnlocks:
-            packbroccoli = rulegrowlab_6
+            packbroccoli = rulegrowlab_6 & rulepack
     else:
         if not world.options.RandomizePlantUnlocks:
-            packbroccoli = Has("Broccoli Seed Unlock")
+            packbroccoli = Has("Broccoli Seed Unlock") & rulepack
 
     if world.options.GrowlabAmount == 7:
         growlab_7 = world.get_entrance("Grow Lab 6 to Grow Lab 7")
@@ -213,31 +193,31 @@ def set_all_entrance_rules(world: ScrapMechanicWorld) -> None:
         world.set_rule(growlab_7, rulegrowlab_7)
 
         if not world.options.RandomizePlantUnlocks:
-            packpineapple = rulegrowlab_7
+            packpineapple = rulegrowlab_7 & rulepack
     else:
         if not world.options.RandomizePlantUnlocks:
-            packpineapple = Has("Pineapple Seed Unlock")
+            packpineapple = Has("Pineapple Seed Unlock") & rulepack
 
 
     if world.options.RandomizePlantUnlocks:
         pickcotton = Has("Cotton Seed Unlock")
         pickpigment = Has("Pigment Flower Seed Unlock")
         pickpotato = Has("Potato Seed Unlock")
-        packtomato = Has("Tomato Seed Unlock")
-        packcarrot = Has("Carrot Seed Unlock")
-        packredbeet = Has("Redbeet Seed Unlock")
+        packtomato = Has("Tomato Seed Unlock") & rulepack
+        packcarrot = Has("Carrot Seed Unlock") & rulepack
+        packredbeet = Has("Redbeet Seed Unlock") & rulepack
 
-        packbanana = Has("Banana Seed Unlock")
+        packbanana = Has("Banana Seed Unlock") & rulepack
         pickchili = Has("Chili Seed Unlock")
-        packblueberry = Has("Blueberry Seed Unlock")
-        packorange = Has("Orange Seed Unlock")
-        packbroccoli = Has("Broccoli Seed Unlock")
-        packpineapple = Has("Pineapple Seed Unlock")
+        packblueberry = Has("Blueberry Seed Unlock") & rulepack
+        packorange = Has("Orange Seed Unlock") & rulepack
+        packbroccoli = Has("Broccoli Seed Unlock") & rulepack
+        packpineapple = Has("Pineapple Seed Unlock") & rulepack
     else:
         pickcotton = True_()
         pickpigment = True_()
         pickpotato = True_()
-        packtomato = True_()
+        packtomato = rulepack
 
     world.set_rule(cotton, pickcotton)
     world.set_rule(pigment, pickpigment)
@@ -269,145 +249,1475 @@ def set_all_entrance_rules(world: ScrapMechanicWorld) -> None:
         quest13 = world.get_entrance("Main Quest 12 to Main Quest 13")
         quest14 = world.get_entrance("Main Quest 13 to Main Quest 14")
 
-        world.set_rule(quest1, Has("Craftbot Unlock") & Has("Sledge Hammer Unlock"))
-        world.set_rule(quest2, Has("Grow Lab Key 5"))
-        world.set_rule(quest3, Has("Grow Lab Key 5"))
-        world.set_rule(quest4, Has("Grow Lab Key 5"))
-        world.set_rule(quest5, Has("Grow Lab Key 5"))
-        world.set_rule(quest6, Has("Grow Lab Key 5"))
-        world.set_rule(quest7, Has("Grow Lab Key 5"))
-        world.set_rule(quest8, Has("Grow Lab Key 5"))
-        world.set_rule(quest9, Has("Grow Lab Key 5"))
-        world.set_rule(quest10, Has("Grow Lab Key 5"))
-        world.set_rule(quest11, Has("Grow Lab Key 5"))
-        world.set_rule(quest12, Has("Grow Lab Key 5"))
-        world.set_rule(quest13, Has("Grow Lab Key 5"))
-        world.set_rule(quest14, Has("Grow Lab Key 5"))
+        rulequest1 = rulecraftbot & Has("Sledge Hammer Unlock") #Rules below assume items always randomized, change later
+        rulequest2 = packtomato & rulestartingvehicle
+        rulequest3 = rulegrowlab_1 & Has("Solid Net Block Schematic") & Has("Small Pipe Long Schematic") & rulemetal2
+        rulequest4 = rulebasicvehicle & HasGroup("Spud Guns", count=1) & pickpotato & Has("Respawn Bed Schematic")
+        rulequest5 = Has("Pipe Long Schematic") & rulewood2 & Has("Pipe Corner Schematic") & Has("Concrete Block Level 1 Schematic") & Has("Punched Steel Block Schematic")
+        rulequest6 = ruleearlymining
+        rulequest7 = True_()
+        rulequest8 = Has("Progressive Access Card", count=1)
+        rulequest9 = Has("Progressive Access Card", count=2) & rulemining
+        rulequest10 = Has("Progressive Access Card", count=2)
+        rulequest11 = Has("Progressive Access Card", count=2)# Finish Later
+        rulequest12 = Has("Progressive Access Card", count=2)
+        rulequest13 = Has("Progressive Access Card", count=2)
+        rulequest14 = Has("Progressive Access Card", count=2)
 
-
-    if world.options.SupplyQuestSanity == 2:
-        growlab_5 = world.get_entrance("Grow Lab 4 to Grow Lab 5")
-
-        world.set_rule(growlab_5, Has("Grow Lab Key 5"))
-
-
-    if world.options.SideQuestSanity:
-        growlab_5 = world.get_entrance("Grow Lab 4 to Grow Lab 5")
-
-        world.set_rule(growlab_5, Has("Grow Lab Key 5"))
-
-
-    if world.options.FarmerQuestSanity:
-        growlab_5 = world.get_entrance("Grow Lab 4 to Grow Lab 5")
-
-        world.set_rule(growlab_5, Has("Grow Lab Key 5"))
-
-
-    if world.options.ScrapperQuestSanity:
-        growlab_5 = world.get_entrance("Grow Lab 4 to Grow Lab 5")
-
-        world.set_rule(growlab_5, Has("Grow Lab Key 5"))
-
-
-    if world.options.BuildBotSanity:
-        growlab_5 = world.get_entrance("Grow Lab 4 to Grow Lab 5")
-
-        world.set_rule(growlab_5, Has("Grow Lab Key 5"))
-
-
-    if world.options.Schembot:
-        growlab_5 = world.get_entrance("Grow Lab 4 to Grow Lab 5")
-
-        world.set_rule(growlab_5, Has("Grow Lab Key 5"))
+        world.set_rule(quest1, rulequest1)
+        world.set_rule(quest2, rulequest2)
+        world.set_rule(quest3, rulequest3)
+        world.set_rule(quest4, rulequest4)
+        world.set_rule(quest5, rulequest5)
+        world.set_rule(quest6, rulequest6)
+        world.set_rule(quest7, rulequest7)
+        world.set_rule(quest8, rulequest8)
+        world.set_rule(quest9, rulequest9)
+        world.set_rule(quest10, rulequest10)
+        world.set_rule(quest11, rulequest11)
+        world.set_rule(quest12, rulequest12)
+        world.set_rule(quest13, rulequest13)
+        world.set_rule(quest14, rulequest14)
 
 
     if world.options.BadBotSanity:
-        growlab_5 = world.get_entrance("Grow Lab 4 to Grow Lab 5")
+        earlybots = world.get_entrance("Crashed Ship to Early Bots")
+        farmbot = world.get_entrance("Crashed Ship to Farmbot")
+        undergroundbots = world.get_entrance("Mining to Under Ground Bots")
 
-        world.set_rule(growlab_5, Has("Grow Lab Key 5"))
+        ruleearlybots = True_()
+        rulefarmbot = HasGroup("Spud Guns", count=1) & pickpotato & rulebasicvehicle
+        ruleundergroundbots = HasGroup("Spud Guns", count=1) & pickpotato
 
+        world.set_rule(earlybots, ruleearlybots)
+        world.set_rule(farmbot, rulefarmbot)
+        world.set_rule(undergroundbots, ruleundergroundbots)
 
-    if world.options.TraderSanity == 2:
-        growlab_5 = world.get_entrance("Grow Lab 4 to Grow Lab 5")
-
-        world.set_rule(growlab_5, Has("Grow Lab Key 5"))
-
-
-    if world.options.MineSanity == 2:
-        growlab_5 = world.get_entrance("Grow Lab 4 to Grow Lab 5")
-
-        world.set_rule(growlab_5, Has("Grow Lab Key 5"))
-
-
-    if world.options.GarmentSanity:
-        growlab_5 = world.get_entrance("Grow Lab 4 to Grow Lab 5")
-
-        world.set_rule(growlab_5, Has("Grow Lab Key 5"))
-
-
-    if world.options.SpudGunSanity:
-        growlab_5 = world.get_entrance("Grow Lab 4 to Grow Lab 5")
-
-        world.set_rule(growlab_5, Has("Grow Lab Key 5"))
-
-
-    if world.options.KeySanity:
-        growlab_5 = world.get_entrance("Grow Lab 4 to Grow Lab 5")
-
-        world.set_rule(growlab_5, Has("Grow Lab Key 5"))
-
-
-    if world.options.InitialSchematics:
-        growlab_5 = world.get_entrance("Grow Lab 4 to Grow Lab 5")
-
-        world.set_rule(growlab_5, Has("Grow Lab Key 5"))
-
-
-    if world.options.SchematicBoxes:
-        growlab_5 = world.get_entrance("Grow Lab 4 to Grow Lab 5")
-
-        world.set_rule(growlab_5, Has("Grow Lab Key 5"))
-
-
+# -------
 
 def set_all_location_rules(world: ScrapMechanicWorld) -> None:
 
+
+    rulecraftbot = Has("Craftbot Unlock")
+
+    rulecardboard = Has("Cardboard Block Schematic") & rulecraftbot
+    ruleglass = Has("Glass Block Schematic") & rulecraftbot
+    rulewater = Has("Water Schematic") & rulecraftbot
+    ruleglue = Has("Glue Schematic") & rulecraftbot
+
+    rulemetal = Has("Metal Block Level 1 Schematic") & rulecraftbot
+    rulemetal2 = Has("Metal Block Level 2 Schematic") & rulemetal & rulewater
+
+    rulewood = Has("Wood Block Level 1 Schematic") & rulecraftbot
+    rulewood2 = Has("Wood Block Level 2 Schematic") & rulewood & rulemetal2
+
+    rulepaint = Has("Paint Ammo Schematic")
+    ruleplastic = Has("Plastic Block Schematic") & rulecraftbot
+    rulesolidnet = Has("Solid Net Block Schematic") & rulemetal2
+
+    rulerefinebot = Has("Refinebot Unlock") & rulemetal & Has("Resource Collector Unlock")
+    rulestartingvehicle = (HasGroup("Wheels", count=1) | Has("Scrap Wheel Schematic")) & (HasGroup("Engines", count=1) | Has("Scrap Gas Engine Schematic")) & (HasGroup("Driving Seats", count=1) | Has("Scrap Driver's Seat Schematic")) & Has("Bearing Schematic") & Has("Connect Tool Schematic") & Has("Gasoline Schematic")
+    rulebasicvehicle = HasGroup("Wheels", count=1) & HasGroup("Engines", count=1) & HasGroup("Driving Seats", count=1) & HasGroup("Early Blocks", count=1) & rulecraftbot
+
+    rulepack = Has("Vacuum Pump Schematic") & rulemetal & HasGroup("Chests With Ports", count=1) & Has("Glue Schematic") & (Has("Switch Schematic") | Has("Button Schematic"))
+
     if world.options.RandomizePlantUnlocks:
-        cottonplant = world.get_location("Cotton Plant")
-        world.set_rule(cottonplant, Has("Cotton Seed Unlock"))
+        pickpotato = Has("Potato Seed Unlock") & Has("Sledge Hammer Unlock")
+        pickcotton = Has("Cotton Seed Unlock")
+        packtomato = Has("Tomato Seed Unlock") & rulepack
+    else:
+        pickpotato = Has("Sledge Hammer Unlock")
+        pickcotton = True_()
+        packtomato = rulepack
 
-        cottonplant = world.get_location("Pigment Flower")
-        world.set_rule(cottonplant, Has("Pigment Flower Seed Unlock"))
 
-        cottonplant = world.get_location("Potato Plant")
-        world.set_rule(cottonplant, Has("Potato Seed Unlock"))
+    if world.options.GrowlabAmount >= 3:
+        if world.options.RandomizePlantUnlocks:
+            packredbeet = Has("Banana Seed Unlock") & rulepack
+        else:
+            packredbeet = Has("Grow Lab Key 2") & rulepack
+    else:
+        packredbeet = Has("Banana Seed Unlock") & rulepack
 
-        cottonplant = world.get_location("Tomato Plant")
-        world.set_rule(cottonplant, Has("Tomato Seed Unlock"))
+    if world.options.GrowlabAmount >= 3:
+        if world.options.RandomizePlantUnlocks:
+            packbanana = Has("Banana Seed Unlock") & rulepack
+        else:
+            packbanana = Has("Grow Lab Key 3") & rulepack
+    else:
+        packbanana = Has("Banana Seed Unlock") & rulepack
 
-        cottonplant = world.get_location("Carrot Plant")
-        world.set_rule(cottonplant, Has("Carrot Seed Unlock"))
+    if world.options.GrowlabAmount >= 3:
+        if world.options.RandomizePlantUnlocks:
+            packbroccoli = Has("Broccoli Seed Unlock") & rulepack
+        else:
+            packbroccoli = Has("Grow Lab Key 6") & rulepack
+    else:
+        packbroccoli = Has("Broccoli Seed Unlock") & rulepack
 
-        cottonplant = world.get_location("Redbeet Plant")
-        world.set_rule(cottonplant, Has("Redbeet Seed Unlock"))
 
-        cottonplant = world.get_location("Banana Plant")
-        world.set_rule(cottonplant, Has("Banana Seed Unlock"))
+    if world.options.SupplyQuestSanity == 1 or world.options.SupplyQuestSanity == 2:
+        ruledrill = Has("Drill Schematic") & rulemetal2
+        ruleelectricengine = Has("Electric Engine Schematic") & rulemetal2
+    else:
+        ruledrill = rulemetal2 & packtomato & rulestartingvehicle
+        ruleelectricengine = rulemetal2 & packbanana & rulestartingvehicle
 
-        cottonplant = world.get_location("Chili Plant")
-        world.set_rule(cottonplant, Has("Chili Seed Unlock"))
+    ruledrillvechicle = ruledrill & rulerefinebot & rulebasicvehicle
+    rulesand = ruledrillvechicle & Has("Sand Block Schematic")
+    ruleconcrete = rulesand & rulewater & rulepack & Has("Concrete Block Level 1 Schematic")
 
-        cottonplant = world.get_location("Blueberry Plant")
-        world.set_rule(cottonplant, Has("Blueberry Seed Unlock"))
+    rulequest1 = rulecraftbot & Has("Sledge Hammer Unlock")
+    rulequest2 = packtomato & rulestartingvehicle & rulequest1
+    rulequest3 = rulequest2 & Has("Grow Lab Key 1") & HasGroup("Spud Guns", count=1) & pickpotato & Has("Solid Net Block Schematic") & Has("Small Pipe Long Schematic") & rulemetal2
 
-        cottonplant = world.get_location("Orange Plant")
-        world.set_rule(cottonplant, Has("Orange Seed Unlock"))
+    if world.options.MainQuestSanity == 1 or world.options.MainQuestSanity == 2:
+        rulegascontainer = Has("Gas Container Schematic") & rulemetal & rulepaint & ruleglue
+        rulesaw = Has("Saw Blade Schematic") & rulemetal
+    else:
+        rulegascontainer = rulequest3
+        rulesaw = rulequest1 & rulemetal
 
-        cottonplant = world.get_location("Broccoli Plant")
-        world.set_rule(cottonplant, Has("Broccoli Seed Unlock"))
+    if world.options.TraderSanity == 1 or world.options.TraderSanity == 2:
+        ruleoffroadbearing = Has("Off-Road Suspension With Bearing Schematic") & Has("Off-Road Suspension Schematic") & rulemetal
+        rulesensor = Has("Sensor Schematic") & rulemetal & ruleglass
+    else:
+        ruleoffroadbearing = Has("Off-Road Suspension Schematic") & rulemetal
+        rulesensor =rulemetal & ruleglass & rulebasicvehicle
 
-        cottonplant = world.get_location("Pineapple Plant")
-        world.set_rule(cottonplant, Has("Pineapple Seed Unlock"))
+
+
+    if world.options.SupplyQuestSanity == 2:
+        supplytomato = world.get_location("Supply The Farmers Tomato")
+        world.set_rule(supplytomato, rulebasicvehicle)
+
+        supplycarrot = world.get_location("Supply The Farmers Carrot")
+        world.set_rule(supplycarrot, rulebasicvehicle)
+
+        supplyredbeet = world.get_location("Supply The Farmers Redbeet")
+        world.set_rule(supplyredbeet, rulebasicvehicle)
+
+        supplybanana = world.get_location("Supply The Farmers Banana")
+        world.set_rule(supplybanana, rulebasicvehicle)
+
+        supplyblueberry = world.get_location("Supply The Farmers Blueberry")
+        world.set_rule(supplyblueberry, rulebasicvehicle)
+
+        supplyorange = world.get_location("Supply The Farmers Orange")
+        world.set_rule(supplyorange, rulebasicvehicle)
+
+        supplybroccoli = world.get_location("Supply The Farmers Broccoli")
+        world.set_rule(supplybroccoli, rulebasicvehicle)
+
+        supplypineapple = world.get_location("Supply The Farmers Pineapple")
+        world.set_rule(supplypineapple, rulebasicvehicle)
+
+
+    if world.options.SideQuestSanity:
+        buildfirst = world.get_location("Build: Your First Car")
+        buildnice = world.get_location("Build: Your Nice Car")
+        buildwork = world.get_location("Build: Your Work Car")
+        buildcardboardmun = world.get_location("Build: Cardboard Munchies")
+        buildcage = world.get_location("Build: Just a Bot in a Cage")
+
+        rulefirst = True_()
+        rulenice = Has("Off-Road Suspension Schematic") & rulegascontainer & Has("Small Pipe Short Schematic") & Has("Gas Engine Schematic") & Has("Seat Schematic") & Has("Bearing Schematic") & Has("Driver's Seat Schematic") & Has("Switch Schematic") & Has("Small Pipe Bend Schematic") & rulemetal & ruleoffroadbearing & Has("Big Wheel Schematic") & Has("Headlight Schematic")
+        rulework = rulegascontainer & Has("Small Pipe Short Schematic") & Has("Gas Engine Schematic") & ruledrill & Has("Bearing Schematic") & Has("Wheel Schematic") & Has("Switch Schematic") & Has("Driver's Saddle Seat Schematic") & Has("Small Pipe Bend Schematic") & rulemetal2 & Has("Piston Schematic") & Has("Resource Collector Unlock") & Has("Small Pipe Tee Schematic") & Has("Off-Road Suspension Schematic")
+        rulecardboardmun = rulecardboard
+        rulecage = rulemetal
+
+        world.set_rule(buildfirst, rulefirst)
+        world.set_rule(buildnice, rulenice)
+        world.set_rule(buildwork, rulework)
+        world.set_rule(buildcardboardmun, rulecardboardmun)
+        world.set_rule(buildcage, rulecage)
+
+
+    if world.options.FarmerQuestSanity:
+        buildscrap = world.get_location("Build: A Place to Dump Your Scrap")
+        buildwhichhome = world.get_location("Build: Any Which Way But Home")
+        buildbeeme = world.get_location("Build: Bee Like Me")
+        buildcageball = world.get_location("Build: Cageball Rock")
+        buildbotnail = world.get_location("Build: Every Bot Looks Like a Nail")
+        buildheartcorn = world.get_location("Build: Heart Of Corn")
+        buildhomewoc = world.get_location("Build: Home is Where the Woc Is")
+        buildhomebed = world.get_location("Build: Home is Where You Go to Bed")
+        buildmakenoise = world.get_location("Build: Make Some Noise")
+        buildflowersgrow = world.get_location("Build: Now the Flowers Will Grow")
+        buildimportant = world.get_location("Build: The Important Meal")
+        buildpopstop = world.get_location("Build: The Pop Don't Stop")
+
+        if world.options.SchematicBoxes:
+            rulescrap = Has("Shack Roof Schematic") & Has("Grass Container Schematic") & rulesaw & Has("Herbs Pot Schematic") & Has("Corner Brace Schematic") & Has("Bearing Schematic") & Has("Net Block Schematic") & ruleglass & Has("Generator Pipe Short Schematic") & Has("Maintenance Ship Door Schematic") & Has("Potted Plant Schematic") & rulewood & Has("Small Pipe Tee Schematic") & Has("Shack Light Schematic")
+            rulewhichhome = rulemetal & Has("Arrow Sign Schematic") & Has("Bearing Schematic") & Has("Metal Column Schematic") & Has("Stand Support A Schematic") & ruleconcrete
+            rulebeeme = rulemetal & Has("Barrier Block Schematic") & Has("Small Rectangular Window Schematic") & Has("Concave Wedge Schematic") & Has("Wooden Crate Schematic") & Has("Bubble Plastic Block Schematic")
+            rulecageball = rulemetal
+            rulebotnail = rulemetal & rulewood & ruleconcrete
+            ruleheartcorn = rulebasicvehicle
+            rulehomewoc = rulesaw & Has("Herbs Pot Schematic") & Has("Shack Half Wall Schematic") & Has("Shack Roof Schematic") & Has("Shack Light Schematic")
+            rulehomebed = rulemetal & Has("Respawn Bed Schematic") & Has("Mug Schematic") & Has("Shack Light Schematic")
+            rulemakenoise = rulemetal & Has("Screw Schematic")
+            ruleflowersgrow = rulesand & Has("Scrap Seat Schematic") & Has("Small Potted Plant Schematic") & Has("Potted Blue Flower Schematic") & Has("Potted Cactus Schematic") & Has("Potted Vine Plant Schematic") & Has("Potted Blooming Cactus Schematic") & Has("Potted Plant Schematic")
+            ruleimportant = rulemetal & rulecardboard & ruleplastic & Has("Small Pipe Short Schematic") & Has("Satellite Dish Schematic") & packtomato & packredbeet & packbroccoli
+            rulepopstop = rulemetal & rulecardboard & ruleglass & Has("Metal Column Schematic") & Has("Staircase Long Railing Schematic") & Has("Handle Schematic") & Has("Staircase Wedge Schematic")
+        else:
+            rulescrap = rulesaw & Has("Bearing Schematic") & Has("Net Block Schematic") & ruleglass & rulewood
+            rulewhichhome = rulemetal & Has("Bearing Schematic") & ruleconcrete
+            rulebeeme = rulemetal & Has("Barrier Block Schematic") & Has("Bubble Plastic Block Schematic")
+            rulecageball = rulemetal
+            rulebotnail = rulemetal & rulewood & ruleconcrete
+            ruleheartcorn = rulebasicvehicle
+            rulehomewoc = rulesaw
+            rulehomebed = rulemetal & Has("Respawn Bed Schematic")
+            rulemakenoise = rulemetal
+            ruleflowersgrow = rulesand & Has("Scrap Seat Schematic")
+            ruleimportant = rulemetal
+            rulepopstop = rulemetal & rulecardboard & ruleglass
+
+        world.set_rule(buildscrap, rulescrap)
+        world.set_rule(buildwhichhome, rulewhichhome)
+        world.set_rule(buildbeeme, rulebeeme)
+        world.set_rule(buildcageball, rulecageball)
+        world.set_rule(buildbotnail, rulebotnail)
+        world.set_rule(buildheartcorn, ruleheartcorn)
+        world.set_rule(buildhomewoc, rulehomewoc)
+        world.set_rule(buildhomebed, rulehomebed)
+        world.set_rule(buildmakenoise, rulemakenoise)
+        world.set_rule(buildflowersgrow, ruleflowersgrow)
+        world.set_rule(buildimportant, ruleimportant)
+        world.set_rule(buildpopstop, rulepopstop)
+
+
+    if world.options.ScrapperQuestSanity:
+        buildbridges = world.get_location("Build: Building Bridges")
+        buildheat = world.get_location("Build: If You Can't Take the Heat")
+        builditty = world.get_location("Build: Itty Bitty Ditty")
+        buildonwards = world.get_location("Build: Onwards and Upwards")
+        buildround = world.get_location("Build: Round She Goes")
+        buildtimber = world.get_location("Build: Timber")
+
+        if world.options.SchematicBoxes:
+            rulebridges = rulemetal & ruleconcrete & Has("Metal Column Schematic") & Has("Road Sign Base Schematic") & Has("Staircase Short Railing Schematic") & Has("Staircase Long Railing Schematic") & Has("Staircase Banister Schematic") & Has("Tower Pole Schematic") & Has("Tower Pole Top Schematic") & Has("Stand Support A Schematic")
+            ruleheat = rulemetal & ruleconcrete & Has("Pipe Long Schematic") & Has("Large Pipe Join Schematic") & Has("Gas Engine Schematic") & Has("Bearing Schematic") & Has("Small Pipe Long Schematic") & Has("Pipe Join Schematic") & Has("Scrap Driver's Seat Schematic") & Has("Shack Awning Schematic") & Has("Big Wheel Schematic") & Has("Tower Pole Schematic") & Has("Tower Pole Top Schematic")
+            ruleitty = rulemetal & Has("Small Pipe Short Schematic") & Has("Totebot Head: Blip, Schematic") & Has("Sensor Schematic") & Has("Bearing Schematic") & ruleelectricengine & Has("Switch Schematic") & Has("Small Pipe Bend Schematic")
+            ruleonwards = rulemetal & Has("Button Schematic") & Has("Bearing Schematic") & Has("Pipe Corner Schematic") & ruleelectricengine & Has("Metal Column Schematic") & Has("Small Pipe Long Schematic") & Has("Pipe Short Schematic") & Has("Metallic Tube Bend Schematic")
+            ruleround = Has("Totebot Head: Blip, Schematic") & Has("Bathtub Schematic") & Has("Bearing Schematic") & ruleelectricengine & Has("Table Support Schematic") & Has("Small Pipe Bend Schematic") & Has("Scrap Seat Schematic") & Has("Small Pipe Long Schematic") & Has("Stand Support Base Schematic") & Has("Pipe Short Schematic") & Has("Shack Awning Schematic") & Has("Toilet Schematic") & Has("Stand Support Long Schematic") & Has("Shack Light Schematic")
+            ruletimber = Has("Gas Engine Schematic") & rulesaw & Has("Bearing Schematic") & Has("U-Beam Schematic") & Has("Metal Column Schematic") & Has("Stand Support Base Schematic")
+        else:
+            rulebridges = rulemetal & ruleconcrete
+            ruleheat = rulemetal & ruleconcrete & Has("Gas Engine Schematic") & Has("Bearing Schematic") & Has("Small Pipe Long Schematic") & Has("Scrap Driver's Seat Schematic") & Has("Big Wheel Schematic")
+            ruleitty = rulemetal & Has("Small Pipe Short Schematic") & rulesensor & Has("Bearing Schematic") & ruleelectricengine & Has("Switch Schematic") & Has("Small Pipe Bend Schematic")
+            ruleonwards = rulemetal & Has("Button Schematic") & Has("Bearing Schematic") & ruleelectricengine & Has("Small Pipe Long Schematic")
+            ruleround = Has("Bearing Schematic") & ruleelectricengine& Has("Small Pipe Bend Schematic") & Has("Scrap Seat Schematic") & Has("Small Pipe Long Schematic")
+            ruletimber = Has("Gas Engine Schematic") & rulesaw & Has("Bearing Schematic")
+
+
+        world.set_rule(buildbridges, rulebridges)
+        world.set_rule(buildheat, ruleheat)
+        world.set_rule(builditty, ruleitty)
+        world.set_rule(buildonwards, ruleonwards)
+        world.set_rule(buildround, ruleround)
+        world.set_rule(buildtimber, ruletimber)
+
+
+    if world.options.BadBotSanity:
+        redtotekill = world.get_location("Red Totebot Kill")
+        yellowtotekill = world.get_location("Yellow Totebot Kill")
+        bluetapekill = world.get_location("Blue Tapebot Kill")
+        redtapekill = world.get_location("Red Tapebot Kill")
+        greentapekill = world.get_location("Green Tapebot Kill")
+        yellowtapekill = world.get_location("Yellow Tapebot Kill")
+
+        ruleredtote = HasGroup("Spud Guns", count=1) & pickpotato
+        ruleyellowtote = HasGroup("Spud Guns", count=1) & pickpotato
+        rulebluetape = HasGroup("Spud Guns", count=1) & pickpotato
+        ruleredtape = HasGroup("Spud Guns", count=1) & pickpotato
+        rulegreentape = HasGroup("Spud Guns", count=1) & pickpotato # Edit All Later
+        ruleyellowtape = HasGroup("Spud Guns", count=1) & pickpotato
+
+        world.set_rule(redtotekill, ruleredtote)
+        world.set_rule(yellowtotekill, ruleyellowtote)
+        world.set_rule(bluetapekill, rulebluetape)
+        world.set_rule(redtapekill, ruleredtape)
+        world.set_rule(greentapekill, rulegreentape)
+        world.set_rule(yellowtapekill, ruleyellowtape)
+
+    if world.options.TraderSanity == 2:
+        cagefarmer1 = world.get_location("Trader Sanity 1: Caged Farmers")
+        cagefarmer2 = world.get_location("Trader Sanity 2: Caged Farmers")
+
+        rulecagefarmer = rulebasicvehicle
+
+        world.set_rule(cagefarmer1, rulecagefarmer)
+        world.set_rule(cagefarmer2, rulecagefarmer)
+
+    if world.options.InitialSchematics:
+        painttool = world.get_location("Build: Paint Tool")
+        weldtool = world.get_location("Build: Weld Tool")
+        cardboardblock = world.get_location("Build: Cardboard Block")
+        woodblocklevel1 = world.get_location("Build: Wood Block Level 1")
+        woodblocklevel2 = world.get_location("Build: Wood Block Level 2")
+        metalblocklevel1 = world.get_location("Build: Metal Block Level 1")
+        metalblocklevel2 = world.get_location("Build: Metal Block Level 2")
+        sandblock = world.get_location("Build: Sand Block")
+        concreteblocklevel1 = world.get_location("Build: Concrete Block Level 1")
+        concreteblocklevel2 = world.get_location("Build: Concrete Block Level 2")
+        glassblock = world.get_location("Build: Glass Block")
+        button = world.get_location("Build: Button")
+        sportsuspension = world.get_location("Build: Sport Suspension")
+        offroadsuspension = world.get_location("Build: Off-Road Suspension")
+        gasengine = world.get_location("Build: Gas Engine")
+        driversseat = world.get_location("Build: Driver's Seat")
+        seat = world.get_location("Build: Seat")
+        controller = world.get_location("Build: Controller")
+        smalldigitalsign = world.get_location("Build: Small Digital Sign")
+        mediumdigitalsign = world.get_location("Build: Medium Digital Sign")
+        largedigitalsign = world.get_location("Build: Large Digital Sign")
+        radio = world.get_location("Build: Radio")
+        horn = world.get_location("Build: Horn")
+        scrapchest = world.get_location("Build: Scrap Chest")
+        smallchest = world.get_location("Build: Small Chest")
+        vacuumpump = world.get_location("Build: Vacuum Pump")
+        vacuumpipe = world.get_location("Build: Vacuum Pipe")
+        vacuumpipecorner = world.get_location("Build: Vacuum Pipe Corner")
+        vacuumpipet = world.get_location("Build: Vacuum Pipe T")
+        waterbucket = world.get_location("Build: Water Bucket")
+        soilbag = world.get_location("Build: Soil Bag")
+        water = world.get_location("Build: Water")
+        chemical = world.get_location("Build: Chemical")
+        crudeoil = world.get_location("Build: Crude Oil")
+        glue = world.get_location("Build: Glue")
+        paintammo = world.get_location("Build: Paint Ammo")
+        ember = world.get_location("Build: Ember")
+        wheel = world.get_location("Build: Wheel")
+        bigwheel = world.get_location("Build: Big Wheel")
+        beacon = world.get_location("Build: Beacon")
+        headlight = world.get_location("Build: Headlight")
+        solidnetblock = world.get_location("Build: Solid Net Block")
+        smallpipeshort = world.get_location("Build: Small Pipe Short")
+        smallpipelong = world.get_location("Build: Small Pipe Long")
+        smallpipebend = world.get_location("Build: Small Pipe Bend")
+        smallpipetee = world.get_location("Build: Small Pipe Tee")
+        smallpipecorner = world.get_location("Build: Small Pipe Corner")
+        smallpipefourway = world.get_location("Build: Small Pipe Four Way")
+        smallpipefourwaytee = world.get_location("Build: Small Pipe Four Way Tee")
+        smallpipefiveway = world.get_location("Build: Small Pipe Five Way")
+        smallpipesixway = world.get_location("Build: Small Pipe Six Way")
+        largewindshield = world.get_location("Build: Large Windshield")
+        smallwindshield = world.get_location("Build: Small Windshield")
+
+        rulepainttool = rulemetal2 & ruleglass & Has("Paint Tool Schematic")
+        ruleweldtool = rulemetal2 & Has("Weld Tool Schematic")
+        rulecardboardblock = Has("Cardboard Block Schematic")
+        rulewoodblocklevel1 = rulewood
+        rulewoodblocklevel2 = rulewood2
+        rulemetalblocklevel1 = rulemetal
+        rulemetalblocklevel2 = rulemetal2
+        rulesandblock = rulesand
+        ruleconcreteblocklevel1 = ruleconcrete
+        ruleconcreteblocklevel2 = ruleconcreteblocklevel1 & rulemetal2 & Has("Concrete Block Level 2 Schematic")
+        ruleglassblock = ruleglass
+        rulebutton = rulemetal & Has("Button Schematic")
+        rulesportsuspension = rulemetal & Has("Sport Suspension Schematic")
+        ruleoffroadsuspension = rulemetal & Has("Off-Road Suspension Schematic")
+        rulegasengine = rulemetal & Has("Gas Engine Schematic")
+        ruledriversseat = rulemetal & (rulestartingvehicle | pickcotton) & Has("Driver's Seat Schematic")
+        ruleseat = rulemetal & (rulestartingvehicle | pickcotton)  & Has("Seat Schematic")
+        rulecontroller = rulemetal & ruleglue & Has("Controller Schematic")
+        rulesmalldigitalsign = rulemetal & ruleglass & Has("Small Digital Sign Schematic")
+        rulemediumdigitalsign = rulemetal & ruleglass & Has("Medium Digital Sign Schematic")
+        rulelargedigitalsign = rulemetal & ruleglass & Has("Large Digital Sign Schematic")
+        ruleradio = rulemetal & ruleglue & Has("Radio Schematic")
+        rulehorn = rulemetal & ruleglue & Has("Horn Schematic")
+        rulescrapchest = Has("Scrap Chest Schematic")
+        rulesmallchest = rulemetal & ruleglue & Has("Small Chest Schematic")
+        rulevacuumpump = rulemetal & ruleglue & Has("Vacuum Pump Schematic")
+        rulevacuumpipe = rulemetal & ruleglass & Has("Vacuum Pipe Schematic")
+        rulevacuumpipecorner = rulemetal & ruleglass & Has("Vacuum Pipe Corner Schematic")
+        rulevacuumpipet = rulemetal & ruleglass & Has("Vacuum Pipe T Schematic")
+        rulewaterbucket = rulemetal & Has("Water Bucket Schematic")
+        rulesoilbag = rulewater & Has("Soil Bag Schematic")
+        rulewateractual = rulewater
+        rulechemical = rulebasicvehicle & Has("Chemical Schematic")
+        rulecrudeoil = rulebasicvehicle & Has("Crude Oil Schematic")
+        ruleglueactual = ruleglue
+        rulepaintammo = rulepaint
+        ruleember = Has("Ember Schematic")
+        rulewheel = rulemetal & Has("Wheel Schematic")
+        rulebigwheel = rulemetal & Has("Big Wheel Schematic")
+        rulebeacon = rulemetal & Has("Beacon Schematic")
+        ruleheadlight = rulemetal & ruleglass & ruleglue & Has("Headlight Schematic")
+        rulesolidnetblock = rulesolidnet
+        rulesmallpipeshort = rulemetal & Has("Small Pipe Short Schematic")
+        rulesmallpipelong = rulemetal & Has("Small Pipe Long Schematic")
+        rulesmallpipebend = rulemetal & Has("Small Pipe Bend Schematic")
+        rulesmallpipetee = rulemetal & Has("Small Pipe Tee Schematic")
+        rulesmallpipecorner = rulemetal & Has("Small Pipe Corner Schematic")
+        rulesmallpipefourway = rulemetal & Has("Small Pipe Four Way Schematic")
+        rulesmallpipefourwaytee = rulemetal & Has("Small Pipe Four Way Tee Schematic")
+        rulesmallpipefiveway = rulemetal & Has("Small Pipe Five Way Schematic")
+        rulesmallpipesixway = rulemetal & Has("Small Pipe Six Way Schematic")
+        rulelargewindshield = rulemetal & ruleglass & Has("Large Windshield Schematic")
+        rulesmallwindshield = rulemetal & ruleglass & Has("Small Windshield Schematic")
+
+        world.set_rule(painttool, rulepainttool)
+        world.set_rule(weldtool, ruleweldtool)
+        world.set_rule(cardboardblock, rulecardboardblock)
+        world.set_rule(woodblocklevel1, rulewoodblocklevel1)
+        world.set_rule(woodblocklevel2, rulewoodblocklevel2)
+        world.set_rule(metalblocklevel1, rulemetalblocklevel1)
+        world.set_rule(metalblocklevel2, rulemetalblocklevel2)
+        world.set_rule(sandblock, rulesandblock)
+        world.set_rule(concreteblocklevel1, ruleconcreteblocklevel1)
+        world.set_rule(concreteblocklevel2, ruleconcreteblocklevel2)
+        world.set_rule(glassblock, ruleglassblock)
+        world.set_rule(button, rulebutton)
+        world.set_rule(sportsuspension, rulesportsuspension)
+        world.set_rule(offroadsuspension, ruleoffroadsuspension)
+        world.set_rule(gasengine, rulegasengine)
+        world.set_rule(driversseat, ruledriversseat)
+        world.set_rule(seat, ruleseat)
+        world.set_rule(controller, rulecontroller)
+        world.set_rule(smalldigitalsign, rulesmalldigitalsign)
+        world.set_rule(mediumdigitalsign, rulemediumdigitalsign)
+        world.set_rule(largedigitalsign, rulelargedigitalsign)
+        world.set_rule(radio, ruleradio)
+        world.set_rule(horn, rulehorn)
+        world.set_rule(scrapchest, rulescrapchest)
+        world.set_rule(smallchest, rulesmallchest)
+        world.set_rule(vacuumpump, rulevacuumpump)
+        world.set_rule(vacuumpipe, rulevacuumpipe)
+        world.set_rule(vacuumpipecorner, rulevacuumpipecorner)
+        world.set_rule(vacuumpipet, rulevacuumpipet)
+        world.set_rule(waterbucket, rulewaterbucket)
+        world.set_rule(soilbag, rulesoilbag)
+        world.set_rule(water, rulewateractual)
+        world.set_rule(chemical, rulechemical)
+        world.set_rule(crudeoil, rulecrudeoil)
+        world.set_rule(glue, ruleglueactual)
+        world.set_rule(paintammo, rulepaintammo)
+        world.set_rule(ember, ruleember)
+        world.set_rule(wheel, rulewheel)
+        world.set_rule(bigwheel, rulebigwheel)
+        world.set_rule(beacon, rulebeacon)
+        world.set_rule(headlight, ruleheadlight)
+        world.set_rule(solidnetblock, rulesolidnetblock)
+        world.set_rule(smallpipeshort, rulesmallpipeshort)
+        world.set_rule(smallpipelong, rulesmallpipelong)
+        world.set_rule(smallpipebend, rulesmallpipebend)
+        world.set_rule(smallpipetee, rulesmallpipetee)
+        world.set_rule(smallpipecorner, rulesmallpipecorner)
+        world.set_rule(smallpipefourway, rulesmallpipefourway)
+        world.set_rule(smallpipefourwaytee, rulesmallpipefourwaytee)
+        world.set_rule(smallpipefiveway, rulesmallpipefiveway)
+        world.set_rule(smallpipesixway, rulesmallpipesixway)
+        world.set_rule(largewindshield, rulelargewindshield)
+        world.set_rule(smallwindshield, rulesmallwindshield)
+
+
+    if world.options.SchematicBoxes:
+        steelpallet = world.get_location("Build: Steel Pallet")
+        ductlong = world.get_location("Build: Duct Long")
+        industrialbeamfourway = world.get_location("Build: Industrial Beam Four Way")
+        smallnarrowwarehouseramp = world.get_location("Build: Small Narrow Warehouse Ramp")
+        valve = world.get_location("Build: Valve")
+        wireslong = world.get_location("Build: Wires Long")
+        stopsign = world.get_location("Build: Stop Sign")
+        giantpipeglasslong = world.get_location("Build: Giant Pipe Glass Long")
+        pipelong = world.get_location("Build: Pipe Long")
+        berrybillboard = world.get_location("Build: Berry BillBoard")
+        largepipejoin = world.get_location("Build: Large Pipe Join")
+        scaffoldframe = world.get_location("Build: Scaffold Frame")
+        ventilationgrid = world.get_location("Build: Ventilation Grid")
+        waterdispenser = world.get_location("Build: Water Dispenser")
+        shackroof = world.get_location("Build: Shack Roof")
+        mopset = world.get_location("Build: Mop Set")
+        carpetroll = world.get_location("Build: Carpet Roll")
+        window = world.get_location("Build: Window")
+        warehousesink = world.get_location("Build: Warehouse Sink")
+        encryptorholder = world.get_location("Build: Encryptor Holder")
+        brokenconcretelarge = world.get_location("Build: Broken Concrete Large")
+        openplantcontainer = world.get_location("Build: Open Plant Container")
+        warehousecrate = world.get_location("Build: Warehouse Crate")
+        standsupportcenter = world.get_location("Build: Stand Support Center")
+        windowwithcurtains = world.get_location("Build: Window With Curtains")
+        airconditioner = world.get_location("Build: Air Conditioner")
+        grasscontainer = world.get_location("Build: Grass Container")
+        bewarefarmbotssign = world.get_location("Build: Beware Farmbots Sign")
+        largesupportstructure = world.get_location("Build: Large Support Structure")
+        totebotheadbass = world.get_location("Build: Totebot Head: Bass")
+        warehousewidespotlight = world.get_location("Build: Warehouse Wide Spotlight")
+        giantpipeglasscorner = world.get_location("Build: Giant Pipe Glass Corner")
+        largepipecorner = world.get_location("Build: Large Pipe Corner")
+        framebeamcorner = world.get_location("Build: Frame Beam Corner")
+        bananabox = world.get_location("Build: Banana Box")
+        shipblinds = world.get_location("Build: Ship Blinds")
+        officetablea = world.get_location("Build: Office Table A")
+        exitsign = world.get_location("Build: Exit Sign")
+        generatorpipetee = world.get_location("Build: Generator Pipe Tee")
+        hollowconcrete = world.get_location("Build: Hollow Concrete")
+        totebotheadblip = world.get_location("Build: Totebot Head: Blip")
+        satellitedish = world.get_location("Build: Satellite Dish")
+        standsupport = world.get_location("Build: Stand Support")
+        packinglamp = world.get_location("Build: Packing Lamp")
+        ibeamholder = world.get_location("Build: I-Beam Holder")
+        staircasebaluster = world.get_location("Build: Staircase Baluster")
+        trafficcone = world.get_location("Build: Traffic Cone")
+        officechairbase = world.get_location("Build: Office Chair Base")
+        warehouseventilationmount = world.get_location("Build: Warehouse Ventilation Mount")
+        largetaperoll = world.get_location("Build: Large Taperoll")
+        hardworksign = world.get_location("Build: Hard Work Sign")
+        mansign = world.get_location("Build: Man Sign")
+        netfence = world.get_location("Build: Net Fence")
+        salesign = world.get_location("Build: Sale Sign")
+        herbspot = world.get_location("Build: Herbs Pot")
+        generatorcoilcorner = world.get_location("Build: Generator Coil Corner")
+        cupholder = world.get_location("Build: Cup Holder")
+        haystack = world.get_location("Build: Haystack")
+        scaffoldpalletramp = world.get_location("Build: Scaffold Pallet Ramp")
+        freshneonsign = world.get_location("Build: Fresh Neon Sign")
+        craneloadingfloor = world.get_location("Build: Crane Loading Floor")
+        staircaserailingjoin = world.get_location("Build: Staircase Railing Join")
+        smallsupportstructure = world.get_location("Build: Small Support Structure")
+        shackwall = world.get_location("Build: Shack Wall")
+        tubeslong = world.get_location("Build: Tubes Long")
+        elevatorsign = world.get_location("Build: Elevator Sign")
+        metalstoragecornerc = world.get_location("Build: Metal Storage Corner C")
+        warehousebricklamp = world.get_location("Build: Warehouse Brick Lamp")
+        skullsign = world.get_location("Build: Skull Sign")
+        ibeamcorner = world.get_location("Build: I-Beam Corner")
+        cashregister = world.get_location("Build: Cash Register")
+        netframe = world.get_location("Build: Net Frame")
+        largepipeextension = world.get_location("Build: Large Pipe Extension")
+        wiresbend = world.get_location("Build: Wires Bend")
+        executiveofficechairfoot = world.get_location("Build: Executive Office Chair Foot")
+        supportstructure = world.get_location("Build: Support Structure")
+        triggerframe = world.get_location("Build: Trigger Frame")
+        cornerbrace = world.get_location("Build: Corner Brace")
+        arrowsign = world.get_location("Build: Arrow Sign")
+        powergeneratorside = world.get_location("Build: Power Generator Side")
+        industrialbeamcorner = world.get_location("Build: Industrial Beam Corner")
+        encryptorframebeam = world.get_location("Build: Encryptor Frame Beam")
+        smallwarehouseramp = world.get_location("Build: Small Warehouse Ramp")
+        encryptorframetop = world.get_location("Build: Encryptor Frame Top")
+        officetableleg = world.get_location("Build: Office Table Leg")
+        bathtub = world.get_location("Build: Bathtub")
+        sink = world.get_location("Build: Sink")
+        powerstation = world.get_location("Build: Power Station")
+        largepipecompressor = world.get_location("Build: Large Pipe Compressor")
+        fanbladecap = world.get_location("Build: Fan Blade Cap")
+        giantpipecorner = world.get_location("Build: Giant Pipe Corner")
+        industrialbeamcornerbend = world.get_location("Build: Industrial Beam Corner Bend")
+        soundisolationlarge = world.get_location("Build: Sound Isolation Large")
+        metalstoragesupport = world.get_location("Build: Metal Storage Support")
+        woodfreightcrate = world.get_location("Build: Wood Freight Crate")
+        craneleg = world.get_location("Build: Crane Leg")
+        supportpillarstand = world.get_location("Build: Support Pillar Stand")
+        warehouseventilationlong = world.get_location("Build: Warehouse Ventilation Long")
+        shiplight = world.get_location("Build: Ship Light")
+        warehousesign = world.get_location("Build: Warehouse Sign")
+        officetableb = world.get_location("Build: Office Table B")
+        largepipecap = world.get_location("Build: Large Pipe Cap")
+        bathroomstalldoor = world.get_location("Build: Bathroom Stall Door")
+        totebotheadpercussion = world.get_location("Build: Totebot Head: Percussion")
+        longibeam = world.get_location("Build: Long I-Beam")
+        officechair = world.get_location("Build: Office Chair")
+        sickledownbillboard = world.get_location("Build: Sickle Down Billboard")
+        packingtable = world.get_location("Build: Packing Table")
+        pipecorner = world.get_location("Build: Pipe Corner")
+        netframehatch = world.get_location("Build: Net Frame Hatch")
+        metalstoragefloor = world.get_location("Build: Metal Storage Floor")
+        squarewindow = world.get_location("Build: Square Window")
+        largepipelong = world.get_location("Build: Large Pipe Long")
+        cranetop = world.get_location("Build: Crane Top")
+        ubeam = world.get_location("Build: U-Beam")
+        smallrectangularwindow = world.get_location("Build: Small Rectangular Window")
+        holdersupportlegbase = world.get_location("Build: Holder Support Leg Base")
+        sunshakevendingmachine = world.get_location("Build: Sunshake Vending Machine")
+        calendar = world.get_location("Build: Calendar")
+        generatora = world.get_location("Build: Generator A")
+        warehousesquarelight = world.get_location("Build: Warehouse Square Light")
+        windowwithblinds = world.get_location("Build: Window With Blinds")
+        shipshelf = world.get_location("Build: Ship Shelf")
+        largenarrowwarehouserramp = world.get_location("Build: Large Narrow Warehouser Ramp")
+        industrialbeamshort = world.get_location("Build: Industrial Beam Short")
+        cementmix = world.get_location("Build: Cement Mix")
+        staircaseramp = world.get_location("Build: Staircase Ramp")
+        garmentboxcommon = world.get_location("Build: Garment Box Common")
+        giantpipe = world.get_location("Build: Giant Pipe")
+        tubesshort = world.get_location("Build: Tubes Short")
+        roundedframecorner = world.get_location("Build: Rounded Frame Corner")
+        oldrestroommirror = world.get_location("Build: Old Restroom Mirror")
+        largepipemount = world.get_location("Build: Large Pipe Mount")
+        metalstorageramp = world.get_location("Build: Metal Storage Ramp")
+        shipceilingventilation = world.get_location("Build: Ship Ceiling Ventilation")
+        giantpipeholder = world.get_location("Build: Giant Pipe Holder")
+        generatortank = world.get_location("Build: Generator Tank")
+        largetank = world.get_location("Build: Large Tank")
+        soundisolationsmall = world.get_location("Build: Sound Isolation Small")
+        warehousespotlight = world.get_location("Build: Warehouse Spotlight")
+        fusebox = world.get_location("Build: Fuse Box")
+        tablesupport = world.get_location("Build: Table Support")
+        fanbase = world.get_location("Build: Fan Base")
+        metalcolumn = world.get_location("Build: Metal Column")
+        woodstairs = world.get_location("Build: Wood Stairs")
+        wiresshort = world.get_location("Build: Wires Short")
+        bannerholder = world.get_location("Build: Banner Holder")
+        ductjoin = world.get_location("Build: Duct Join")
+        concavewedge = world.get_location("Build: Concave Wedge")
+        steelsupportbracket = world.get_location("Build: Steel Support Bracket")
+        holdersupportleg = world.get_location("Build: Holder Support Leg")
+        constructionzonesign = world.get_location("Build: Construction Zone Sign")
+        unfoldedgrowbox = world.get_location("Build: Unfolded Grow Box")
+        wrappingroll = world.get_location("Build: Wrapping Roll")
+        ventilationframe = world.get_location("Build: Ventilation Frame")
+        haybale = world.get_location("Build: Hay Bale")
+        oldfruitstand = world.get_location("Build: Old Fruit Stand")
+        largerectangularwindow = world.get_location("Build: Large Rectangular Window")
+        warehouseventilationshort = world.get_location("Build: Warehouse Ventilation Short")
+        officesign = world.get_location("Build: Office Sign")
+        bigpot = world.get_location("Build: Big Pot")
+        generatorc = world.get_location("Build: Generator C")
+        woodcablespool = world.get_location("Build: Wood Cable Spool")
+        warehousefluorescentlight = world.get_location("Build: Warehouse Fluorescent Light")
+        roadsignbase = world.get_location("Build: Road Sign Base")
+        brokenclock = world.get_location("Build: Broken Clock")
+        blueberryjuicecylinder = world.get_location("Build: Blueberry Juice Cylinder")
+        beetrootbox = world.get_location("Build: Beetroot Box")
+        largewarehouseramp = world.get_location("Build: Large Warehouse Ramp")
+        generatorcoilsegment = world.get_location("Build: Generator Coil Segment")
+        vegetablebox = world.get_location("Build: Vegetable Box")
+        babyduckstatuette = world.get_location("Build: Baby Duck Statuette")
+        scaffoldplasticwall = world.get_location("Build: Scaffold Plastic Wall")
+        framebeamshort = world.get_location("Build: Frame Beam Short")
+        giantpipetee = world.get_location("Build: Giant Pipe Tee")
+        staircaseshortrailing = world.get_location("Build: Staircase Short Railing")
+        smalltaperolls = world.get_location("Build: Small Taperolls")
+        generatorpipelong = world.get_location("Build: Generator Pipe Long")
+        refinedmatrixium = world.get_location("Build: Refined Matrixium")
+        warehousespotsmall = world.get_location("Build: Warehouse Spot Small")
+        staircaselongrailing = world.get_location("Build: Staircase Long Railing")
+        generatorpipecorner = world.get_location("Build: Generator Pipe Corner")
+        largepipeshort = world.get_location("Build: Large Pipe Short")
+        oilytoiletseat = world.get_location("Build: Oily Toilet Seat")
+        generatorpipeshort = world.get_location("Build: Generator Pipe Short")
+        shortibeam = world.get_location("Build: Short I-Beam")
+        scaffoldplank = world.get_location("Build: Scaffold Plank")
+        utilitysign = world.get_location("Build: Utility Sign")
+        tubesjoin = world.get_location("Build: Tubes Join")
+        smallpottedplant = world.get_location("Build: Small Potted Plant")
+        unfoldedbananabox = world.get_location("Build: Unfolded Banana Box")
+        farmertarget = world.get_location("Build: Farmer Target")
+        fruitbox = world.get_location("Build: Fruit Box")
+        orangebox = world.get_location("Build: Orange Box")
+        metalwindow = world.get_location("Build: Metal Window")
+        generatorb = world.get_location("Build: Generator B")
+        woodfreightshell = world.get_location("Build: Wood Freight Shell")
+        shelfsupport = world.get_location("Build: Shelf Support")
+        cranepanel = world.get_location("Build: Crane Panel")
+        tubescorner = world.get_location("Build: Tubes Corner")
+        filecabinet = world.get_location("Build: File Cabinet")
+        encryptorbase = world.get_location("Build: Encryptor Base")
+        scaffoldledger = world.get_location("Build: Scaffold Ledger")
+        metalstoragecornera = world.get_location("Build: Metal Storage Corner A")
+        cranehook = world.get_location("Build: Crane Hook")
+        giantpipebracer = world.get_location("Build: Giant Pipe Bracer")
+        executiveofficechair = world.get_location("Build: Executive Office Chair")
+        cautionsign = world.get_location("Build: Caution Sign")
+        standsupporta = world.get_location("Build: Stand Support A")
+        ductshort = world.get_location("Build: Duct Short")
+        warehouseventilationcorner = world.get_location("Build: Warehouse Ventilation Corner")
+        mattress = world.get_location("Build: Mattress")
+        pipejoin = world.get_location("Build: Pipe Join")
+        carpetspoolholder = world.get_location("Build: Carpet Spool Holder")
+        totebotheadsynth = world.get_location("Build: Totebot Head: Synth")
+        tomatojuicecylinder = world.get_location("Build: Tomato Juice Cylinder")
+        packingtableholder = world.get_location("Build: Packing Table Holder")
+        storagesign = world.get_location("Build: Storage Sign")
+        staircasebanister = world.get_location("Build: Staircase Banister")
+        brokenmicrowave = world.get_location("Build: Broken Microwave")
+        welcomesign = world.get_location("Build: Welcome Sign")
+        shackawning = world.get_location("Build: Shack Awning")
+        dangersign = world.get_location("Build: Danger Sign")
+        standardbox = world.get_location("Build: Standard Box")
+        cranewheel = world.get_location("Build: Crane Wheel")
+        metalstoragecornerb = world.get_location("Build: Metal Storage Corner B")
+        baseextension = world.get_location("Build: Base Extension")
+        tallshelfsupport = world.get_location("Build: Tall Shelf Support")
+        shelf = world.get_location("Build: Shelf")
+        framebeamlight = world.get_location("Build: Frame Beam Light")
+        encryptorbaseplate = world.get_location("Build: Encryptor Base Plate")
+        udderdecoration = world.get_location("Build: Udder Decoration")
+        donotentersign = world.get_location("Build: Do Not Enter Sign")
+        satellitereflectordisc = world.get_location("Build: Satellite Reflector Disc")
+        toiletpaper = world.get_location("Build: Toilet Paper")
+        packingsign = world.get_location("Build: Packing Sign")
+        towerpole = world.get_location("Build: Tower Pole")
+        pottedvineplant = world.get_location("Build: Potted Vine Plant")
+        warehousewalllight = world.get_location("Build: Warehouse Wall Light")
+        shacklight = world.get_location("Build: Shack Light")
+        cranehookblock = world.get_location("Build: Crane Hook Block")
+        metalstoragehandle = world.get_location("Build: Metal Storage Handle")
+        watertank = world.get_location("Build: Water Tank")
+        scaffoldingstep = world.get_location("Build: Scaffolding Step")
+        largemetalstoragelamp = world.get_location("Build: Large Metal Storage Lamp")
+        paintbucket = world.get_location("Build: Paint Bucket")
+        cranecableroll = world.get_location("Build: Crane Cable Roll")
+        smallsteelbracket = world.get_location("Build: Small Steel Bracket")
+        staircasewedge = world.get_location("Build: Staircase Wedge")
+        mainhumidifier = world.get_location("Build: Main Humidifier")
+        concreteblockmould = world.get_location("Build: Concrete Block Mould")
+        pottedbloomingcactus = world.get_location("Build: Potted Blooming Cactus")
+        pottedblueflower = world.get_location("Build: Potted Blue Flower")
+        smalltank = world.get_location("Build: Small Tank")
+        shelfpillar = world.get_location("Build: Shelf Pillar")
+        handle = world.get_location("Build: Handle")
+        generatore = world.get_location("Build: Generator E")
+        fanblade = world.get_location("Build: Fan Blade")
+        generatorpipefourway = world.get_location("Build: Generator Pipe Four Way")
+        wiresconcavebend = world.get_location("Build: Wires Concave Bend")
+        banner = world.get_location("Build: Banner")
+        onionbox = world.get_location("Build: Onion Box")
+        industrialbeamend = world.get_location("Build: Industrial Beam End")
+        metalsupport = world.get_location("Build: Metal Support")
+        unfoldedonionbox = world.get_location("Build: Unfolded Onion Box")
+        mug = world.get_location("Build: Mug")
+        metalstoragebeam = world.get_location("Build: Metal Storage Beam")
+        nut = world.get_location("Build: Nut")
+        screw = world.get_location("Build: Screw")
+        mannequinboot = world.get_location("Build: Mannequin Boot")
+        fallingobjectssign = world.get_location("Build: Falling Objects Sign")
+        shackhalfwall = world.get_location("Build: Shack Half Wall")
+        mannequinhand = world.get_location("Build: Mannequin Hand")
+        woodencrate = world.get_location("Build: Wooden Crate")
+        slipperysurfacesign = world.get_location("Build: Slippery Surface Sign")
+        kitchencounter = world.get_location("Build: Kitchen Counter")
+        ductend = world.get_location("Build: Duct End")
+        licenseplate = world.get_location("Build: License Plate")
+        pipeshort = world.get_location("Build: Pipe Short")
+        trafficsign = world.get_location("Build: Traffic Sign")
+        staircaselanding = world.get_location("Build: Staircase Landing")
+        maintenanceshipdoor = world.get_location("Build: Maintenance Ship Door")
+        towerpoletop = world.get_location("Build: Tower Pole Top")
+        opensign = world.get_location("Build: Open Sign")
+        paperstack = world.get_location("Build: Paper Stack")
+        ductholder = world.get_location("Build: Duct Holder")
+        toilet = world.get_location("Build: Toilet")
+        pillow = world.get_location("Build: Pillow")
+        pottedseedplant = world.get_location("Build: Potted Seed Plant")
+        barrierstand = world.get_location("Build: Barrier Stand")
+        brokenconcretemedium = world.get_location("Build: Broken Concrete Medium")
+        brokenconcretesmall = world.get_location("Build: Broken Concrete Small")
+        locker = world.get_location("Build: Locker")
+        plantcontainer = world.get_location("Build: Plant Container")
+        industrialbeamlong = world.get_location("Build: Industrial Beam Long")
+        shackshadesails = world.get_location("Build: Shack Shade Sails")
+        cubiclewall = world.get_location("Build: Cubicle Wall")
+        plunger = world.get_location("Build: Plunger")
+        farmbottarget = world.get_location("Build: Farmbot Target")
+        refinedlemonium = world.get_location("Build: Refined Lemonium")
+        pottedcactus = world.get_location("Build: Potted Cactus")
+        metallictubestraight = world.get_location("Build: Metallic Tube Straight")
+        producebillboard = world.get_location("Build: Produce Billboard")
+        refinednimbolium = world.get_location("Build: Refined Nimbolium")
+        framebeamend = world.get_location("Build: Frame Beam End")
+        metallictubebend = world.get_location("Build: Metallic Tube Bend")
+        cranebody = world.get_location("Build: Crane Body")
+        packinstructionssign = world.get_location("Build: Pack Instructions Sign")
+        staircasestep = world.get_location("Build: Staircase Step")
+        warehouseventilationtee = world.get_location("Build: Warehouse Ventilation Tee")
+        framebeamlong = world.get_location("Build: Frame Beam Long")
+        industrialbeamcrossing = world.get_location("Build: Industrial Beam Crossing")
+        fridge = world.get_location("Build: Fridge")
+        metallictube = world.get_location("Build: Metallic Tube")
+        mediumtank = world.get_location("Build: Medium Tank")
+        constructionpallet = world.get_location("Build: Construction Pallet")
+        stackedcrates = world.get_location("Build: Stacked Crates")
+        womensign = world.get_location("Build: Women Sign")
+        recyclingbin = world.get_location("Build: Recycling Bin")
+        generatord = world.get_location("Build: Generator D")
+        pottedplant = world.get_location("Build: Potted Plant")
+        worklight = world.get_location("Build: Work Light")
+        standsupportbase = world.get_location("Build: Stand Support Base")
+        generatorpipeholder = world.get_location("Build: Generator Pipe Holder")
+        holdersupportbend = world.get_location("Build: Holder Support Bend")
+        reflectorantenna = world.get_location("Build: Reflector Antenna")
+        warehouseventilationdrum = world.get_location("Build: Warehouse Ventilation Drum")
+        antenna = world.get_location("Build: Antenna")
+        cucumberbox = world.get_location("Build: Cucumber Box")
+        standsupportlong = world.get_location("Build: Stand Support Long")
+        supportpillar = world.get_location("Build: Support Pillar")
+        ibeamend = world.get_location("Build: I-Beam End")
+        woodbox = world.get_location("Build: Wood Box")
+        wiresconvexbend = world.get_location("Build: Wires Convex Bend")
+        ductcorner = world.get_location("Build: Duct Corner")
+        carrotbox = world.get_location("Build: Carrot Box")
+
+        rulesteelpallet = rulemetal & Has("Steel Pallet Schematic")
+        ruleductlong = rulemetal & Has("Duct Long Schematic")
+        ruleindustrialbeamfourway = rulemetal & Has("Industrial Beam Four Way Schematic")
+        rulesmallnarrowwarehouseramp = rulemetal & Has("Small Narrow Warehouse Ramp Schematic")
+        rulevalve = rulemetal & Has("Valve Schematic")
+        rulewireslong = rulemetal & Has("Wires Long Schematic") & ruleplastic
+        rulestopsign = rulemetal & Has("Stop Sign Schematic") & rulepaint
+        rulegiantpipeglasslong = rulemetal & Has("Giant Pipe Glass Long Schematic")             # Fix
+        rulepipelong = rulemetal & Has("Pipe Long Schematic")
+        ruleberrybillboard = rulewood & rulepaint & Has("Berry BillBoard Schematic")
+        rulelargepipejoin = rulemetal & Has("Large Pipe Join Schematic")
+        rulescaffoldframe = rulemetal & Has("Scaffold Frame Schematic")
+        ruleventilationgrid = rulemetal & Has("Ventilation Grid Schematic")
+        rulewaterdispenser = rulemetal & Has("Water Dispenser Schematic")
+        ruleshackroof = rulecraftbot & Has("Shack Roof Schematic")
+        rulemopset = rulemetal & Has("Mop Set Schematic") & ruleplastic
+        rulecarpetroll = rulecraftbot & Has("Carpet Roll Schematic")
+        rulewindow = rulewood & ruleglass & Has("Window Schematic")
+        rulewarehousesink = rulemetal & Has("Warehouse Sink Schematic")
+        ruleencryptorholder = rulemetal & Has("Encryptor Holder Schematic")
+        rulebrokenconcretelarge = rulemetal & ruleconcrete & Has("Broken Concrete Large Schematic")
+        ruleopenplantcontainer = rulecardboard & Has("Open Plant Container Schematic")
+        rulewarehousecrate = ruleplastic & Has("Warehouse Crate Schematic")
+        rulestandsupportcenter = rulemetal & Has("Stand Support Center Schematic")             # Fix
+        rulewindowwithcurtains = rulemetal & ruleplastic & ruleglass & Has("Window With Curtains Schematic")
+        ruleairconditioner = rulemetal & Has("Air Conditioner Schematic")
+        rulegrasscontainer = rulemetal & Has("Grass Container Schematic")
+        rulebewarefarmbotssign = rulemetal & rulepaint & Has("Beware Farmbots Sign Schematic")
+        rulelargesupportstructure = rulemetal & Has("Large Support Structure Schematic")
+        ruletotebotheadbass = rulemetal & Has("Totebot Head: Bass, Schematic")
+        rulewarehousewidespotlight = rulemetal & ruleglass & ruleglue & Has("Warehouse Wide Spotlight Schematic")
+        rulegiantpipeglasscorner = rulemetal & ruleglass & Has("Giant Pipe Glass Corner Schematic")
+        rulelargepipecorner = rulemetal & Has("Large Pipe Corner Schematic")
+        ruleframebeamcorner = rulemetal & Has("Frame Beam Corner Schematic")
+        rulebananabox = rulecardboard & Has("Banana Box Schematic")
+        ruleshipblinds = rulemetal & Has("Ship Blinds Schematic")
+        ruleofficetablea = rulemetal & Has("Office Table A Schematic")
+        ruleexitsign = rulemetal & rulepaint & Has("Exit Sign Schematic")
+        rulegeneratorpipetee = rulemetal & Has("Generator Pipe Tee Schematic")
+        rulehollowconcrete = rulemetal & ruleconcrete & Has("Hollow Concrete Schematic")
+        ruletotebotheadblip = rulemetal & Has("Totebot Head: Blip, Schematic")
+        rulesatellitedish = rulemetal & Has("Satellite Dish Schematic")
+        rulestandsupport = rulemetal & Has("Stand Support Schematic")
+        rulepackinglamp = rulemetal & ruleglass & ruleglue & Has("Packing Lamp Schematic")
+        ruleibeamholder = rulemetal & Has("I-Beam Holder Schematic")
+        rulestaircasebaluster = rulemetal & Has("Staircase Baluster Schematic")
+        ruletrafficcone = rulewood & rulepaint & Has("Traffic Cone Schematic")
+        ruleofficechairbase = rulemetal & Has("Office Chair Base Schematic")
+        rulewarehouseventilationmount = rulemetal & Has("Warehouse Ventilation Mount")
+        rulelargetaperoll = ruleplastic & Has("Large Taperoll Schematic")
+        rulehardworksign = rulepaint & Has("Hard Work Sign Schematic")
+        rulemansign = rulemetal & rulepaint & Has("Man Sign Schematic")
+        rulenetfence = rulesolidnet & Has("Net Fence Schematic")
+        rulesalesign = rulemetal & rulepaint & Has("Sale Sign Schematic")
+        ruleherbspot = ruledrillvechicle & Has("Herbs Pot Schematic")
+        rulegeneratorcoilcorner = rulemetal & Has("Generator Coil Corner Schematic")
+        rulecupholder = rulecardboard & Has("Cup Holder Schematic")
+        rulehaystack = Has("Haystack Schematic")
+        rulescaffoldpalletramp = rulemetal & Has("Scaffold Pallet Ramp Schematic")
+        rulefreshneonsign = rulemetal & ruleglass & ruleglue & Has("Fresh Neon Sign Schematic")
+        rulecraneloadingfloor = rulemetal & Has("Crane Loading Floor Schematic")
+        rulestaircaserailingjoin = rulemetal & Has("Staircase Railing Join Schematic")
+        rulesmallsupportstructure = rulemetal & Has("Small Support Structure Schematic")
+        ruleshackwall = Has("Shack Wall Schematic")
+        ruletubeslong = rulemetal & Has("Tubes Long Schematic")
+        ruleelevatorsign = rulemetal & rulepaint & Has("Elevator Sign Schematic")
+        rulemetalstoragecornerc = rulemetal & Has("Metal Storage Corner C Schematic")
+        rulewarehousebricklamp = rulemetal & ruleglass & Has("Warehouse Brick Lamp Schematic")
+        ruleskullsign = rulemetal & rulepaint & Has("Skull Sign Schematic")
+        ruleibeamcorner = rulemetal & Has("I-Beam Corner Schematic")
+        rulecashregister = rulemetal & Has("Cash Register Schematic")
+        rulenetframe = rulesolidnet & Has("Net Frame Schematic")
+        rulelargepipeextension = rulemetal & Has("Large Pipe Extension Schematic")
+        rulewiresbend = rulemetal & ruleplastic & Has("Wires Bend Schematic")
+        ruleexecutiveofficechairfoot = rulemetal & Has("Executive Office Chair Foot Schematic")
+        rulesupportstructure = rulemetal & Has("Support Structure Schematic")
+        ruletriggerframe = rulemetal & Has("Trigger Frame Schematic")
+        rulecornerbrace = rulemetal & Has("Corner Brace Schematic")
+        rulearrowsign = rulemetal & rulepaint & Has("Arrow Sign Schematic")
+        rulepowergeneratorside = rulemetal & Has("Power Generator Side Schematic")
+        ruleindustrialbeamcorner = rulemetal & Has("Industrial Beam Corner Schematic")
+        ruleencryptorframebeam = rulemetal & Has("Encryptor Frame Beam Schematic")
+        rulesmallwarehouseramp = rulemetal & Has("Small Warehouse Ramp Schematic")
+        ruleencryptorframetop = rulemetal & Has("Encryptor Frame Top Schematic")
+        ruleofficetableleg = rulemetal & Has("Office Table Leg Schematic")
+        rulebathtub = rulemetal & ruleglue & rulepaint & rulewood & Has("Bathtub Schematic")
+        rulesink = rulemetal & Has("Sink Schematic")
+        rulepowerstation = rulemetal & Has("Power Station Schematic")
+        rulelargepipecompressor = rulemetal & Has("Large Pipe Compressor Schematic")
+        rulefanbladecap = rulemetal & Has("Fan Blade Cap Schematic")
+        rulegiantpipecorner = rulemetal & Has("Giant Pipe Corner Schematic")
+        ruleindustrialbeamcornerbend = rulemetal & Has("Industrial Beam Corner Bend Schematic")
+        rulesoundisolationlarge = rulemetal & Has("Sound Isolation Large Schematic")
+        rulemetalstoragesupport = rulemetal & Has("Metal Storage Support Schematic")
+        rulewoodfreightcrate = Has("Wood Freight Crate Schematic")
+        rulecraneleg = rulemetal & Has("Crane Leg Schematic")
+        rulesupportpillarstand = rulemetal & Has("Support Pillar Stand Schematic")
+        rulewarehouseventilationlong = rulemetal & Has("Warehouse Ventilation Long Schematic")
+        ruleshiplight = rulemetal & ruleglass & ruleglue & Has("Ship Light Schematic")
+        rulewarehousesign = rulemetal & rulepaint & Has("Warehouse Sign Schematic")
+        ruleofficetableb = rulemetal & Has("Office Table B Schematic")
+        rulelargepipecap = rulemetal & Has("Large Pipe Cap Schematic")
+        rulebathroomstalldoor = rulemetal & Has("Bathroom Stall Door Schematic")
+        ruletotebotheadpercussion = rulemetal & Has("Totebot Head: Percussion, Schematic")
+        rulelongibeam = rulemetal & Has("Long I-Beam Schematic")
+        ruleofficechair = rulemetal & Has("Office Chair Schematic")
+        rulesickledownbillboard = rulewood & rulepaint & Has("Sickle Down Billboard Schematic")
+        rulepackingtable = rulemetal & Has("Packing Table Schematic")
+        rulepipecorner = rulemetal & Has("Pipe Corner Schematic")
+        rulenetframehatch = rulemetal & Has("Net Frame Hatch Schematic") & rulesolidnet
+        rulemetalstoragefloor = rulemetal & Has("Metal Storage Floor Schematic")
+        rulesquarewindow = rulemetal & ruleglass & Has("Square Window Schematic")
+        rulelargepipelong = rulemetal & Has("Large Pipe Long Schematic")
+        rulecranetop = rulemetal & Has("Crane Top Schematic")
+        ruleubeam = rulemetal & Has("U-Beam Schematic")
+        rulesmallrectangularwindow = rulemetal & ruleglass & Has("Small Rectangular Window Schematic")
+        ruleholdersupportlegbase = rulemetal & Has("Holder Support Leg Base Schematic")
+        rulesunshakevendingmachine = rulemetal & rulepaint & Has("Sunshake Vending Machine Schematic")
+        rulecalendar = rulewood & rulepaint & Has("Calendar Schematic")
+        rulegeneratora = rulemetal & Has("Generator A Schematic")
+        rulewarehousesquarelight = rulemetal & ruleglass & ruleglue & Has("Warehouse Square Light Schematic")
+        rulewindowwithblinds = rulemetal & ruleplastic & ruleglass & Has("Window With Blinds Schematic")
+        ruleshipshelf = rulemetal & Has("Ship Shelf Schematic")
+        rulelargenarrowwarehouserramp = rulemetal & Has("Large Narrow Warehouser Ramp Schematic")
+        ruleindustrialbeamshort = rulemetal & Has("Industrial Beam Short Schematic")
+        rulecementmix = rulemetal & ruleplastic & Has("Cement Mix Schematic")
+        rulestaircaseramp = rulesolidnet & Has("Staircase Ramp Schematic")
+        rulegiantpipe = rulemetal & Has("Giant Pipe Schematic")
+        ruletubesshort = rulemetal & Has("Tubes Short Schematic")
+        ruleroundedframecorner = rulemetal & Has("Rounded Frame Corner Schematic")
+        ruleoldrestroommirror = rulemetal & Has("Old Restroom Mirror Schematic")
+        rulelargepipemount = rulemetal & Has("Large Pipe Mount Schematic")
+        rulemetalstorageramp = rulemetal & Has("Metal Storage Ramp Schematic")
+        ruleshipceilingventilation = rulemetal & Has("Ship Ceiling Ventilation Schematic")
+        rulegiantpipeholder = rulemetal & Has("Giant Pipe Holder Schematic")
+        rulegeneratortank = rulemetal & Has("Generator Tank Schematic")
+        rulelargetank = rulemetal & Has("Large Tank Schematic")
+        rulesoundisolationsmall = rulemetal & Has("Sound Isolation Small Schematic")
+        rulewarehousespotlight = rulemetal & ruleglass & ruleglue & Has("Warehouse Spotlight Schematic")
+        rulefusebox = rulemetal & Has("Fuse Box Schematic")
+        ruletablesupport = rulemetal & Has("Table Support Schematic")
+        rulefanbase = rulemetal & Has("Fan Base Schematic")
+        rulemetalcolumn = rulemetal & Has("Metal Column Schematic")
+        rulewoodstairs = Has("Wood Stairs Schematic")
+        rulewiresshort = rulemetal & ruleplastic & Has("Wires Short Schematic")
+        rulebannerholder = rulemetal2 & Has("Banner Holder Schematic")
+        ruleductjoin = rulemetal & Has("Duct Join Schematic")
+        ruleconcavewedge = rulemetal & Has("Concave Wedge Schematic")
+        rulesteelsupportbracket = rulemetal & Has("Steel Support Bracket Schematic")
+        ruleholdersupportleg = rulemetal & Has("Holder Support Leg Schematic")
+        ruleconstructionzonesign = rulemetal & rulepaint & Has("Construction Zone Sign Schematic")
+        ruleunfoldedgrowbox = rulecardboard & Has("Unfolded Grow Box Schematic")
+        rulewrappingroll = rulewood & Has("Wrapping Roll Schematic") & Has ("Bubble Plastic Block Schematic")
+        ruleventilationframe = rulemetal & Has("Ventilation Frame Schematic")
+        rulehaybale = Has("Hay Bale Schematic")
+        ruleoldfruitstand = Has("Old Fruit Stand Schematic")
+        rulelargerectangularwindow = rulemetal & ruleglass & Has("Large Rectangular Window Schematic")
+        rulewarehouseventilationshort = rulemetal & Has("Warehouse Ventilation Short Schematic")
+        ruleofficesign = rulemetal & rulepaint & Has("Office Sign Schematic")
+        rulebigpot = rulemetal & Has("Big Pot Schematic")
+        rulegeneratorc = rulemetal & Has("Generator C Schematic")
+        rulewoodcablespool = rulemetal & Has("Wood Cable Spool Schematic")
+        rulewarehousefluorescentlight = rulemetal & ruleglass & ruleglue & Has("Warehouse Fluorescent Light Schematic")
+        ruleroadsignbase = rulemetal & rulepaint & Has("Road Sign Base Schematic")
+        rulebrokenclock = rulemetal & Has("Broken Clock Schematic")
+        ruleblueberryjuicecylinder = rulemetal & Has("Blueberry Juice Cylinder Schematic")
+        rulebeetrootbox = rulecardboard & Has("Beetroot Box Schematic")
+        rulelargewarehouseramp = rulemetal & Has("Large Warehouse Ramp Schematic")
+        rulegeneratorcoilsegment = rulemetal & Has("Generator Coil Segment Schematic")
+        rulevegetablebox = rulecardboard & Has("Vegetable Box Schematic")
+        rulebabyduckstatuette = rulewood & rulepaint & ruleglue & Has("Baby Duck Statuette Schematic")
+        rulescaffoldplasticwall = rulemetal & ruleplastic & Has("Scaffold Plastic Wall Schematic")
+        ruleframebeamshort = rulemetal & Has("Frame Beam Short Schematic")
+        rulegiantpipetee = rulemetal & Has("Giant Pipe Tee Schematic")
+        rulestaircaseshortrailing = rulemetal & Has("Staircase Short Railing Schematic")
+        rulesmalltaperolls = ruleplastic & Has("Small Taperolls Schematic")
+        rulegeneratorpipelong = rulemetal & Has("Generator Pipe Long Schematic")
+        rulewarehousespotsmall = rulemetal & ruleglue & ruleglass & Has("Warehouse Spot Small Schematic")
+        rulestaircaselongrailing = rulemetal & Has("Staircase Long Railing Schematic")
+        rulegeneratorpipecorner = rulemetal & Has("Generator Pipe Corner Schematic")
+        rulelargepipeshort = rulemetal & Has("Large Pipe Short Schematic")
+        ruleoilytoiletseat = ruleglass & rulepaint & Has("Oily Toilet Seat Schematic")
+        rulegeneratorpipeshort = rulemetal & Has("Generator Pipe Short Schematic")
+        ruleshortibeam = rulemetal & Has("Short I-Beam Schematic")
+        rulescaffoldplank = rulemetal & rulewood & Has("Scaffold Plank Schematic")
+        ruleutilitysign = rulemetal & rulepaint & Has("Utility Sign Schematic")
+        ruletubesjoin = rulemetal & Has("Tubes Join Schematic")
+        rulesmallpottedplant = ruledrillvechicle & Has("Small Potted Plant Schematic")
+        ruleunfoldedbananabox = rulecardboard & Has("Unfolded Banana Box Schematic")
+        rulefarmertarget = rulemetal & rulewood & rulepaint & Has("Farmer Target Schematic")
+        rulefruitbox = rulecardboard & Has("Fruit Box Schematic")
+        ruleorangebox = rulecardboard & Has("Orange Box Schematic")
+        rulemetalwindow = rulemetal & Has("Metal Window Schematic")
+        rulegeneratorb = rulemetal & Has("Generator B Schematic")
+        rulewoodfreightshell = Has("Wood Freight Shell Schematic")
+        ruleshelfsupport = rulemetal & Has("Shelf Support Schematic")
+        rulecranepanel = rulemetal & Has("Crane Panel Schematic")
+        ruletubescorner = rulemetal & Has("Tubes Corner Schematic")
+        rulefilecabinet = rulemetal2 & Has("File Cabinet Schematic") & Has("Piston Schematic")
+        ruleencryptorbase = rulemetal & Has("Encryptor Base Schematic")
+        rulescaffoldledger = rulemetal & Has("Scaffold Ledger Schematic")
+        rulemetalstoragecornera = rulemetal & Has("Metal Storage Corner A Schematic")
+        rulecranehook = rulemetal & Has("Crane Hook Schematic")
+        rulegiantpipebracer = rulemetal & Has("Giant Pipe Bracer Schematic")
+        ruleexecutiveofficechair = rulewood2 & Has("Executive Office Chair Schematic")
+        rulecautionsign = rulemetal & rulepaint & Has("Caution Sign Schematic")
+        rulestandsupporta = rulemetal & Has("Stand Support A Schematic")
+        ruleductshort = rulemetal & Has("Duct Short Schematic")
+        rulewarehouseventilationcorner = rulemetal & Has("Warehouse Ventilation Corner Schematic")
+        rulemattress = Has("Mattress Schematic")
+        rulepipejoin = rulemetal & Has("Pipe Join Schematic")
+        rulecarpetspoolholder = rulemetal & Has("Carpet Spool Holder Schematic")
+        ruletotebotheadsynth = rulemetal & Has("Totebot Head: Synth, Schematic")
+        ruletomatojuicecylinder = rulemetal & Has("Tomato Juice Cylinder Schematic")
+        rulepackingtableholder = rulemetal & Has("Packing Table Holder Schematic")
+        rulestoragesign = rulemetal & rulepaint & Has("Storage Sign Schematic")
+        rulestaircasebanister = rulemetal & Has("Staircase Banister Schematic")
+        rulebrokenmicrowave = rulemetal & ruleglass & Has("Broken Microwave Schematic")
+        rulewelcomesign = rulemetal & rulepaint & Has("Welcome Sign Schematic")
+        ruleshackawning = Has("Shack Awning Schematic")
+        ruledangersign = rulemetal & rulepaint & Has("Danger Sign Schematic")
+        rulestandardbox = rulecardboard & Has("Standard Box Schematic")
+        rulecranewheel = rulemetal & Has("Crane Wheel Schematic")
+        rulemetalstoragecornerb = rulemetal & Has("Metal Storage Corner B Schematic")
+        rulebaseextension = rulemetal & Has("Base Extension Schematic")
+        ruletallshelfsupport = rulemetal & Has("Tall Shelf Support Schematic")
+        ruleshelf = rulemetal & Has("Shelf Schematic")
+        ruleframebeamlight = rulemetal & ruleglue & ruleglass & Has("Frame Beam Light Schematic")
+        ruleencryptorbaseplate = rulemetal & Has("Encryptor Base Plate Schematic")
+        ruleudderdecoration = rulemetal & Has("Udder Decoration Schematic")
+        ruledontentersign = rulemetal & rulepaint & Has("Do Not Enter Sign Schematic")
+        rulesatellitereflectordisc = rulemetal & Has("Satellite Reflector Disc Schematic")
+        ruletoiletpaper = Has("Toilet Paper Schematic")
+        rulepackingsign = rulemetal & rulepaint & Has("Packing Sign Schematic")
+        ruletowerpole = rulemetal & Has("Tower Pole Schematic")
+        rulepottedvineplant = ruledrillvechicle & Has("Potted Vine Plant Schematic")
+        rulewarehousewalllight = rulemetal & ruleglue & ruleglass & Has("Warehouse Wall Light Schematic")
+        ruleshacklight = rulemetal & ruleglue & ruleglass & Has("Shack Light Schematic")
+        rulecranehookblock = rulemetal & Has("Crane Hook Block Schematic")
+        rulemetalstoragehandle = rulemetal & Has("Metal Storage Handle Schematic")
+        rulewatertank = ruleplastic & Has("Water Tank Schematic")
+        rulescaffoldingstep = rulemetal & Has("Scaffolding Step Schematic")
+        rulelargemetalstoragelamp = rulemetal & Has("Large Metal Storage Lamp Schematic")
+        rulepaintbucket = rulemetal & rulepaint & Has("Paint Bucket Schematic")
+        rulecranecableroll = rulemetal & Has("Crane Cable Roll Schematic")
+        rulesmallsteelbracket = rulemetal & Has("Small Steel Bracket Schematic")
+        rulestaircasewedge = rulemetal & Has("Staircase Wedge Schematic")
+        rulemainhumidifier = rulemetal & Has("Main Humidifier Schematic")
+        ruleconcreteblockmould = rulewood & ruleconcrete & Has("Concrete Block Mould Schematic")
+        rulepottedbloomingcactus = rulemetal & Has("Potted Blooming Cactus Schematic")
+        rulepottedblueflower = rulemetal & Has("Potted Blue Flower Schematic")
+        rulesmalltank = rulemetal & Has("Small Tank Schematic")
+        ruleshelfpillar = rulemetal & Has("Shelf Pillar Schematic")
+        rulehandle = rulemetal & Has("Handle Schematic")
+        rulegeneratore = rulemetal & Has("Generator E Schematic")
+        rulefanblade = rulemetal & Has("Fan Blade Schematic")
+        rulegeneratorpipefourway = rulemetal & Has("Generator Pipe Four Way Schematic")
+        rulewiresconcavebend = rulemetal & ruleplastic & Has("Wires Concave Bend Schematic")
+        rulebanner = rulemetal2 & rulepaint & Has("Banner Schematic")
+        ruleonionbox = rulecardboard & Has("Onion Box Schematic")
+        ruleindustrialbeamend = rulemetal & Has("Industrial Beam End Schematic")
+        rulemetalsupport = rulemetal & Has("Metal Support Schematic")
+        ruleunfoldedonionbox = rulecardboard & Has("Unfolded Onion Box Schematic")
+        rulemug = rulemetal & Has("Mug Schematic")
+        rulemetalstoragebeam = rulemetal & Has("Metal Storage Beam Schematic")
+        rulenut = rulemetal & Has("Nut Schematic")
+        rulescrew = rulemetal & Has("Screw Schematic")
+        rulemannequinboot = rulewood & rulepaint & Has("Mannequin Boot Schematic")
+        rulefallingobjectssign = rulemetal & rulepaint & Has("Falling Objects Sign Schematic")
+        ruleshackhalfwall = Has("Shack Half Wall Schematic")
+        rulemannequinhand = rulemetal2 & rulepaint & Has("Mannequin Hand Schematic")
+        rulewoodencrate = rulewood & Has("Wooden Crate Schematic")
+        ruleslipperysurfacesign = rulemetal & rulepaint & Has("Slippery Surface Sign Schematic")
+        rulekitchencounter = rulemetal & rulewood & Has("Kitchen Counter Schematic")
+        ruleductend = rulemetal & Has("Duct End Schematic")
+        rulelicenseplate = rulemetal & rulepaint & Has("License Plate Schematic")
+        rulepipeshort = rulemetal & Has("Pipe Short Schematic")
+        ruletrafficsign = rulemetal & rulepaint & Has("Traffic Sign Schematic")
+        rulestaircaselanding = rulesolidnet & Has("Staircase Landing Schematic")
+        rulemaintenanceshipdoor = rulemetal & ruleglass & Has("Maintenance Ship Door Schematic")
+        ruletowerpoletop = rulemetal & Has("Tower Pole Top Schematic")
+        ruleopensign = rulemetal & Has("Open Sign Schematic")
+        rulepaperstack = rulewood & Has("Paper Stack Schematic")
+        ruleductholder = rulemetal & Has("Duct Holder Schematic")
+        ruletoilet = rulemetal & rulewood & ruleglue & rulepaint & Has("Toilet Schematic")
+        rulepillow = Has("Pillow Schematic")
+        rulepottedseedplant = ruledrillvechicle & Has("Potted Seed Plant Schematic")
+        rulebarrierstand = rulemetal & rulepaint & Has("Barrier Stand Schematic")
+        rulebrokenconcretemedium = rulemetal & ruleconcrete & Has("Broken Concrete Medium Schematic")
+        rulebrokenconcretesmall = rulemetal & ruleconcrete & Has("Broken Concrete Small Schematic")
+        rulelocker = rulemetal & Has("Locker Schematic") & Has("Bearing Schematic")
+        ruleplantcontainer = rulecardboard & Has("Plant Container Schematic")
+        ruleindustrialbeamlong = rulemetal & Has("Industrial Beam Long Schematic")
+        ruleshackshadesails = Has("Shack Shade Sails Schematic")
+        rulecubiclewall = rulemetal & Has("Cubicle Wall Schematic")
+        ruleplunger = rulewood & ruleplastic & Has("Plunger Schematic")
+        rulefarmbottarget = rulemetal & rulewood & rulepaint & Has("Farmbot Target Schematic")
+        rulepottedcactus = rulemetal & Has("Potted Cactus Schematic")
+        rulemetallictubestraight = rulemetal & Has("Metallic Tube Straight Schematic")
+        ruleproducebillboard = rulewood & rulepaint & Has("Produce Billboard Schematic")
+        ruleframebeamend = rulemetal & Has("Frame Beam End Schematic")
+        rulemetallictubebend = rulemetal & Has("Metallic Tube Bend Schematic")
+        rulecranebody = rulemetal & Has("Crane Body Schematic")
+        rulepackinstructionssign = rulemetal & rulepaint & Has("Pack Instructions Sign Schematic")
+        rulestaircasestep = rulemetal & Has("Staircase Step Schematic")
+        rulewarehouseventilationtee = rulemetal & Has("Warehouse Ventilation Tee Schematic")
+        ruleframebeamlong = rulemetal & Has("Frame Beam Long Schematic")
+        ruleindustrialbeamcrossing = rulemetal & Has("Industrial Beam Crossing Schematic")
+        rulefridge = rulemetal & ruleglue & Has("Fridge Schematic")
+        rulemetallictube = rulemetal & rulepaint & Has("Metallic Tube Schematic")
+        rulemediumtank = rulemetal & Has("Medium Tank Schematic")
+        ruleconstructionpallet = rulemetal & rulewood & Has("Construction Pallet Schematic")
+        rulestackedcrates = rulewood & ruleplastic & Has("Stacked Crates Schematic")
+        rulewomensign = rulemetal & rulepaint & Has("Women Sign Schematic")
+        rulerecyclingbin = rulemetal & Has("Recycling Bin Schematic")
+        rulegeneratord = rulemetal & Has("Generator D Schematic")
+        rulepottedplant = ruledrillvechicle & Has("Potted Plant Schematic")
+        ruleworklight = rulemetal & ruleglue & ruleglass & Has("Work Light Schematic")
+        rulestandsupportbase = rulemetal & Has("Stand Support Base Schematic")
+        rulegeneratorpipeholder = rulemetal & Has("Generator Pipe Holder Schematic")
+        ruleholdersupportbend = rulemetal & Has("Holder Support Bend Schematic")
+        rulereflectorantenna = rulemetal & Has("Reflector Antenna Schematic")
+        rulewarehouseventilationdrum = rulemetal & Has("Warehouse Ventilation Drum Schematic")
+        ruleantenna = rulemetal & Has("Antenna Schematic")
+        rulecucumberbox = rulecardboard & Has("Cucumber Box Schematic")
+        rulestandsupportlong = rulemetal & Has("Stand Support Long Schematic")
+        rulesupportpillar = rulemetal & Has("Support Pillar Schematic")
+        ruleibeamend = rulemetal & Has("I-Beam End Schematic")
+        rulewoodbox = Has("Wood Box Schematic")
+        rulewiresconvexbend = rulemetal & ruleplastic & Has("Wires Convex Bend Schematic")
+        ruleductcorner = rulemetal & Has("Duct Corner Schematic")
+        rulecarrotbox = rulecardboard & Has("Carrot Box Schematic")
+
+        world.set_rule(steelpallet, rulesteelpallet)
+        world.set_rule(ductlong, ruleductlong)
+        world.set_rule(industrialbeamfourway, ruleindustrialbeamfourway)
+        world.set_rule(smallnarrowwarehouseramp, rulesmallnarrowwarehouseramp)
+        world.set_rule(valve, rulevalve)
+        world.set_rule(wireslong, rulewireslong)
+        world.set_rule(stopsign, rulestopsign)
+        world.set_rule(giantpipeglasslong, rulegiantpipeglasslong)
+        world.set_rule(pipelong, rulepipelong)
+        world.set_rule(berrybillboard, ruleberrybillboard)
+        world.set_rule(largepipejoin, rulelargepipejoin)
+        world.set_rule(scaffoldframe, rulescaffoldframe)
+        world.set_rule(ventilationgrid, ruleventilationgrid)
+        world.set_rule(waterdispenser, rulewaterdispenser)
+        world.set_rule(shackroof, ruleshackroof)
+        world.set_rule(mopset, rulemopset)
+        world.set_rule(carpetroll, rulecarpetroll)
+        world.set_rule(window, rulewindow)
+        world.set_rule(warehousesink, rulewarehousesink)
+        world.set_rule(encryptorholder, ruleencryptorholder)
+        world.set_rule(brokenconcretelarge, rulebrokenconcretelarge)
+        world.set_rule(openplantcontainer, ruleopenplantcontainer)
+        world.set_rule(warehousecrate, rulewarehousecrate)
+        world.set_rule(standsupportcenter, rulestandsupportcenter)
+        world.set_rule(windowwithcurtains, rulewindowwithcurtains)
+        world.set_rule(airconditioner, ruleairconditioner)
+        world.set_rule(grasscontainer, rulegrasscontainer)
+        world.set_rule(bewarefarmbotssign, rulebewarefarmbotssign)
+        world.set_rule(largesupportstructure, rulelargesupportstructure)
+        world.set_rule(totebotheadbass, ruletotebotheadbass)
+        world.set_rule(warehousewidespotlight, rulewarehousewidespotlight)
+        world.set_rule(giantpipeglasscorner, rulegiantpipeglasscorner)
+        world.set_rule(largepipecorner, rulelargepipecorner)
+        world.set_rule(framebeamcorner, ruleframebeamcorner)
+        world.set_rule(bananabox, rulebananabox)
+        world.set_rule(shipblinds, ruleshipblinds)
+        world.set_rule(officetablea, ruleofficetablea)
+        world.set_rule(exitsign, ruleexitsign)
+        world.set_rule(generatorpipetee, rulegeneratorpipetee)
+        world.set_rule(hollowconcrete, rulehollowconcrete)
+        world.set_rule(totebotheadblip, ruletotebotheadblip)
+        world.set_rule(satellitedish, rulesatellitedish)
+        world.set_rule(standsupport, rulestandsupport)
+        world.set_rule(packinglamp, rulepackinglamp)
+        world.set_rule(ibeamholder, ruleibeamholder)
+        world.set_rule(staircasebaluster, rulestaircasebaluster)
+        world.set_rule(trafficcone, ruletrafficcone)
+        world.set_rule(officechairbase, ruleofficechairbase)
+        world.set_rule(warehouseventilationmount, rulewarehouseventilationmount)
+        world.set_rule(largetaperoll, rulelargetaperoll)
+        world.set_rule(hardworksign, rulehardworksign)
+        world.set_rule(mansign, rulemansign)
+        world.set_rule(netfence, rulenetfence)
+        world.set_rule(salesign, rulesalesign)
+        world.set_rule(herbspot, ruleherbspot)
+        world.set_rule(generatorcoilcorner, rulegeneratorcoilcorner)
+        world.set_rule(cupholder, rulecupholder)
+        world.set_rule(haystack, rulehaystack)
+        world.set_rule(scaffoldpalletramp, rulescaffoldpalletramp)
+        world.set_rule(freshneonsign, rulefreshneonsign)
+        world.set_rule(craneloadingfloor, rulecraneloadingfloor)
+        world.set_rule(staircaserailingjoin, rulestaircaserailingjoin)
+        world.set_rule(smallsupportstructure, rulesmallsupportstructure)
+        world.set_rule(shackwall, ruleshackwall)
+        world.set_rule(tubeslong, ruletubeslong)
+        world.set_rule(elevatorsign, ruleelevatorsign)
+        world.set_rule(metalstoragecornerc, rulemetalstoragecornerc)
+        world.set_rule(warehousebricklamp, rulewarehousebricklamp)
+        world.set_rule(skullsign, ruleskullsign)
+        world.set_rule(ibeamcorner, ruleibeamcorner)
+        world.set_rule(cashregister, rulecashregister)
+        world.set_rule(netframe, rulenetframe)
+        world.set_rule(largepipeextension, rulelargepipeextension)
+        world.set_rule(wiresbend, rulewiresbend)
+        world.set_rule(executiveofficechairfoot, ruleexecutiveofficechairfoot)
+        world.set_rule(supportstructure, rulesupportstructure)
+        world.set_rule(triggerframe, ruletriggerframe)
+        world.set_rule(cornerbrace, rulecornerbrace)
+        world.set_rule(arrowsign, rulearrowsign)
+        world.set_rule(powergeneratorside, rulepowergeneratorside)
+        world.set_rule(industrialbeamcorner, ruleindustrialbeamcorner)
+        world.set_rule(encryptorframebeam, ruleencryptorframebeam)
+        world.set_rule(smallwarehouseramp, rulesmallwarehouseramp)
+        world.set_rule(encryptorframetop, ruleencryptorframetop)
+        world.set_rule(officetableleg, ruleofficetableleg)
+        world.set_rule(bathtub, rulebathtub)
+        world.set_rule(sink, rulesink)
+        world.set_rule(powerstation, rulepowerstation)
+        world.set_rule(largepipecompressor, rulelargepipecompressor)
+        world.set_rule(fanbladecap, rulefanbladecap)
+        world.set_rule(giantpipecorner, rulegiantpipecorner)
+        world.set_rule(industrialbeamcornerbend, ruleindustrialbeamcornerbend)
+        world.set_rule(soundisolationlarge, rulesoundisolationlarge)
+        world.set_rule(metalstoragesupport, rulemetalstoragesupport)
+        world.set_rule(woodfreightcrate, rulewoodfreightcrate)
+        world.set_rule(craneleg, rulecraneleg)
+        world.set_rule(supportpillarstand, rulesupportpillarstand)
+        world.set_rule(warehouseventilationlong, rulewarehouseventilationlong)
+        world.set_rule(shiplight, ruleshiplight)
+        world.set_rule(warehousesign, rulewarehousesign)
+        world.set_rule(officetableb, ruleofficetableb)
+        world.set_rule(largepipecap, rulelargepipecap)
+        world.set_rule(bathroomstalldoor, rulebathroomstalldoor)
+        world.set_rule(totebotheadpercussion, ruletotebotheadpercussion)
+        world.set_rule(longibeam, rulelongibeam)
+        world.set_rule(officechair, ruleofficechair)
+        world.set_rule(sickledownbillboard, rulesickledownbillboard)
+        world.set_rule(packingtable, rulepackingtable)
+        world.set_rule(pipecorner, rulepipecorner)
+        world.set_rule(netframehatch, rulenetframehatch)
+        world.set_rule(metalstoragefloor, rulemetalstoragefloor)
+        world.set_rule(squarewindow, rulesquarewindow)
+        world.set_rule(largepipelong, rulelargepipelong)
+        world.set_rule(cranetop, rulecranetop)
+        world.set_rule(ubeam, ruleubeam)
+        world.set_rule(smallrectangularwindow, rulesmallrectangularwindow)
+        world.set_rule(holdersupportlegbase, ruleholdersupportlegbase)
+        world.set_rule(sunshakevendingmachine, rulesunshakevendingmachine)
+        world.set_rule(calendar, rulecalendar)
+        world.set_rule(generatora, rulegeneratora)
+        world.set_rule(warehousesquarelight, rulewarehousesquarelight)
+        world.set_rule(windowwithblinds, rulewindowwithblinds)
+        world.set_rule(shipshelf, ruleshipshelf)
+        world.set_rule(largenarrowwarehouserramp, rulelargenarrowwarehouserramp)
+        world.set_rule(industrialbeamshort, ruleindustrialbeamshort)
+        world.set_rule(cementmix, rulecementmix)
+        world.set_rule(staircaseramp, rulestaircaseramp)
+        world.set_rule(giantpipe, rulegiantpipe)
+        world.set_rule(tubesshort, ruletubesshort)
+        world.set_rule(roundedframecorner, ruleroundedframecorner)
+        world.set_rule(oldrestroommirror, ruleoldrestroommirror)
+        world.set_rule(largepipemount, rulelargepipemount)
+        world.set_rule(metalstorageramp, rulemetalstorageramp)
+        world.set_rule(shipceilingventilation, ruleshipceilingventilation)
+        world.set_rule(giantpipeholder, rulegiantpipeholder)
+        world.set_rule(generatortank, rulegeneratortank)
+        world.set_rule(largetank, rulelargetank)
+        world.set_rule(soundisolationsmall, rulesoundisolationsmall)
+        world.set_rule(warehousespotlight, rulewarehousespotlight)
+        world.set_rule(fusebox, rulefusebox)
+        world.set_rule(tablesupport, ruletablesupport)
+        world.set_rule(fanbase, rulefanbase)
+        world.set_rule(metalcolumn, rulemetalcolumn)
+        world.set_rule(woodstairs, rulewoodstairs)
+        world.set_rule(wiresshort, rulewiresshort)
+        world.set_rule(bannerholder, rulebannerholder)
+        world.set_rule(ductjoin, ruleductjoin)
+        world.set_rule(concavewedge, ruleconcavewedge)
+        world.set_rule(steelsupportbracket, rulesteelsupportbracket)
+        world.set_rule(holdersupportleg, ruleholdersupportleg)
+        world.set_rule(constructionzonesign, ruleconstructionzonesign)
+        world.set_rule(unfoldedgrowbox, ruleunfoldedgrowbox)
+        world.set_rule(wrappingroll, rulewrappingroll)
+        world.set_rule(ventilationframe, ruleventilationframe)
+        world.set_rule(haybale, rulehaybale)
+        world.set_rule(oldfruitstand, ruleoldfruitstand)
+        world.set_rule(largerectangularwindow, rulelargerectangularwindow)
+        world.set_rule(warehouseventilationshort, rulewarehouseventilationshort)
+        world.set_rule(officesign, ruleofficesign)
+        world.set_rule(bigpot, rulebigpot)
+        world.set_rule(generatorc, rulegeneratorc)
+        world.set_rule(woodcablespool, rulewoodcablespool)
+        world.set_rule(warehousefluorescentlight, rulewarehousefluorescentlight)
+        world.set_rule(roadsignbase, ruleroadsignbase)
+        world.set_rule(brokenclock, rulebrokenclock)
+        world.set_rule(blueberryjuicecylinder, ruleblueberryjuicecylinder)
+        world.set_rule(beetrootbox, rulebeetrootbox)
+        world.set_rule(largewarehouseramp, rulelargewarehouseramp)
+        world.set_rule(generatorcoilsegment, rulegeneratorcoilsegment)
+        world.set_rule(vegetablebox, rulevegetablebox)
+        world.set_rule(babyduckstatuette, rulebabyduckstatuette)
+        world.set_rule(scaffoldplasticwall, rulescaffoldplasticwall)
+        world.set_rule(framebeamshort, ruleframebeamshort)
+        world.set_rule(giantpipetee, rulegiantpipetee)
+        world.set_rule(staircaseshortrailing, rulestaircaseshortrailing)
+        world.set_rule(smalltaperolls, rulesmalltaperolls)
+        world.set_rule(generatorpipelong, rulegeneratorpipelong)
+        world.set_rule(warehousespotsmall, rulewarehousespotsmall)
+        world.set_rule(staircaselongrailing, rulestaircaselongrailing)
+        world.set_rule(generatorpipecorner, rulegeneratorpipecorner)
+        world.set_rule(largepipeshort, rulelargepipeshort)
+        world.set_rule(oilytoiletseat, ruleoilytoiletseat)
+        world.set_rule(generatorpipeshort, rulegeneratorpipeshort)
+        world.set_rule(shortibeam, ruleshortibeam)
+        world.set_rule(scaffoldplank, rulescaffoldplank)
+        world.set_rule(utilitysign, ruleutilitysign)
+        world.set_rule(tubesjoin, ruletubesjoin)
+        world.set_rule(smallpottedplant, rulesmallpottedplant)
+        world.set_rule(unfoldedbananabox, ruleunfoldedbananabox)
+        world.set_rule(farmertarget, rulefarmertarget)
+        world.set_rule(fruitbox, rulefruitbox)
+        world.set_rule(orangebox, ruleorangebox)
+        world.set_rule(metalwindow, rulemetalwindow)
+        world.set_rule(generatorb, rulegeneratorb)
+        world.set_rule(woodfreightshell, rulewoodfreightshell)
+        world.set_rule(shelfsupport, ruleshelfsupport)
+        world.set_rule(cranepanel, rulecranepanel)
+        world.set_rule(tubescorner, ruletubescorner)
+        world.set_rule(filecabinet, rulefilecabinet)
+        world.set_rule(encryptorbase, ruleencryptorbase)
+        world.set_rule(scaffoldledger, rulescaffoldledger)
+        world.set_rule(metalstoragecornera, rulemetalstoragecornera)
+        world.set_rule(cranehook, rulecranehook)
+        world.set_rule(giantpipebracer, rulegiantpipebracer)
+        world.set_rule(executiveofficechair, ruleexecutiveofficechair)
+        world.set_rule(cautionsign, rulecautionsign)
+        world.set_rule(standsupporta, rulestandsupporta)
+        world.set_rule(ductshort, ruleductshort)
+        world.set_rule(warehouseventilationcorner, rulewarehouseventilationcorner)
+        world.set_rule(mattress, rulemattress)
+        world.set_rule(pipejoin, rulepipejoin)
+        world.set_rule(carpetspoolholder, rulecarpetspoolholder)
+        world.set_rule(totebotheadsynth, ruletotebotheadsynth)
+        world.set_rule(tomatojuicecylinder, ruletomatojuicecylinder)
+        world.set_rule(packingtableholder, rulepackingtableholder)
+        world.set_rule(storagesign, rulestoragesign)
+        world.set_rule(staircasebanister, rulestaircasebanister)
+        world.set_rule(brokenmicrowave, rulebrokenmicrowave)
+        world.set_rule(welcomesign, rulewelcomesign)
+        world.set_rule(shackawning, ruleshackawning)
+        world.set_rule(dangersign, ruledangersign)
+        world.set_rule(standardbox, rulestandardbox)
+        world.set_rule(cranewheel, rulecranewheel)
+        world.set_rule(metalstoragecornerb, rulemetalstoragecornerb)
+        world.set_rule(baseextension, rulebaseextension)
+        world.set_rule(tallshelfsupport, ruletallshelfsupport)
+        world.set_rule(shelf, ruleshelf)
+        world.set_rule(framebeamlight, ruleframebeamlight)
+        world.set_rule(encryptorbaseplate, ruleencryptorbaseplate)
+        world.set_rule(udderdecoration, ruleudderdecoration)
+        world.set_rule(donotentersign, ruledontentersign)
+        world.set_rule(satellitereflectordisc, rulesatellitereflectordisc)
+        world.set_rule(toiletpaper, ruletoiletpaper)
+        world.set_rule(packingsign, rulepackingsign)
+        world.set_rule(towerpole, ruletowerpole)
+        world.set_rule(pottedvineplant, rulepottedvineplant)
+        world.set_rule(warehousewalllight, rulewarehousewalllight)
+        world.set_rule(shacklight, ruleshacklight)
+        world.set_rule(cranehookblock, rulecranehookblock)
+        world.set_rule(metalstoragehandle, rulemetalstoragehandle)
+        world.set_rule(watertank, rulewatertank)
+        world.set_rule(scaffoldingstep, rulescaffoldingstep)
+        world.set_rule(largemetalstoragelamp, rulelargemetalstoragelamp)
+        world.set_rule(paintbucket, rulepaintbucket)
+        world.set_rule(cranecableroll, rulecranecableroll)
+        world.set_rule(smallsteelbracket, rulesmallsteelbracket)
+        world.set_rule(staircasewedge, rulestaircasewedge)
+        world.set_rule(mainhumidifier, rulemainhumidifier)
+        world.set_rule(concreteblockmould, ruleconcreteblockmould)
+        world.set_rule(pottedbloomingcactus, rulepottedbloomingcactus)
+        world.set_rule(pottedblueflower, rulepottedblueflower)
+        world.set_rule(smalltank, rulesmalltank)
+        world.set_rule(shelfpillar, ruleshelfpillar)
+        world.set_rule(handle, rulehandle)
+        world.set_rule(generatore, rulegeneratore)
+        world.set_rule(fanblade, rulefanblade)
+        world.set_rule(generatorpipefourway, rulegeneratorpipefourway)
+        world.set_rule(wiresconcavebend, rulewiresconcavebend)
+        world.set_rule(banner, rulebanner)
+        world.set_rule(onionbox, ruleonionbox)
+        world.set_rule(industrialbeamend, ruleindustrialbeamend)
+        world.set_rule(metalsupport, rulemetalsupport)
+        world.set_rule(unfoldedonionbox, ruleunfoldedonionbox)
+        world.set_rule(mug, rulemug)
+        world.set_rule(metalstoragebeam, rulemetalstoragebeam)
+        world.set_rule(nut, rulenut)
+        world.set_rule(screw, rulescrew)
+        world.set_rule(mannequinboot, rulemannequinboot)
+        world.set_rule(fallingobjectssign, rulefallingobjectssign)
+        world.set_rule(shackhalfwall, ruleshackhalfwall)
+        world.set_rule(mannequinhand, rulemannequinhand)
+        world.set_rule(woodencrate, rulewoodencrate)
+        world.set_rule(slipperysurfacesign, ruleslipperysurfacesign)
+        world.set_rule(kitchencounter, rulekitchencounter)
+        world.set_rule(ductend, ruleductend)
+        world.set_rule(licenseplate, rulelicenseplate)
+        world.set_rule(pipeshort, rulepipeshort)
+        world.set_rule(trafficsign, ruletrafficsign)
+        world.set_rule(staircaselanding, rulestaircaselanding)
+        world.set_rule(maintenanceshipdoor, rulemaintenanceshipdoor)
+        world.set_rule(towerpoletop, ruletowerpoletop)
+        world.set_rule(opensign, ruleopensign)
+        world.set_rule(paperstack, rulepaperstack)
+        world.set_rule(ductholder, ruleductholder)
+        world.set_rule(toilet, ruletoilet)
+        world.set_rule(pillow, rulepillow)
+        world.set_rule(pottedseedplant, rulepottedseedplant)
+        world.set_rule(barrierstand, rulebarrierstand)
+        world.set_rule(brokenconcretemedium, rulebrokenconcretemedium)
+        world.set_rule(brokenconcretesmall, rulebrokenconcretesmall)
+        world.set_rule(locker, rulelocker)
+        world.set_rule(plantcontainer, ruleplantcontainer)
+        world.set_rule(industrialbeamlong, ruleindustrialbeamlong)
+        world.set_rule(shackshadesails, ruleshackshadesails)
+        world.set_rule(cubiclewall, rulecubiclewall)
+        world.set_rule(plunger, ruleplunger)
+        world.set_rule(farmbottarget, rulefarmbottarget)
+        world.set_rule(pottedcactus, rulepottedcactus)
+        world.set_rule(metallictubestraight, rulemetallictubestraight)
+        world.set_rule(producebillboard, ruleproducebillboard)
+        world.set_rule(framebeamend, ruleframebeamend)
+        world.set_rule(metallictubebend, rulemetallictubebend)
+        world.set_rule(cranebody, rulecranebody)
+        world.set_rule(packinstructionssign, rulepackinstructionssign)
+        world.set_rule(staircasestep, rulestaircasestep)
+        world.set_rule(warehouseventilationtee, rulewarehouseventilationtee)
+        world.set_rule(framebeamlong, ruleframebeamlong)
+        world.set_rule(industrialbeamcrossing, ruleindustrialbeamcrossing)
+        world.set_rule(fridge, rulefridge)
+        world.set_rule(metallictube, rulemetallictube)
+        world.set_rule(mediumtank, rulemediumtank)
+        world.set_rule(constructionpallet, ruleconstructionpallet)
+        world.set_rule(stackedcrates, rulestackedcrates)
+        world.set_rule(womensign, rulewomensign)
+        world.set_rule(recyclingbin, rulerecyclingbin)
+        world.set_rule(generatord, rulegeneratord)
+        world.set_rule(pottedplant, rulepottedplant)
+        world.set_rule(worklight, ruleworklight)
+        world.set_rule(standsupportbase, rulestandsupportbase)
+        world.set_rule(generatorpipeholder, rulegeneratorpipeholder)
+        world.set_rule(holdersupportbend, ruleholdersupportbend)
+        world.set_rule(reflectorantenna, rulereflectorantenna)
+        world.set_rule(warehouseventilationdrum, rulewarehouseventilationdrum)
+        world.set_rule(antenna, ruleantenna)
+        world.set_rule(cucumberbox, rulecucumberbox)
+        world.set_rule(standsupportlong, rulestandsupportlong)
+        world.set_rule(supportpillar, rulesupportpillar)
+        world.set_rule(ibeamend, ruleibeamend)
+        world.set_rule(woodbox, rulewoodbox)
+        world.set_rule(wiresconvexbend, rulewiresconvexbend)
+        world.set_rule(ductcorner, ruleductcorner)
+        world.set_rule(carrotbox, rulecarrotbox)
 
 
 
