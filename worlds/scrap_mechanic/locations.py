@@ -647,13 +647,6 @@ def create_regular_locations(world: ScrapMechanicWorld) -> None:
     lift = world.get_region("Lift")
     sledgehammer = world.get_region("Sledge Hammer")
 
-    metal1 = world.get_region("Metal 1")
-    metal2 = world.get_region("Metal 2")
-    metal3 = world.get_region("Metal 3")
-    wood1 = world.get_region("Wood 1")
-    wood2 = world.get_region("Wood 2")
-    wood3 = world.get_region("Wood 3")
-
     cotton = world.get_region("Harvest Cotton")
     pigment = world.get_region("Harvest Pigment Flowers")
     potato = world.get_region("Harvest Potatoes")
@@ -1284,7 +1277,6 @@ def create_regular_locations(world: ScrapMechanicWorld) -> None:
             "Staircase Short Railing Schematic",
             "Small Taperolls Schematic",
             "Generator Pipe Long Schematic",
-            "Refined Matrixium Schematic",
             "Warehouse Spot Small Schematic",
             "Staircase Long Railing Schematic",
             "Generator Pipe Corner Schematic",
@@ -1323,7 +1315,6 @@ def create_regular_locations(world: ScrapMechanicWorld) -> None:
             "Carpet Spool Holder Schematic",
             "Totebot Head: Synth, Schematic",
             "Tomato Juice Cylinder Schematic",
-            "Refined Crystalium Schematic",
             "Packing Table Holder Schematic",
             "Storage Sign Schematic",
             "Staircase Banister Schematic",
@@ -1410,11 +1401,9 @@ def create_regular_locations(world: ScrapMechanicWorld) -> None:
             "Cubicle Wall Schematic",
             "Plunger Schematic",
             "Farmbot Target Schematic",
-            "Refined Lemonium Schematic",
             "Potted Cactus Schematic",
             "Metallic Tube Straight Schematic",
             "Produce Billboard Schematic",
-            "Refined Nimbolium Schematic",
             "Frame Beam End Schematic",
             "Metallic Tube Bend Schematic",
             "Crane Body Schematic",

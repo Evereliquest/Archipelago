@@ -37,13 +37,6 @@ def create_all_regions(world: ScrapMechanicWorld) -> None:
     lift = Region("Lift", world.player, world.multiworld)
     sledgehammer = Region("Sledge Hammer", world.player, world.multiworld)
 
-    metal1 = Region("Metal 1", world.player, world.multiworld)
-    metal2 = Region("Metal 2", world.player, world.multiworld)
-    metal3 = Region("Metal 3", world.player, world.multiworld)
-    wood1 = Region("Wood 1", world.player, world.multiworld)
-    wood2 = Region("Wood 2", world.player, world.multiworld)
-    wood3 = Region("Wood 3", world.player, world.multiworld)
-
     cotton = Region("Harvest Cotton", world.player, world.multiworld)
     pigment = Region("Harvest Pigment Flowers", world.player, world.multiworld)
     potato = Region("Harvest Potatoes", world.player, world.multiworld)
@@ -96,13 +89,6 @@ def create_all_regions(world: ScrapMechanicWorld) -> None:
 
         lift,
         sledgehammer,
-
-        metal1,
-        metal2,
-        metal3,
-        wood1,
-        wood2,
-        wood3,
 
         cotton,
         pigment,
@@ -217,13 +203,6 @@ def connect_regions(world: ScrapMechanicWorld) -> None:
     lift = world.get_region("Lift")
     sledgehammer = world.get_region("Sledge Hammer")
 
-    metal1 = world.get_region("Metal 1")
-    metal2 = world.get_region("Metal 2")
-    metal3 = world.get_region("Metal 3")
-    wood1 = world.get_region("Wood 1")
-    wood2 = world.get_region("Wood 2")
-    wood3 = world.get_region("Wood 3")
-
     cotton = world.get_region("Harvest Cotton")
     pigment = world.get_region("Harvest Pigment Flowers")
     potato = world.get_region("Harvest Potatoes")
@@ -266,18 +245,14 @@ def connect_regions(world: ScrapMechanicWorld) -> None:
     earlymining.connect(mining, "Early Mining to Mining")
 
     mechanic_station.connect(craftbot, "Mechanic Station to Craftbot")
-    metal1.connect(refinebot, "Metal 1 to Refinebot")
-    metal2.connect(cookbot, "Metal 2 to Cookbot")
-    mechanic_station.connect(dressbot, "Metal 2 to Dressbot")
+    mechanic_station.connect(refinebot, "Mechanic Station to Refinebot")
+    mechanic_station.connect(cookbot, "Mechanic Station to Cookbot")
+    mechanic_station.connect(dressbot, "Mechanic Station to Dressbot")
     craftbot.connect(schematicbot, "Craftbot to Schematicbot")
 
     ship.connect(lift, "Crashed Ship to Lift")
     ship.connect(sledgehammer, "Crashed Ship to Sledge Hammer")
 
-    craftbot.connect(metal1, "Craftbot to Metal 1")
-    metal1.connect(metal2, "Metal 1 to Metal 2")
-    craftbot.connect(wood1, "Craftbot to Wood 1")
-    wood1.connect(wood2, "Wood 1 to Wood 2")
 
     basicfarm.connect(cotton, "Basic Farm to Harvest Cotton")
     basicfarm.connect(pigment, "Basic Farm to Harvest Pigment Flowers")
@@ -316,7 +291,6 @@ def connect_regions(world: ScrapMechanicWorld) -> None:
         if i == 1:
             growlab_1 = world.get_region("Grow Lab 1")
             mechanic_station.connect(growlab_1, "Mechanic Station to Grow Lab 1")
-            continue
 
         if i == 7:
             break
@@ -368,13 +342,6 @@ def connect_regions(world: ScrapMechanicWorld) -> None:
         schematicboxes = world.get_region("Schematic Boxes")
 
         schematicbot.connect(schematicboxes, "Schematicbot to Schematic Boxes")
-
-    if world.options.MineSanity:
-        metal2.connect(metal3, "Metal 2 to Metal 3")
-        wood2.connect(wood3, "Wood 2 to Wood 3")
-    else:
-        metal2.connect(metal3, "Metal 2 to Metal 3")
-        wood2.connect(wood3, "Wood 2 to Wood 3")
 
 
 

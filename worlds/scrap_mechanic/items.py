@@ -673,7 +673,7 @@ DEFAULT_ITEM_CLASSIFICATIONS = {
 
     # Plants
     "Cotton Seed Unlock": ItemClassification.progression | ItemClassification.useful,
-    "Pigment Flower Seed Unlock": ItemClassification.useful,
+    "Pigment Flower Seed Unlock": ItemClassification.progression,
     "Potato Seed Unlock": ItemClassification.progression | ItemClassification.useful,
     "Tomato Seed Unlock": ItemClassification.progression | ItemClassification.useful,
     "Carrot Seed Unlock": ItemClassification.progression | ItemClassification.useful,
@@ -686,7 +686,7 @@ DEFAULT_ITEM_CLASSIFICATIONS = {
     "Pineapple Seed Unlock": ItemClassification.progression | ItemClassification.useful,
 
     # Main Quests
-    "Log Book": ItemClassification.progression | ItemClassification.useful,
+    "Log Book Unlock": ItemClassification.progression | ItemClassification.useful,
     "Respawn Bed Schematic": ItemClassification.progression | ItemClassification.useful,
     "Saw Blade Schematic": ItemClassification.progression | ItemClassification.useful,
     "Gas Container Schematic": ItemClassification.progression | ItemClassification.useful,
@@ -966,7 +966,6 @@ DEFAULT_ITEM_CLASSIFICATIONS = {
     "Cup Holder Schematic": ItemClassification.filler,
     "Haystack Schematic": ItemClassification.filler,
     "Scaffold Pallet Ramp Schematic": ItemClassification.filler,
-    "Garmet Box: Rare, Schematic": ItemClassification.filler,
     "Fresh Neon Sign Schematic": ItemClassification.filler,
     "Crane Loading Floor Schematic": ItemClassification.filler,
     "Staircase Railing Join Schematic": ItemClassification.filler,
@@ -1035,7 +1034,6 @@ DEFAULT_ITEM_CLASSIFICATIONS = {
     "Industrial Beam Short Schematic": ItemClassification.filler,
     "Cement Mix Schematic": ItemClassification.filler,
     "Staircase Ramp Schematic": ItemClassification.filler,
-    "Garment Box Common Schematic": ItemClassification.filler,
     "Giant Pipe Schematic": ItemClassification.filler,
     "Tubes Short Schematic": ItemClassification.filler,
     "Rounded Frame Corner Schematic": ItemClassification.filler,
@@ -1070,7 +1068,6 @@ DEFAULT_ITEM_CLASSIFICATIONS = {
     "Office Sign Schematic": ItemClassification.filler,
     "Big Pot Schematic": ItemClassification.filler,
     "Generator C Schematic": ItemClassification.filler,
-    "Garmet Box Epic Schematic": ItemClassification.filler,
     "Wood Cable Spool Schematic": ItemClassification.filler,
     "Warehouse Fluorescent Light Schematic": ItemClassification.filler,
     "Road Sign Base Schematic": ItemClassification.filler,
@@ -1244,6 +1241,7 @@ DEFAULT_ITEM_CLASSIFICATIONS = {
     "Carrot Box Schematic": ItemClassification.filler,
 
     "Extra Nothing": ItemClassification.filler,
+    # Trap Ideas, Haybot in nearest driver seat, Pouncing totebot, tier whatever farm raid,
 }
 
 item_name_groups = {
@@ -1547,7 +1545,6 @@ item_name_groups = {
         "Cup Holder Schematic",
         "Haystack Schematic",
         "Scaffold Pallet Ramp Schematic",
-        "Garmet Box: Rare, Schematic",
         "Fresh Neon Sign Schematic",
         "Crane Loading Floor Schematic",
         "Staircase Railing Join Schematic",
@@ -1616,7 +1613,6 @@ item_name_groups = {
         "Industrial Beam Short Schematic",
         "Cement Mix Schematic",
         "Staircase Ramp Schematic",
-        "Garment Box Common Schematic",
         "Giant Pipe Schematic",
         "Tubes Short Schematic",
         "Rounded Frame Corner Schematic",
@@ -1651,7 +1647,6 @@ item_name_groups = {
         "Office Sign Schematic",
         "Big Pot Schematic",
         "Generator C Schematic",
-        "Garmet Box Epic Schematic",
         "Wood Cable Spool Schematic",
         "Warehouse Fluorescent Light Schematic",
         "Road Sign Base Schematic",
@@ -1997,6 +1992,7 @@ def create_all_items(world: ScrapMechanicWorld) -> None:
         itempool.append(world.create_item("Potato Ammo Container Schematic"))
         itempool.append(world.create_item("Mountable Spud Gun Schematic"))
         itempool.append(world.create_item("Cornade Schematic"))
+        itempool.append(world.create_item("Battery Schematic"))
         itempool.append(world.create_item("Battery Container Schematic"))
         itempool.append(world.create_item("Electric Engine Schematic"))
         itempool.append(world.create_item("Alarm Clock Schematic"))
@@ -2331,7 +2327,6 @@ def create_all_items(world: ScrapMechanicWorld) -> None:
         itempool.append(world.create_item("Cup Holder Schematic"))
         itempool.append(world.create_item("Haystack Schematic"))
         itempool.append(world.create_item("Scaffold Pallet Ramp Schematic"))
-        itempool.append(world.create_item("Garmet Box: Rare, Schematic"))
         itempool.append(world.create_item("Fresh Neon Sign Schematic"))
         itempool.append(world.create_item("Crane Loading Floor Schematic"))
         itempool.append(world.create_item("Staircase Railing Join Schematic"))
@@ -2400,7 +2395,6 @@ def create_all_items(world: ScrapMechanicWorld) -> None:
         itempool.append(world.create_item("Industrial Beam Short Schematic"))
         itempool.append(world.create_item("Cement Mix Schematic"))
         itempool.append(world.create_item("Staircase Ramp Schematic"))
-        itempool.append(world.create_item("Garment Box Common Schematic"))
         itempool.append(world.create_item("Giant Pipe Schematic"))
         itempool.append(world.create_item("Tubes Short Schematic"))
         itempool.append(world.create_item("Rounded Frame Corner Schematic"))
@@ -2435,7 +2429,6 @@ def create_all_items(world: ScrapMechanicWorld) -> None:
         itempool.append(world.create_item("Office Sign Schematic"))
         itempool.append(world.create_item("Big Pot Schematic"))
         itempool.append(world.create_item("Generator C Schematic"))
-        itempool.append(world.create_item("Garmet Box Epic Schematic"))
         itempool.append(world.create_item("Wood Cable Spool Schematic"))
         itempool.append(world.create_item("Warehouse Fluorescent Light Schematic"))
         itempool.append(world.create_item("Road Sign Base Schematic"))

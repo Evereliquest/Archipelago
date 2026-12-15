@@ -30,20 +30,13 @@ def set_all_entrance_rules(world: ScrapMechanicWorld) -> None:
     mining = world.get_entrance("Early Mining to Mining")
 
     craftbot = world.get_entrance("Mechanic Station to Craftbot")
-    refinebot = world.get_entrance("Metal 1 to Refinebot")
-    cookbot = world.get_entrance("Metal 2 to Cookbot")
-    dressbot = world.get_entrance("Metal 2 to Dressbot")
-    schematicbot = world.get_entrance("Basic Vehicle to Schematicbot")
+    refinebot = world.get_entrance("Mechanic Station to Refinebot")
+    cookbot = world.get_entrance("Mechanic Station to Cookbot")
+    dressbot = world.get_entrance("Mechanic Station to Dressbot")
+    schematicbot = world.get_entrance("Craftbot to Schematicbot")
 
     lift = world.get_entrance("Crashed Ship to Lift")
     sledgehammer = world.get_entrance("Crashed Ship to Sledge Hammer")
-
-    metal1 = world.get_entrance("Crashed Ship to Metal 1")
-    metal2 = world.get_entrance("Crashed Ship to Metal 2")
-    metal3 = world.get_entrance("Crashed Ship to Metal 3")
-    wood1 = world.get_entrance("Crashed Ship to Wood 1")
-    wood2 = world.get_entrance("Crashed Ship to Wood 2")
-    wood3 = world.get_entrance("Crashed Ship to Wood 3")
 
     cotton = world.get_entrance("Basic Farm to Harvest Cotton")
     pigment = world.get_entrance("Basic Farm to Harvest Pigment Flowers")
@@ -92,7 +85,7 @@ def set_all_entrance_rules(world: ScrapMechanicWorld) -> None:
 
     ruledrillvechicle = ruledrill & rulerefinebot & rulebasicvehicle
 
-    if world.options.MineSanity >= 1:
+    if world.options.MineSanity == 1 or world.options.MineSanity == 2:
         ruleearlymining = Has("Plasma Drill Schematic") & (Has("Button Schematic") | Has("Switch Schematic"))
         rulemining = HasGroup("Mine Parts", count=14)
     else:
@@ -1729,4 +1722,4 @@ def set_completion_condition(world: ScrapMechanicWorld) -> None:
     # Build The Watchtower, Build the Second Watchtower, Reach 10,000 Points, 100,000, 1,000,000
     # Harvest x Pineapples, Harvest Every Plant, Rescue Baby Woc
 
-    world.set_completion_rule(HasGroup("Growlab Keys", count=FromOption(GrowlabAmount)))
+    world.set_completion_rule(HasGroup("Grow Lab Keys", count=FromOption(GrowlabAmount)))
